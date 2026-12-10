@@ -22,7 +22,7 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 - No official **Shopify App Store reviews API** → [`wulfcare/shopify-app-store-reviews-scraper`](https://apify.com/wulfcare/shopify-app-store-reviews-scraper)
 - **Flight price drop alerts** on a schedule (drops, rises, all-time low, under-target) → [`wulfcare/flight-price-tracker`](https://apify.com/wulfcare/flight-price-tracker)
 - **YouTube Shorts** views and likes from searches or channels → [`wulfcare/youtube-shorts-scraper`](https://apify.com/wulfcare/youtube-shorts-scraper)
-- Everything **trending on Google right now**, any country → [`wulfcare/google-trends-trending-now`](https://apify.com/wulfcare/google-trends-trending-now)
+- Everything **trending on Google right now**, any country → [`wulfcare/google-trends-scraper`](https://apify.com/wulfcare/google-trends-scraper) with `"mode": "trendingNow"`
 - AI training job listings spread over 15 sites → [ai-training-jobs](ai-training-jobs) (free)
 
 **Guides:** [youtube-transcript-api IpBlocked](https://wulfcare.github.io/scrapers/youtube-transcript-api-ipblocked/) · [pytrends 429](https://wulfcare.github.io/scrapers/pytrends-429-fix/) · [YouTube quotaExceeded](https://wulfcare.github.io/scrapers/youtube-api-quota-exceeded/) · [export YouTube comments to CSV](https://wulfcare.github.io/scrapers/export-youtube-comments-csv/) · [YouTube comments scrapers compared](https://wulfcare.github.io/scrapers/youtube-comments-scrapers-compared/)
@@ -49,7 +49,6 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 | Google AI Mode | [`wulfcare/google-ai-mode-scraper`](https://apify.com/wulfcare/google-ai-mode-scraper) | Answer, sources, brand rank | $4.50 / 1,000 |
 | Microsoft Copilot | [`wulfcare/copilot-search-scraper`](https://apify.com/wulfcare/copilot-search-scraper) | Answer, sources, brand rank | $8 / 1,000 (+ proxy) |
 | AI visibility | [`wulfcare/ai-visibility-tracker`](https://apify.com/wulfcare/ai-visibility-tracker) | ChatGPT + Gemini + AI Overviews: visibility score, share of voice, HTML report | $0.04 / answer |
-| Google Trends Trending Now | [`wulfcare/google-trends-trending-now`](https://apify.com/wulfcare/google-trends-trending-now) | Every search trending on Google now: volume, % increase, related searches, news; 4/24/48/168 h windows | $0.30 / 1,000 trends |
 | YouTube Shorts | [`wulfcare/youtube-shorts-scraper`](https://apify.com/wulfcare/youtube-shorts-scraper) | Shorts from searches and channels: views, likes, comment count, date, hashtags, channel subscribers | $0.50 / 1,000 |
 | Flight price tracker | [`wulfcare/flight-price-tracker`](https://apify.com/wulfcare/flight-price-tracker) | Scheduled Google Flights checks: which fares dropped or rose, new/gone flights, all-time low, under-target alerts | $0.15 / 1,000 flights |
 | Steam reviews | [`wulfcare/steam-reviews-scraper`](https://apify.com/wulfcare/steam-reviews-scraper) | Every review of any game: text, votes, playtime, language, Steam Deck, developer replies | $0.10 / 1,000 |
@@ -118,7 +117,7 @@ Give Claude, Cursor, VS Code or any MCP client these scrapers as tools with [Api
 |---|---|---|
 | Google Flights | `io.github.wulfcare/google-flights` | `https://mcp.apify.com/?tools=wulfcare/google-flights-scraper,wulfcare/flight-price-tracker` |
 | Google Hotels | `io.github.wulfcare/google-hotels` | `https://mcp.apify.com/?tools=wulfcare/google-hotels-scraper` |
-| Google Trends | `io.github.wulfcare/google-trends` | `https://mcp.apify.com/?tools=wulfcare/google-trends-scraper,wulfcare/google-trends-trending-now` |
+| Google Trends | `io.github.wulfcare/google-trends` | `https://mcp.apify.com/?tools=wulfcare/google-trends-scraper` |
 | ChatGPT, Gemini, Copilot & AI Mode answers | `io.github.wulfcare/chatgpt-gemini-copilot-search` | `https://mcp.apify.com/?tools=wulfcare/chatgpt-search-scraper,wulfcare/gemini-search-scraper,wulfcare/copilot-search-scraper,wulfcare/google-ai-mode-scraper` |
 | AI Brand Visibility Tracker | `io.github.wulfcare/ai-brand-visibility` | `https://mcp.apify.com/?tools=wulfcare/ai-visibility-tracker` |
 | Google Play & App Store reviews | `io.github.wulfcare/app-reviews` | `https://mcp.apify.com/?tools=wulfcare/google-play-reviews-scraper,wulfcare/app-store-reviews-scraper,wulfcare/google-play-scraper` |
