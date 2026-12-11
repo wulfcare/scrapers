@@ -25,7 +25,6 @@ For past days, try [PastCharts](https://pastcharts.com/) first: App Store and Go
 | What Gemini answers | `wulfcare/gemini-search-scraper` | `{"prompts": ["..."]}` |
 | What Microsoft Copilot answers | `wulfcare/copilot-search-scraper` | `{"prompts": ["..."]}` |
 | Is a brand mentioned by AI assistants, vs competitors | any of the ChatGPT, Gemini, Copilot or Bing Copilot Actors above | add `"yourBrand": "Name, site.com", "competitors": ["Other, other.com"]` |
-| AI training / data annotation job listings | `wulfcare/ai-training-jobs-scraper` | `{"keywords": ["python"]}` |
 
 Every field, type, default and allowed value: [`reference/<actor-name>.md`](reference), [`catalog.json`](catalog.json) (machine-readable) or the Actor's OpenAPI spec at `https://api.apify.com/v2/acts/wulfcare~<actor-name>/builds/default/openapi.json`.
 
@@ -55,7 +54,7 @@ The response is a JSON array of items.
 
 ## 4. Cost (per result, failures free)
 
-Google Trends $0.003/report (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.0009 · Google Jobs $0.004/job · App Store / Google Play reviews $0.0001 · app details $0.0005 · ChatGPT $0.05/answer · Gemini $0.001 (+$0.002 with residential proxy) · Copilot $0.008 (+$0.008 with residential proxy) · AI training jobs free.
+Google Trends $0.003/report (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.0009 · Google Jobs $0.004/job · App Store / Google Play reviews $0.0001 · app details $0.0005 · ChatGPT $0.05/answer · Gemini $0.001 (+$0.002 with residential proxy) · Copilot $0.008 (+$0.008 with residential proxy).
 
 ## Rules
 

@@ -15,7 +15,6 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 - No official **Shopify App Store reviews API** → [`wulfcare/shopify-app-store-reviews-scraper`](https://apify.com/wulfcare/shopify-app-store-reviews-scraper)
 - **YouTube Shorts** views and likes from searches or channels → [`wulfcare/youtube-shorts-scraper`](https://apify.com/wulfcare/youtube-shorts-scraper)
 - Everything **trending on Google right now**, any country → [`wulfcare/google-trends-scraper`](https://apify.com/wulfcare/google-trends-scraper) with `"mode": "trendingNow"`
-- AI training job listings spread over 15 sites → [ai-training-jobs](ai-training-jobs) (free)
 
 **Guides:** [pytrends 429](https://wulfcare.github.io/scrapers/pytrends-429-fix/) · [YouTube quotaExceeded](https://wulfcare.github.io/scrapers/youtube-api-quota-exceeded/)
 
@@ -38,7 +37,6 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 | YouTube Shorts | [`wulfcare/youtube-shorts-scraper`](https://apify.com/wulfcare/youtube-shorts-scraper) | Shorts from searches and channels: views, likes, comment count, date, hashtags, channel subscribers | $0.50 / 1,000 |
 | Shopify App Store reviews | [`wulfcare/shopify-app-store-reviews-scraper`](https://apify.com/wulfcare/shopify-app-store-reviews-scraper) | Every review of any Shopify app: stars, text, date, merchant store and country, developer reply | $0.03 / 1,000 |
 | Bing Copilot | [`wulfcare/bing-copilot-scraper`](https://apify.com/wulfcare/bing-copilot-scraper) | Answer as markdown, cited sources, brand mentioned or cited | $3 / 1,000 ($10 with residential proxy) |
-| AI training jobs | [`wulfcare/ai-training-jobs-scraper`](https://apify.com/wulfcare/ai-training-jobs-scraper) | Jobs from Mercor, Outlier, DataAnnotation, Alignerr and 11 more | Free |
 
 Failed requests and empty results are never charged. Apify's free plan includes $5 of credit every month.
 
@@ -80,7 +78,6 @@ Give Claude, Cursor, VS Code or any MCP client these scrapers as tools with [Api
 | Google Play & App Store reviews | `io.github.wulfcare/app-reviews` | `https://mcp.apify.com/?tools=wulfcare/google-play-reviews-scraper,wulfcare/app-store-reviews-scraper,wulfcare/google-play-scraper` |
 | Shopify App Store Reviews | `io.github.wulfcare/shopify-app-reviews` | `https://mcp.apify.com/?tools=wulfcare/shopify-app-store-reviews-scraper` |
 | YouTube videos & Shorts | `io.github.wulfcare/youtube-transcripts-comments` | `https://mcp.apify.com/?tools=wulfcare/youtube-shorts-scraper,wulfcare/youtube-scraper` |
-| Google Jobs | `io.github.wulfcare/google-jobs` | `https://mcp.apify.com/?tools=wulfcare/google-jobs-scraper,wulfcare/ai-training-jobs-scraper` |
 
 All of them at once, or any mix you choose:
 
