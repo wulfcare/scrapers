@@ -6,14 +6,12 @@
 
 - [Google Trends Scraper](https://apify.com/wulfcare/google-trends-scraper): interest over time, interest by region, related queries, Trending Now. Up to 100 keywords on one 0-100 scale; daily data for any range. Fixes pytrends 429 TooManyRequestsError. Input: {"searchTerms": ["coffee, tea"], "geo": "US", "timeRange": "today 12-m", "dailyData": false}. $0.003 per report.
 - [YouTube Scraper](https://apify.com/wulfcare/youtube-scraper): videos, Shorts, streams from searches, channels, playlists, hashtags with views, likes, comment counts, channel stats. No YouTube Data API quota. Input: {"searchQueries": ["python tutorial"], "maxResults": 50}. $0.90 per 1,000 videos.
-- [Google Jobs Scraper](https://apify.com/wulfcare/google-jobs-scraper): Google for Jobs listings with salary, description and every apply link, 27 countries. Input: {"queries": ["data analyst jobs london"], "country": "GB"}. $0.004 per job.
 - [App Store Scraper](https://apify.com/wulfcare/app-store-scraper): Apple App Store reviews with no 500 cap, app details, privacy labels, search, charts, developer and similar apps. Input: {"mode": "reviews", "appIds": ["324684580"], "countries": ["us"], "maxReviewsPerApp": 0}. $0.10 per 1,000 reviews.
 - [App Store Reviews Scraper](https://apify.com/wulfcare/app-store-reviews-scraper): every App Store review of any app. Input: {"appIds": ["324684580"], "countries": ["us"]}. $0.10 per 1,000.
 - [Google Play Scraper](https://apify.com/wulfcare/google-play-scraper): Google Play reviews, app details with data safety, search, charts. Input: {"mode": "reviews", "appIds": ["com.spotify.music"]}. $0.10 per 1,000 reviews.
 - [Google Play Reviews Scraper](https://apify.com/wulfcare/google-play-reviews-scraper): every Google Play review of any app. Input: {"appIds": ["com.spotify.music"], "country": "us"}. $0.10 per 1,000.
 - [ChatGPT Search Scraper](https://apify.com/wulfcare/chatgpt-search-scraper): ChatGPT web-search answers with sources, recommended products and a brand rank report. Input: {"prompts": ["best CRM for a small business?"], "yourBrand": "HubSpot, hubspot.com"}. $0.05 per answer.
 - [Gemini Search Scraper](https://apify.com/wulfcare/gemini-search-scraper): Gemini answers with sources, products and brand report. Same input as ChatGPT. $1 per 1,000 (+$2 when a residential proxy is used).
-- [Copilot Search Scraper](https://apify.com/wulfcare/copilot-search-scraper): Microsoft Copilot Search (Bing) answers with sources and brand report. Same input. $8 per 1,000 (+$8 when the residential proxy is used).
 
 ## For agents
 

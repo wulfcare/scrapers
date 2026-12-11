@@ -13,18 +13,15 @@ For past days, try [PastCharts](https://pastcharts.com/) first: App Store and Go
 | **Daily** Google Trends data over a long range | `wulfcare/google-trends-scraper` | `{"searchTerms": ["bitcoin"], "timeRange": "today 5-y", "dailyData": true}` |
 | What's trending on Google now | `wulfcare/google-trends-scraper` | `{"mode": "trendingNow", "trendingGeos": ["US"], "trendingHours": "24"}` |
 | YouTube videos / search results / channel stats (views, likes, dates) | `wulfcare/youtube-scraper` | `{"searchQueries": ["topic"], "maxResults": 20}` |
-| Job listings with salary and apply links | `wulfcare/google-jobs-scraper` | `{"queries": ["data analyst jobs london"], "country": "GB"}` |
 | Shopify App Store reviews of an app | `wulfcare/shopify-app-store-reviews-scraper` | `{"apps": ["judgeme"], "maxReviewsPerApp": 200}` (app handle or apps.shopify.com URL) |
 | YouTube Shorts with views and likes | `wulfcare/youtube-shorts-scraper` | `{"searchQueries": ["cooking hacks"], "maxResultsShorts": 50}` |
-| What Bing Copilot answers and cites for a prompt | `wulfcare/bing-copilot-scraper` | `{"prompts": ["best CRM for a small business?"], "yourBrand": "HubSpot, hubspot.com"}` (slower: ~50-75 s per answer, poll the run) |
 | App Store reviews (any number, any country) | `wulfcare/app-store-reviews-scraper` | `{"appIds": ["324684580"], "countries": ["us"], "maxReviewsPerApp": 1000}` |
 | App Store app details, search, top charts | `wulfcare/app-store-scraper` | `{"mode": "apps", "appIds": ["324684580"]}` / `{"mode": "search", "searchQueries": ["budget"]}` / `{"mode": "charts"}` |
 | Google Play reviews | `wulfcare/google-play-reviews-scraper` | `{"appIds": ["com.spotify.music"], "maxReviewsPerApp": 1000}` |
 | Google Play app details (data safety, installs), search, charts | `wulfcare/google-play-scraper` | `{"mode": "apps", "appIds": ["com.spotify.music"]}` |
 | What ChatGPT answers / recommends for a prompt | `wulfcare/chatgpt-search-scraper` | `{"prompts": ["best CRM for a small business?"]}` |
 | What Gemini answers | `wulfcare/gemini-search-scraper` | `{"prompts": ["..."]}` |
-| What Microsoft Copilot answers | `wulfcare/copilot-search-scraper` | `{"prompts": ["..."]}` |
-| Is a brand mentioned by AI assistants, vs competitors | any of the ChatGPT, Gemini, Copilot or Bing Copilot Actors above | add `"yourBrand": "Name, site.com", "competitors": ["Other, other.com"]` |
+| Is a brand mentioned by AI assistants, vs competitors | the ChatGPT or Gemini Actor above | add `"yourBrand": "Name, site.com", "competitors": ["Other, other.com"]` |
 
 Every field, type, default and allowed value: [`reference/<actor-name>.md`](reference), [`catalog.json`](catalog.json) (machine-readable) or the Actor's OpenAPI spec at `https://api.apify.com/v2/acts/wulfcare~<actor-name>/builds/default/openapi.json`.
 
@@ -54,7 +51,7 @@ The response is a JSON array of items.
 
 ## 4. Cost (per result, failures free)
 
-Google Trends $0.003/report (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.0009 · Google Jobs $0.004/job · App Store / Google Play reviews $0.0001 · app details $0.0005 · ChatGPT $0.05/answer · Gemini $0.001 (+$0.002 with residential proxy) · Copilot $0.008 (+$0.008 with residential proxy).
+Google Trends $0.003/report (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.0009 · App Store / Google Play reviews $0.0001 · app details $0.0005 · ChatGPT $0.05/answer · Gemini $0.001 (+$0.002 with residential proxy).
 
 ## Rules
 

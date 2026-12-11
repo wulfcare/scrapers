@@ -1,15 +1,13 @@
-# Track your brand in ChatGPT, Gemini and Copilot answers
+# Track your brand in ChatGPT and Gemini answers
 
-The OpenAI, Gemini and Bing APIs don't give you what people actually see in **ChatGPT search, Gemini or Microsoft Copilot**: the answer with its cited sources and recommended products. These Actors ask each one your prompts as a new, logged-out visitor and return the full answer, every source, and a brand report: is your brand mentioned, at what rank against your competitors, and is your site cited.
+The OpenAI and Gemini APIs don't give you what people actually see in **ChatGPT search or Gemini**: the answer with its cited sources and recommended products. These Actors ask each one your prompts as a new, logged-out visitor and return the full answer, every source, and a brand report: is your brand mentioned, at what rank against your competitors, and is your site cited.
 
 | Actor | Engine | Price per 1,000 answers |
 |---|---|---|
 | [ChatGPT Search Scraper](https://apify.com/wulfcare/chatgpt-search-scraper) | ChatGPT with web search (plus recommended products and follow-up questions) | $50 |
 | [Gemini Search Scraper](https://apify.com/wulfcare/gemini-search-scraper) | Google Gemini | $1 (+$2 when a residential proxy is used) |
-| [Copilot Search Scraper](https://apify.com/wulfcare/copilot-search-scraper) | Microsoft Copilot Search (Bing) | $8 (+$8 when the residential proxy is needed) |
-| [Bing Copilot Scraper](https://apify.com/wulfcare/bing-copilot-scraper) | Bing Copilot (answer as markdown) | $3 (+$8 when the residential proxy is used) |
 
-All four take the same input:
+Both take the same input:
 
 ```python
 from wulfcare import run   # ../wulfcare.py
