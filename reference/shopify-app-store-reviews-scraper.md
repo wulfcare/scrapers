@@ -46,17 +46,17 @@ items = list(client.dataset(dataset_id).iterate_items())
   "appHandle": "klaviyo-email-marketing",
   "appName": "Klaviyo: Email Marketing & SMS",
   "developer": "Klaviyo",
-  "reviewId": "2430677",
+  "reviewId": "2457955",
   "rating": 5,
   "text": "",
-  "date": "2026-11-16",
+  "date": "2026-12-10",
   "edited": false,
   "storeName": "(removed)",
   "storeCountry": "United States",
-  "timeUsingApp": "12 days using the app",
-  "replyText": "Thank you for the 5-star rating!",
-  "replyDate": "2026-11-16",
-  "reviewUrl": "https://apps.shopify.com/reviews/2430677",
+  "timeUsingApp": null,
+  "replyText": null,
+  "replyDate": null,
+  "reviewUrl": "https://apps.shopify.com/reviews/2457955",
   "error": null
 }
 ```
