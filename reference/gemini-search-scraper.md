@@ -46,38 +46,38 @@ items = list(client.dataset(dataset_id).iterate_items())
 {
   "prompt": "Which project management tool is best for a remote team?",
   "repeat": 1,
-  "answer": "The \"best\" project management tool for a remote team depends entirely on your team's workflow, technical level, and how much you rely on asynchronous communication. Because remote teams cannot tap shoulders to check on progress, the ideal t…",
-  "answerText": "The \"best\" project management tool for a remote team depends entirely on your team's workflow, technical level, and how much you rely on asynchronous communication. Because remote teams cannot tap shoulders to check on progress, the ideal t…",
+  "answer": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
+  "answerText": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
   "sources": [
     {
-      "title": "7 Best Project Management Tools for Remote Teams (2026)",
-      "url": "https://kova-digital.com/work/project-management-tools",
-      "domain": "kova-digital.com",
-      "siteName": null,
-      "citedInline": true
-    },
-    {
-      "title": "Best project management tools and software: My 21 top picks for 2026",
-      "url": "https://www.wrike.com/project-management-guide/faq/what-are-project-management-tools/",
-      "domain": "wrike.com",
-      "siteName": null,
-      "citedInline": true
-    },
-    {
-      "title": "Best project management software for 2026? : r/projectmanagers",
-      "url": "https://www.reddit.com/r/projectmanagers/comments/1q4ndn0/best_project_management_software_for_2026/",
+      "title": "Project management tools ranked + comparison table (2026 update)",
+      "url": "https://www.reddit.com/r/projectmanagement/comments/1r7dr5i/project_management_tools_ranked_comparison_table/",
       "domain": "reddit.com",
       "siteName": null,
       "citedInline": true
     },
-    "… 3 more"
+    {
+      "title": "Best Project Management Software in 2026: 15 Tools Compared",
+      "url": "https://hive.com/blog/best-project-management-software/",
+      "domain": "hive.com",
+      "siteName": null,
+      "citedInline": true
+    },
+    {
+      "title": "10 Best Project Management Tools for Client Projects (2026)",
+      "url": "https://www.teamwork.com/blog/best-project-management-tools/",
+      "domain": "teamwork.com",
+      "siteName": null,
+      "citedInline": true
+    },
+    "… 2 more"
   ],
-  "sourceCount": 6,
+  "sourceCount": 5,
   "citedDomains": [
-    "kova-digital.com",
-    "wrike.com",
     "reddit.com",
-    "… 3 more"
+    "hive.com",
+    "teamwork.com",
+    "… 2 more"
   ],
   "products": [],
   "yourBrand": "HubSpot",
@@ -118,8 +118,8 @@ items = list(client.dataset(dataset_id).iterate_items())
     "… 2 more"
   ],
   "language": "en",
-  "askedAt": "2026-11-17T21:05:22Z",
-  "seconds": 16.4,
+  "askedAt": "2026-12-10T21:05:22Z",
+  "seconds": 14.5,
   "error": null
 }
 ```

@@ -51,31 +51,31 @@ items = list(client.dataset(dataset_id).iterate_items())
 ```json
 {
   "platform": "Turing",
-  "jobId": "120146",
-  "title": "Scientific Computing / Research Engineering Expert — Engineering",
+  "jobId": "122917",
+  "title": "Audio/Voice/Annotation Trainer - English (US) Language",
   "company": "Turing",
-  "category": "Engineering",
+  "category": "Linguistics",
   "skills": [
-    "Electrical Networks",
-    "Chemistry"
+    "Communication",
+    "Team Management"
   ],
-  "payMin": 300,
-  "payMax": 300,
-  "payCurrency": "USD",
-  "payPeriod": "task",
-  "payText": "Pay Per Task $300/per approved task",
+  "payMin": null,
+  "payMax": null,
+  "payCurrency": null,
+  "payPeriod": null,
+  "payText": null,
   "hoursPerWeek": null,
   "commitment": "Contract",
   "workArrangement": "remote",
   "location": null,
   "eligibleCountries": null,
-  "postedAt": "2026-11-17T18:44:10Z",
-  "url": "https://work.turing.com/job/home?jobCode=DwSgpKlWw_tN",
-  "description": "Role Overview:\nWe are staffing a frontier AI initiative that requires strong Engineering experts to develop realistic, terminal-based scientific and technical tasks used to train and evaluate AI agents.\nThe work involves translating authent…",
+  "postedAt": "2026-12-10T20:28:53Z",
+  "url": "https://work.turing.com/job/home?jobCode=a7j2LOoacGcR",
+  "description": "About Turing:\nTuring is one of the world’s fastest-growing AI companies, accelerating the advancement and deployment of powerful AI systems.\nTuring helps customers in two ways: working with the world’s leading AI labs to advance frontier mo…",
   "referralBonus": null,
   "openings": null,
   "isNew": null,
-  "scrapedAt": "2026-11-17T23:00:13Z",
+  "scrapedAt": "2026-12-10T23:00:57Z",
   "error": null
 }
 ```

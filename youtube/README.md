@@ -21,5 +21,3 @@ for v in videos:
 Channels, playlists and hashtags go in `startUrls`: `{"startUrls": [{"url": "https://www.youtube.com/@mkbhd"}], "maxResults": 100}`.
 
 Each video: `title`, `id`, `url`, `viewCount`, `likes`, `commentsCount`, `date`, `duration`, `text` (description), `hashtags`, `keywords`, `category`, plus channel name, subscribers, total views and country. Same input and output format as Apify's popular YouTube Scraper, so it's a drop-in swap.
-
-Transcripts: see [../youtube-transcripts](../youtube-transcripts). Comments: see [../youtube-comments](../youtube-comments).

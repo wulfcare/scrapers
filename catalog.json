@@ -295,26 +295,26 @@
     "trendsUrl": "https://trends.google.com/trends/explore?q=weather&date=today+12-m&hl=en-US&geo=US",
     "interestOverTime": [
      {
-      "date": "2025-11-16T00:00:00+00:00",
-      "label": "Nov 16 – 22, 2025",
+      "date": "2025-12-07T00:00:00+00:00",
+      "label": "Dec 7 – 13, 2025",
       "values": {
-       "weather": 53
+       "weather": 59
       },
       "isPartial": false
      },
      {
-      "date": "2025-11-23T00:00:00+00:00",
-      "label": "Nov 23 – 29, 2025",
+      "date": "2025-12-14T00:00:00+00:00",
+      "label": "Dec 14 – 20, 2025",
       "values": {
-       "weather": 56
+       "weather": 62
       },
       "isPartial": false
      },
      {
-      "date": "2025-11-30T00:00:00+00:00",
-      "label": "Nov 30 – Dec 6, 2025",
+      "date": "2025-12-21T00:00:00+00:00",
+      "label": "Dec 21 – 27, 2025",
       "values": {
-       "weather": 66
+       "weather": 62
       },
       "isPartial": false
      },
@@ -323,18 +323,18 @@
     "averages": null,
     "interestByRegion": [
      {
-      "geoCode": "US-WI",
-      "geoName": "Wisconsin",
+      "geoCode": "US-MT",
+      "geoName": "Montana",
       "values": {
        "weather": 100
       },
       "hasData": true
      },
      {
-      "geoCode": "US-MT",
-      "geoName": "Montana",
+      "geoCode": "US-WV",
+      "geoName": "West Virginia",
       "values": {
-       "weather": 97
+       "weather": 94
       },
       "hasData": true
      },
@@ -342,7 +342,7 @@
       "geoCode": "US-ME",
       "geoName": "Maine",
       "values": {
-       "weather": 95
+       "weather": 93
       },
       "hasData": true
      },
@@ -359,14 +359,14 @@
        },
        {
         "query": "the weather",
-        "value": 46,
-        "formattedValue": "46",
+        "value": 45,
+        "formattedValue": "45",
         "link": "https://trends.google.com/trends/explore?q=the+weather&date=today+12-m&geo=US"
        },
        {
         "query": "weather forecast",
-        "value": 22,
-        "formattedValue": "22",
+        "value": 20,
+        "formattedValue": "20",
         "link": "https://trends.google.com/trends/explore?q=weather+forecast&date=today+12-m&geo=US"
        },
        "… 22 more"
@@ -374,15 +374,15 @@
       "rising": [
        {
         "query": "winter weather advisory",
-        "value": 900,
-        "formattedValue": "+900%",
+        "value": 850,
+        "formattedValue": "+850%",
         "link": "https://trends.google.com/trends/explore?q=winter+weather+advisory&date=today+12-m&geo=US",
         "isBreakout": false
        },
        {
         "query": "fire weather watch",
-        "value": 700,
-        "formattedValue": "+700%",
+        "value": 650,
+        "formattedValue": "+650%",
         "link": "https://trends.google.com/trends/explore?q=fire+weather+watch&date=today+12-m&geo=US",
         "isBreakout": false
        },
@@ -397,230 +397,7 @@
       ]
      }
     },
-    "scrapedAt": "2026-11-17T22:00:26+00:00"
-   }
-  },
-  {
-   "actor": "wulfcare/youtube-transcript-scraper",
-   "title": "YouTube Transcript & Subtitle Scraper: Channels & Playlists",
-   "description": "YouTube transcripts and subtitles as text, timestamped text, segments or SRT for videos, Shorts, channels, playlists and searches. $0.003 each, no-caption videos free. Drop-in for other transcript Actors: same startUrls/timestamps or videoUrl/targetLanguage input and output fields.",
-   "useFor": [
-    "transcripts / captions / subtitles of YouTube videos as text, timestamped segments or SRT",
-    "transcripts of every video in a channel, playlist or search",
-    "replacement for youtube-transcript-api when it raises RequestBlocked / IpBlocked",
-    "drop-in replacement for other Apify YouTube transcript/subtitle Actors: accepts startUrls + timestamps and videoUrl + targetLanguage, returns the same fields (videoUrl, videoId, videoTitle, channelName, views, language, text, data) at $0.003 per transcript"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/youtube-transcript-scraper",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~youtube-transcript-scraper/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~youtube-transcript-scraper/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/youtube-transcript-scraper",
-   "docsFolder": "youtube-transcripts",
-   "pricing": [
-    "$0.003 per transcript (transcript): The transcript of one video (text, timestamped segments and optional SRT) with its title, channel, publish date and other details. Videos without captions, unavailable videos, bad inputs and failed requests are never charged."
-   ],
-   "exampleInput": {
-    "urls": [
-     "https://www.youtube.com/watch?v=UF8uR6Z6KLc"
-    ],
-    "languages": [
-     "en"
-    ]
-   },
-   "inputs": [
-    {
-     "name": "urls",
-     "type": "array",
-     "required": false,
-     "title": "Videos, channels or playlists",
-     "description": "Any mix of video URLs (watch, youtu.be, Shorts, live, embed), 11-character video ids, channel URLs (@handle, /channel/UC..., /c/..., /user/...) and playlist URLs. Channels and playlists are expanded into their videos, newest first, up to the limit below.",
-     "example": [
-      "https://www.youtube.com/watch?v=UF8uR6Z6KLc",
-      "https://www.youtube.com/@3blue1brown"
-     ]
-    },
-    {
-     "name": "searchQueries",
-     "type": "array",
-     "required": false,
-     "title": "YouTube searches",
-     "description": "Optional. Transcripts of the videos YouTube lists for each search term (videos only, YouTube's relevance order)."
-    },
-    {
-     "name": "maxVideosPerSource",
-     "type": "integer",
-     "required": false,
-     "title": "Max videos per channel, playlist or search",
-     "description": "0 = all of them. Single video URLs are always fetched.",
-     "default": 20,
-     "minimum": 0,
-     "example": 20
-    },
-    {
-     "name": "channelTabs",
-     "type": "array",
-     "required": false,
-     "title": "Channel tabs",
-     "description": "Which of a channel's tabs to take videos from. Each tab counts as its own source for the limit above.",
-     "default": [
-      "videos"
-     ]
-    },
-    {
-     "name": "languages",
-     "type": "array",
-     "required": false,
-     "title": "Transcript language",
-     "description": "Language codes in order of preference (en, es, pt-BR, ja...). \"en\" also matches en-US and en-GB. Captions uploaded by the creator are used before auto-generated ones in the same language. Leave empty to always get the video's original (spoken) language.",
-     "default": [
-      "en"
-     ],
-     "example": [
-      "en"
-     ]
-    },
-    {
-     "name": "ifLanguageMissing",
-     "type": "string",
-     "required": false,
-     "title": "If a video has none of these languages",
-     "description": "Every row says which language it's in (language, isAutoGenerated) and lists all the video's caption languages (availableLanguages).",
-     "default": "original",
-     "enum": [
-      "original",
-      "skip"
-     ],
-     "enumTitles": [
-      "Use the video's original language",
-      "Skip the video (free error row)"
-     ]
-    },
-    {
-     "name": "includeAutoGenerated",
-     "type": "boolean",
-     "required": false,
-     "title": "Use auto-generated captions",
-     "description": "Most videos only have YouTube's automatic (speech recognition) captions. Turn off to accept only captions made by a person.",
-     "default": true
-    },
-    {
-     "name": "includeSegments",
-     "type": "boolean",
-     "required": false,
-     "title": "Timestamped segments",
-     "description": "segments: [{start, duration, text}] in seconds, as shown on screen. The full transcript is always in text.",
-     "default": true
-    },
-    {
-     "name": "includeSrt",
-     "type": "boolean",
-     "required": false,
-     "title": "SRT subtitles",
-     "description": "Adds the transcript as an .srt subtitle file (srt field), ready for video editors and players.",
-     "default": false
-    },
-    {
-     "name": "timestamps",
-     "type": "boolean",
-     "required": false,
-     "title": "Timestamps in the text",
-     "description": "Puts [HH:MM:SS.mmm] at the start of each caption line in text, one line each (handy for LLM prompts and quoting). Off: text is one plain paragraph.",
-     "default": false
-    },
-    {
-     "name": "includePublishDate",
-     "type": "boolean",
-     "required": false,
-     "title": "Publish date and category",
-     "description": "publishedAt and category, from one extra request per video. Off makes big runs about twice as fast: YouTube limits how many videos one IP address may ask for per minute.",
-     "default": true
-    },
-    {
-     "name": "includeDescription",
-     "type": "boolean",
-     "required": false,
-     "title": "Video description",
-     "description": "The full description text. Title, channel, duration, views, keywords and thumbnail are always included.",
-     "default": true
-    },
-    {
-     "name": "maxConcurrency",
-     "type": "integer",
-     "required": false,
-     "title": "Videos at a time",
-     "description": "Videos processed at once. YouTube lets each IP address fetch roughly 40-75 videos a minute, so a bigger proxy pool speeds up big runs more than this does.",
-     "default": 5,
-     "minimum": 1,
-     "maximum": 20
-    }
-   ],
-   "sampleOutputItem": {
-    "input": "https://www.youtube.com/@3blue1brown",
-    "videoId": "Nbwv5wHQoj0",
-    "url": "https://www.youtube.com/watch?v=Nbwv5wHQoj0",
-    "title": "The last IMO problem AI could not solve",
-    "channelName": "3Blue1Brown",
-    "channelId": "UCYO_jab_esuFRV4b17AJtAw",
-    "channelUrl": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
-    "publishedAt": "2026-09-18T17:12:53Z",
-    "durationSeconds": 3115,
-    "viewCount": 3112877,
-    "category": "Education",
-    "language": "en",
-    "languageName": "English",
-    "isAutoGenerated": true,
-    "wordCount": 10338,
-    "text": "In 2025, over 600 teenagers from all around the world gathered in the sunshine coast of Australia to compete in the International Math Olympiad. This contest consists of six highly challenging problems. And problem number six was the hardes…",
-    "segments": [
-     {
-      "start": 0.08,
-      "duration": 5.04,
-      "text": "In 2025, over 600 teenagers from all"
-     },
-     {
-      "start": 3.439,
-      "duration": 3.84,
-      "text": "around the world gathered in the"
-     },
-     {
-      "start": 5.12,
-      "duration": 4.72,
-      "text": "sunshine coast of Australia to compete"
-     },
-     "… 1464 more"
-    ],
-    "srt": null,
-    "availableLanguages": [
-     {
-      "language": "ar",
-      "name": "Arabic",
-      "isAutoGenerated": false
-     },
-     {
-      "language": "bn",
-      "name": "Bangla",
-      "isAutoGenerated": false
-     },
-     {
-      "language": "hr",
-      "name": "Croatian",
-      "isAutoGenerated": false
-     },
-     "… 12 more"
-    ],
-    "isLive": false,
-    "keywords": [
-     "Mathematics",
-     "three blue one brown",
-     "3 blue 1 brown",
-     "… 4 more"
-    ],
-    "description": "A beautiful puzzle that eluded AI, and the intuition it requires.\nCheck out our virtual career fair: https://3b1b.co/talent\nSee new videos early: https://3b1b.co/support\nAn equally valuable form of support is to simply share the videos.\nHom…",
-    "thumbnail": "https://i.ytimg.com/vi_webp/Nbwv5wHQoj0/sddefault.webp",
-    "error": null,
-    "videoUrl": "https://www.youtube.com/watch?v=Nbwv5wHQoj0",
-    "videoTitle": "The last IMO problem AI could not solve",
-    "views": "3112877",
-    "data": null
+    "scrapedAt": "2026-12-10T22:00:30+00:00"
    }
   },
   {
@@ -903,9 +680,9 @@
     "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     "type": "video",
     "thumbnailUrl": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
-    "viewCount": 1838269922,
-    "likes": 19509851,
-    "commentsCount": 2462446,
+    "viewCount": 1845695306,
+    "likes": 19536181,
+    "commentsCount": 2463678,
     "date": "2009-10-25T06:57:33Z",
     "dateText": "Oct 24, 2009",
     "duration": "00:03:33",
@@ -927,9 +704,9 @@
      "… 8 more"
     ],
     "hashtags": [
-     "#OfficialMusicVideo",
+     "#RickAstley",
      "#NeverGonnaGiveYouUp",
-     "#RickAstleyNever",
+     "#OfficialMusicVideo",
      "… 2 more"
     ],
     "location": null,
@@ -977,167 +754,10 @@
     ],
     "channelLocation": "United Kingdom",
     "channelJoinedDate": "2015-02-01",
-    "channelTotalVideos": 442,
-    "channelTotalViews": 2600576030,
+    "channelTotalVideos": 445,
+    "channelTotalViews": 2615076286,
     "input": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     "fromYTUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "order": 1,
-    "error": null
-   }
-  },
-  {
-   "actor": "wulfcare/youtube-comments-scraper",
-   "title": "YouTube Comments Scraper: Replies, Likes & Hearts",
-   "description": "Scrape YouTube comments and replies from any video or Short, or from a channel, playlist or search. Text, author, likes, reply count, creator heart, pinned, date and exact comment total. No API key or quota. Same input and output as the popular YouTube Comments Scraper. $0.25 per 1,000 comments.",
-   "useFor": [
-    "comments and replies of YouTube videos and Shorts with likes, reply counts, creator hearts, pinned flags and dates",
-    "comments across a channel, playlist or search, optionally only since a date",
-    "YouTube comments for sentiment analysis, brand monitoring or AI datasets, without a YouTube API key or quota",
-    "drop-in replacement for other Apify YouTube comments Actors: accepts startUrls + maxComments + sortCommentsBy and startUrls + sort + maxItems, same output field names as the most used one"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/youtube-comments-scraper",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~youtube-comments-scraper/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~youtube-comments-scraper/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/youtube-comments-scraper",
-   "docsFolder": "youtube-comments",
-   "pricing": [
-    "$0.00025 per comment (comment): One YouTube comment or reply row. Errors, unavailable videos and turned-off comments are never charged. No start fee."
-   ],
-   "exampleInput": {
-    "startUrls": [
-     "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-    ],
-    "maxComments": 100,
-    "sortCommentsBy": "TOP_COMMENTS"
-   },
-   "inputs": [
-    {
-     "name": "startUrls",
-     "type": "array",
-     "required": false,
-     "title": "YouTube URLs",
-     "description": "Videos or Shorts (one per line; {\"url\": ...} objects work too) to get comments from (watch, youtu.be, /shorts/ URLs or 11-character video IDs). Channel URLs (@handle, /channel/UC...; add /shorts for Shorts), playlist URLs and search result URLs also work: their newest/first \"Maximum videos\" videos are used.",
-     "example": [
-      "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-     ]
-    },
-    {
-     "name": "maxComments",
-     "type": "integer",
-     "required": false,
-     "title": "Maximum comments per video",
-     "description": "Comments (and replies, when on) to get from each video. 0 = all of them. ~1,000 comments take about 20 seconds.",
-     "default": 100,
-     "minimum": 0,
-     "maximum": 1000000,
-     "example": 100
-    },
-    {
-     "name": "sortCommentsBy",
-     "type": "string",
-     "required": false,
-     "title": "Sort comments by",
-     "description": "YouTube's own Top / Newest order.",
-     "default": "NEWEST_FIRST",
-     "enum": [
-      "TOP_COMMENTS",
-      "NEWEST_FIRST"
-     ],
-     "enumTitles": [
-      "Top comments",
-      "Newest first"
-     ]
-    },
-    {
-     "name": "includeReplies",
-     "type": "boolean",
-     "required": false,
-     "title": "Include replies",
-     "description": "Also get the replies to each comment, right after it (type \"reply\", replyToCid = the comment). Replies count toward \"Maximum comments\".",
-     "default": false
-    },
-    {
-     "name": "maxRepliesPerComment",
-     "type": "integer",
-     "required": false,
-     "title": "Maximum replies per comment",
-     "description": "0 = all replies of each comment.",
-     "default": 0,
-     "minimum": 0,
-     "maximum": 100000
-    },
-    {
-     "name": "oldestCommentDate",
-     "type": "string",
-     "required": false,
-     "title": "Only comments posted on or after",
-     "description": "A date (2026-01-31) or an age (\"7 days\", \"3 months\"). With \"Newest first\" the run stops reading a video once comments get older. YouTube only says \"x days ago\", so the cut is approximate."
-    },
-    {
-     "name": "searchQueries",
-     "type": "array",
-     "required": false,
-     "title": "Search terms",
-     "description": "Get comments from the top \"Maximum videos\" YouTube search results of each term (e.g. a product or brand name)."
-    },
-    {
-     "name": "maxVideos",
-     "type": "integer",
-     "required": false,
-     "title": "Maximum videos per channel, playlist or search",
-     "description": "How many videos each channel (newest first), playlist or search term contributes.",
-     "default": 10,
-     "minimum": 1,
-     "maximum": 10000
-    },
-    {
-     "name": "maxItems",
-     "type": "integer",
-     "required": false,
-     "title": "Maximum comments in total",
-     "description": "Optional cap for the whole run (all videos together). Empty = no cap.",
-     "minimum": 1,
-     "maximum": 10000000
-    },
-    {
-     "name": "maxConcurrency",
-     "type": "integer",
-     "required": false,
-     "title": "Videos at a time",
-     "description": "How many videos are read in parallel.",
-     "default": 5,
-     "minimum": 1,
-     "maximum": 20
-    }
-   ],
-   "sampleOutputItem": {
-    "comment": "(comment text removed)",
-    "cid": "UgxWyyYdUgmNmSqF_ch4AaABAg",
-    "author": "(name removed)",
-    "videoId": "dQw4w9WgXcQ",
-    "pageUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "commentsCount": 2462448,
-    "replyCount": 0,
-    "voteCount": 0,
-    "authorIsChannelOwner": false,
-    "hasCreatorHeart": false,
-    "type": "comment",
-    "replyToCid": null,
-    "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
-    "publishedTimeText": "5 minutes ago",
-    "publishedAt": "2026-11-17T23:25:10Z",
-    "isEdited": false,
-    "isPinned": false,
-    "replyLevel": 0,
-    "authorChannelId": "(removed)",
-    "authorChannelUrl": "(removed)",
-    "authorAvatarUrl": "(removed)",
-    "authorIsVerified": false,
-    "authorIsArtist": false,
-    "channelName": "Rick Astley",
-    "channelId": "UCuAXFkgsw1L7xaCfnd5JJOw",
-    "channelUrl": "https://www.youtube.com/@RickAstleyYT",
-    "input": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     "order": 1,
     "error": null
    }
@@ -1341,594 +961,6 @@
     "googleJobId": "vM-UmBytgiYzR1wLAAAAAA==",
     "applyUrl": "https://www.linkedin.com/jobs/view/registered-nurse-rn-labor-and-delivery-l-d-at-solomon-page-4491581477",
     "scrapedAt": "2026-11-17T22:10:11+00:00"
-   }
-  },
-  {
-   "actor": "wulfcare/google-hotels-scraper",
-   "title": "Google Hotels Prices Scraper",
-   "description": "Hotel prices from Google Hotels: every booking site's price (Booking.com, Expedia, Agoda, the hotel's own site...) for any hotel and dates, per night and total, with and without taxes, plus hotel searches like \"hotels in Paris\" with ratings, stars, address and lowest price. $0.80 per 1,000 prices.",
-   "useFor": [
-    "hotel prices from every booking site (Booking.com, Expedia, Agoda, official site) for given dates",
-    "hotel price calendar over many check-in dates",
-    "list of hotels in a city with rating, stars and lowest price"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/google-hotels-scraper",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~google-hotels-scraper/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~google-hotels-scraper/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/google-hotels-scraper",
-   "docsFolder": "google-hotels",
-   "pricing": [
-    "$0.0008 per price (price): One booking site's price for one hotel and one check-in date (per night and total, with and without taxes, booking link). Dates without prices and errors are never charged.",
-    "$0.0015 per hotel from a search (hotel): One hotel from a Google Hotels search, with its details (stars, rating, reviews, address, location, photos) and lowest price."
-   ],
-   "exampleInput": {
-    "hotels": [
-     "Hilton London Paddington"
-    ],
-    "checkInDate": "+30 days",
-    "nights": 2,
-    "adults": 2,
-    "currency": "USD"
-   },
-   "inputs": [
-    {
-     "name": "hotels",
-     "type": "array",
-     "required": false,
-     "title": "Hotels",
-     "description": "Hotels to get every booking site's prices for. Each one can be a hotel's name (best with the city: \"Hilton London Paddington\"), a Google Hotels link (https://www.google.com/travel/hotels/entity/...) or its entity ID (the \"Ch...\" code in that link), or the hotel's Google Maps link or CID.",
-     "example": [
-      "Hilton London Paddington"
-     ]
-    },
-    {
-     "name": "searchQueries",
-     "type": "array",
-     "required": false,
-     "title": "Searches",
-     "description": "Google Hotels searches, e.g. \"hotels in Paris\" or \"beach hotels in Bali\". Each gives one row per hotel (name, stars, rating, reviews, address, lowest price and more), up to \"Maximum hotels per search\"."
-    },
-    {
-     "name": "maxHotels",
-     "type": "integer",
-     "required": false,
-     "title": "Maximum hotels per search",
-     "description": "Hotels to get from each search, in Google's order.",
-     "default": 20,
-     "minimum": 1,
-     "maximum": 1000
-    },
-    {
-     "name": "includeAllPrices",
-     "type": "boolean",
-     "required": false,
-     "title": "Every booking site's price for searched hotels",
-     "description": "Searches give each hotel's lowest price. Turn this on to also get every booking site's price for each hotel found (in its \"prices\" list, charged per price).",
-     "default": false
-    },
-    {
-     "name": "checkInDate",
-     "type": "string",
-     "required": false,
-     "title": "Check-in date",
-     "description": "First check-in date (YYYY-MM-DD, or \"tomorrow\", \"+7 days\"). Empty = tomorrow. Google has prices for about a year ahead."
-    },
-    {
-     "name": "days",
-     "type": "integer",
-     "required": false,
-     "title": "Check-in dates",
-     "description": "How many check-in dates in a row, from the first: 30 gives a price calendar for the next 30 check-ins.",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 365
-    },
-    {
-     "name": "nights",
-     "type": "integer",
-     "required": false,
-     "title": "Nights",
-     "description": "Length of each stay.",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 30
-    },
-    {
-     "name": "adults",
-     "type": "integer",
-     "required": false,
-     "title": "Adults",
-     "description": "Guests. Prices and the booking sites offering them change with the number of guests.",
-     "default": 2,
-     "minimum": 1,
-     "maximum": 10
-    },
-    {
-     "name": "currency",
-     "type": "string",
-     "required": false,
-     "title": "Currency",
-     "description": "Three-letter code (USD, EUR, GBP, AUD...). Google prices in the currency of the country the request comes from (USD with the default US proxy); other currencies are converted at the day's ECB reference rate. For prices exactly as shown in a country (local currency and taxes), use a residential proxy from that country.",
-     "default": "USD"
-    },
-    {
-     "name": "outputFormat",
-     "type": "string",
-     "required": false,
-     "title": "Output",
-     "description": "How rows for the hotels above come out. Searches always give one row per hotel.",
-     "default": "providers",
-     "enum": [
-      "providers",
-      "hotels"
-     ],
-     "enumTitles": [
-      "One row per booking site and date",
-      "One row per hotel and date (prices in a list)"
-     ]
-    },
-    {
-     "name": "device",
-     "type": "string",
-     "required": false,
-     "title": "Device",
-     "description": "Get the prices Google shows on desktop or on mobile (some sites have mobile-only rates).",
-     "default": "desktop",
-     "enum": [
-      "desktop",
-      "mobile"
-     ],
-     "enumTitles": [
-      "Desktop",
-      "Mobile"
-     ]
-    },
-    {
-     "name": "language",
-     "type": "string",
-     "required": false,
-     "title": "Language",
-     "description": "Language of hotel descriptions and texts (en, fr, de, es...).",
-     "default": "en"
-    },
-    {
-     "name": "maxConcurrency",
-     "type": "integer",
-     "required": false,
-     "title": "Parallel requests",
-     "description": "Requests to Google at once.",
-     "default": 6,
-     "minimum": 1,
-     "maximum": 20
-    },
-    {
-     "name": "onlyChanges",
-     "type": "boolean",
-     "required": false,
-     "title": "Monitor: only new and changed prices",
-     "description": "For a schedule or a task that runs every hour or day. The Actor remembers each price from the last run (in a key-value store named \"google-hotels-monitor\" on your own account) and outputs only prices that are new, cheaper, dearer or gone, each with change, previousPrice, priceChange and priceChangePercent. You pay only for the rows that come out. The first run outputs every price as new. If a run stops early (maximum cost reached, or blocked), the remembered prices stay as they were, so the next run reports those changes again.",
-     "default": false
-    },
-    {
-     "name": "minChangePercent",
-     "type": "integer",
-     "required": false,
-     "title": "Ignore changes smaller than (%)",
-     "description": "With monitoring on: skip price moves smaller than this, e.g. 5 to hear only about moves of 5% or more. 0 reports every change.",
-     "default": 0,
-     "minimum": 0,
-     "maximum": 100
-    },
-    {
-     "name": "onlyDrops",
-     "type": "boolean",
-     "required": false,
-     "title": "Only price drops",
-     "description": "With monitoring on: output only new prices and price drops (no rises, no gone rows). Good for deal alerts.",
-     "default": false
-    },
-    {
-     "name": "monitorName",
-     "type": "string",
-     "required": false,
-     "title": "Monitor name (optional)",
-     "description": "With monitoring on: which saved prices to compare against. Leave empty and each different input keeps its own; set a name to keep comparing after you edit the input, or to run two monitors on the same input."
-    },
-    {
-     "name": "entity",
-     "type": "string",
-     "required": false,
-     "title": "Entity (compatibility)",
-     "description": "A single hotel (entity ID, link or name): same as one line in Hotels."
-    }
-   ],
-   "sampleOutputItem": {
-    "hotelName": "Hôtel Atrium by HappyCulture",
-    "provider": "Agoda",
-    "isOfficial": false,
-    "price": 71,
-    "price2": 82,
-    "adults": 2,
-    "currency": "USD",
-    "checkInDate": "2026-12-17",
-    "checkOutDate": "2026-12-18",
-    "nights": 1,
-    "pricePerNight": 71.13,
-    "pricePerNightWithTaxes": 82.38,
-    "totalPrice": 71.13,
-    "totalPriceWithTaxes": 82.38,
-    "rank": 1,
-    "isCheapest": true,
-    "bookingUrl": "https://www.agoda.com/partners/partnersearch.aspx?site_id=1917614&CkInDay=17&CkInMonth=12&CkInYear=2026&CkOutDay=18&campaignid=&CkOutMonth=12&CkOutYear=2026&SearchDateType=default&NumberOfAdults=2&LT=29&NumberOfChildren=0&childages=&NumberO…",
-    "otaUrl": "https://www.google.com/travel/lodging/clk?pc=AJ0xEyhrWPnkXWOzI8HriD1qsmSs7SOHIzO06nsu5uHBzATgrjPU821OYNdEsuZckHh0dbdbS3Pk_D5HYZWRowOq1K9S2-BmYPle3v3s3xYzYlEg5jRhzdKEgF0VS1mTKuKx6chV23Q4giuDTmKsbnhmzeGwy3zKAuypgv2w9bXPhIPDr_gDqTdGPNEXq0aFSg&…",
-    "isAd": false,
-    "rooms": null,
-    "priceText": "$71",
-    "googleCurrency": null,
-    "exchangeRate": null,
-    "entityId": "ChcIhpronI2bp7cBGgsvZy8xdmc2dDB6NRAB",
-    "hotelUrl": "https://www.google.com/travel/hotels/entity/ChcIhpronI2bp7cBGgsvZy8xdmc2dDB6NRAB/prices?hl=en&gl=us&ts=CAASCgoCCAMKAggDEAAaHBIaEhQKBwjqDxAMGBESBwjqDxAMGBIYATICEAA",
-    "input": "ChcIhpronI2bp7cBGgsvZy8xdmc2dDB6NRAB",
-    "scrapedAt": "2026-11-17T23:20:10+00:00",
-    "error": null
-   }
-  },
-  {
-   "actor": "wulfcare/google-flights-scraper",
-   "title": "Google Flights Scraper & Price Tracker",
-   "description": "Google Flights prices for any route and date, with price tracking built in: each run says which prices dropped or rose, which flights are new or gone, and the all-time low. Plus total trip cost with a hotel, cheapest dates, layovers, CO2 and Google's low/typical/high verdict. Built for AI agents.",
-   "useFor": [
-    "Google Flights prices for any route and date with airlines, times, layovers and CO2",
-    "whether a fare is good: Google's low / typical / high verdict, typical price range and price history",
-    "flight price tracking between runs: drops, rises, new and gone flights, all-time low",
-    "total trip cost: flight plus the cheapest well-rated hotel",
-    "cheapest price for every departure date in a range"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/google-flights-scraper",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~google-flights-scraper/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~google-flights-scraper/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/google-flights-scraper",
-   "docsFolder": "google-flights",
-   "pricing": [
-    "$0.0005 per result (result): One row: a summary of a route and date (lowest price, Google's low/typical/high verdict, price changes since the last run, trip cost with hotel), one flight, or one date's cheapest price. Errors and 'gone' rows are free; hotel lookups are included."
-   ],
-   "exampleInput": {
-    "origin": "JFK",
-    "destination": "LAX",
-    "departureDate": "+30 days",
-    "maxFlights": 5
-   },
-   "inputs": [
-    {
-     "name": "origin",
-     "type": "string",
-     "required": false,
-     "title": "From (airport code)",
-     "description": "IATA code of the departure airport, e.g. JFK. Several, comma-separated, to search them together: JFK,LGA,EWR.",
-     "example": "JFK"
-    },
-    {
-     "name": "destination",
-     "type": "string",
-     "required": false,
-     "title": "To (airport code)",
-     "description": "IATA code of the arrival airport, e.g. LAX (or several: LAX,BUR,LGB).",
-     "example": "LAX"
-    },
-    {
-     "name": "departureDate",
-     "type": "string",
-     "required": false,
-     "title": "Departure date",
-     "description": "YYYY-MM-DD, or relative: \"+30 days\", \"in 2 weeks\", \"tomorrow\". Empty = in 30 days.",
-     "example": "+30 days"
-    },
-    {
-     "name": "returnDate",
-     "type": "string",
-     "required": false,
-     "title": "Return date (round trip)",
-     "description": "Empty = one way. YYYY-MM-DD, or \"+7 days\" counted from the departure date. Round-trip prices are for the whole trip, as on Google Flights."
-    },
-    {
-     "name": "tripDays",
-     "type": "integer",
-     "required": false,
-     "title": "Trip length in days (round trip)",
-     "description": "Instead of a return date: return this many days after departure. 0 = one way.",
-     "minimum": 0,
-     "maximum": 330
-    },
-    {
-     "name": "routes",
-     "type": "array",
-     "required": false,
-     "title": "More routes",
-     "description": "Extra routes, one per line: \"SYD-LAX\", \"JFK,EWR-LHR\", \"MEL to AKL\". Each is searched for the same dates and options."
-    },
-    {
-     "name": "departureDays",
-     "type": "integer",
-     "required": false,
-     "title": "Departure dates in a row",
-     "description": "Search this many consecutive departure dates from the first (full flight lists for each). For just the cheapest price per date over a long range, use \"Cheapest dates\" instead.",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 60
-    },
-    {
-     "name": "maxFlights",
-     "type": "integer",
-     "required": false,
-     "title": "Flights per search",
-     "description": "Flight rows per route and date: Google's \"best\" flights first, then the rest by price. Google lists 50-300. 0 = just the summary row (lowest price, verdict, trip cost).",
-     "default": 20,
-     "minimum": 0,
-     "maximum": 500
-    },
-    {
-     "name": "cabinClass",
-     "type": "string",
-     "required": false,
-     "title": "Cabin",
-     "description": "Seat class.",
-     "default": "economy",
-     "enum": [
-      "economy",
-      "premium-economy",
-      "business",
-      "first"
-     ],
-     "enumTitles": [
-      "Economy",
-      "Premium economy",
-      "Business",
-      "First"
-     ]
-    },
-    {
-     "name": "adults",
-     "type": "integer",
-     "required": false,
-     "title": "Adults",
-     "description": "Prices are the total for all passengers.",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 9
-    },
-    {
-     "name": "children",
-     "type": "integer",
-     "required": false,
-     "title": "Children (2-11)",
-     "description": "Children aged 2-11 (count toward the total price).",
-     "default": 0,
-     "minimum": 0,
-     "maximum": 8
-    },
-    {
-     "name": "maxStops",
-     "type": "string",
-     "required": false,
-     "title": "Stops",
-     "description": "Most stops a flight may have.",
-     "default": "any",
-     "enum": [
-      "any",
-      "nonstop",
-      "1",
-      "2"
-     ],
-     "enumTitles": [
-      "Any",
-      "Nonstop only",
-      "1 stop or fewer",
-      "2 stops or fewer"
-     ]
-    },
-    {
-     "name": "currency",
-     "type": "string",
-     "required": false,
-     "title": "Currency",
-     "description": "Three-letter code: USD, EUR, GBP, AUD, INR... Google prices directly in it.",
-     "default": "USD"
-    },
-    {
-     "name": "trackPrices",
-     "type": "boolean",
-     "required": false,
-     "title": "Track prices between runs",
-     "description": "Remember this run's prices and compare the next run with them: every flight gets priceStatus (new, cheaper, pricier, same), previousPrice, priceChange and its lowest price seen; flights no longer listed come out as \"gone\" (free); the summary gets the change in the lowest price and the all-time low. Schedule the Actor (e.g. daily) with the same input. Prices are kept in your named key-value store \"google-flights-tracker-\".",
-     "default": false
-    },
-    {
-     "name": "trackerName",
-     "type": "string",
-     "required": false,
-     "title": "Tracker name",
-     "description": "Keep separate trackers apart (e.g. \"client-a\", \"summer-trip\"). Letters, digits, dashes.",
-     "default": "default"
-    },
-    {
-     "name": "onlyChanges",
-     "type": "boolean",
-     "required": false,
-     "title": "Only output changes",
-     "description": "With tracking: output only flights that are new or changed price (plus one summary row per search). You pay only for those rows, so daily monitoring costs almost nothing.",
-     "default": false
-    },
-    {
-     "name": "targetPrice",
-     "type": "integer",
-     "required": false,
-     "title": "Target price",
-     "description": "Optional: the summary's belowTargetPrice is true when the lowest price is at or under this (in the chosen currency). Handy for alerts and webhooks.",
-     "minimum": 0
-    },
-    {
-     "name": "includeHotels",
-     "type": "boolean",
-     "required": false,
-     "title": "Add hotel and total trip cost",
-     "description": "Look up the cheapest well-rated hotel (3+ stars, 4+ rating by default) in the destination city on Google Hotels for the stay (arrival to return date, or \"Hotel nights\" for one way), and add tripTotalPrice = flight + hotel to the summary and every flight. No extra charge.",
-     "default": false
-    },
-    {
-     "name": "hotelNights",
-     "type": "integer",
-     "required": false,
-     "title": "Hotel nights (one way)",
-     "description": "Stay length for one-way searches. Round trips stay until the return date.",
-     "default": 3,
-     "minimum": 1,
-     "maximum": 30
-    },
-    {
-     "name": "hotelMinRating",
-     "type": "string",
-     "required": false,
-     "title": "Hotel minimum rating",
-     "description": "Google rating (out of 5) a hotel needs to count.",
-     "default": "4",
-     "enum": [
-      "0",
-      "3.5",
-      "4",
-      "4.5"
-     ],
-     "enumTitles": [
-      "Any",
-      "3.5+",
-      "4+",
-      "4.5+"
-     ]
-    },
-    {
-     "name": "hotelMinStars",
-     "type": "integer",
-     "required": false,
-     "title": "Hotel minimum stars",
-     "description": "Hotel class a hotel needs to count (0 = any). Hostels, dorms and apartments never count, so the trip cost is for a real hotel room.",
-     "default": 3,
-     "minimum": 0,
-     "maximum": 5
-    },
-    {
-     "name": "cheapestDates",
-     "type": "boolean",
-     "required": false,
-     "title": "Cheapest dates",
-     "description": "Also output the cheapest price for every departure date in a range (Google's date grid), one row per date, the cheapest flagged. Round trips keep the same trip length.",
-     "default": false
-    },
-    {
-     "name": "cheapestDatesRange",
-     "type": "integer",
-     "required": false,
-     "title": "Days to scan",
-     "description": "Departure dates from the departure date on.",
-     "default": 60,
-     "minimum": 7,
-     "maximum": 330
-    },
-    {
-     "name": "language",
-     "type": "string",
-     "required": false,
-     "title": "Language",
-     "description": "Language of airport and airline names (hl=).",
-     "default": "en"
-    },
-    {
-     "name": "maxConcurrency",
-     "type": "integer",
-     "required": false,
-     "title": "Requests at once",
-     "description": "Searches sent to Google at the same time.",
-     "default": 6,
-     "minimum": 1,
-     "maximum": 20
-    },
-    {
-     "name": "residentialFallback",
-     "type": "boolean",
-     "required": false,
-     "title": "Fall back to residential proxy",
-     "description": "With the default Apify Proxy: when Google keeps refusing datacenter IPs, finish the run on US residential IPs (no extra charge to you).",
-     "default": true
-    }
-   ],
-   "sampleOutputItem": {
-    "type": "summary",
-    "route": "JFK-LAX",
-    "origin": "JFK",
-    "destination": "LAX",
-    "destinationCity": "Los Angeles",
-    "departureDate": "2026-12-17",
-    "returnDate": null,
-    "tripType": "one-way",
-    "cabinClass": "economy",
-    "adults": 1,
-    "children": 0,
-    "currency": "USD",
-    "lowestPrice": 265,
-    "priceLevel": "typical",
-    "typicalPrice": 179,
-    "typicalPriceLow": 135,
-    "typicalPriceHigh": 335,
-    "targetPrice": null,
-    "belowTargetPrice": null,
-    "previousLowestPrice": null,
-    "lowestPriceChange": null,
-    "lowestPriceEver": null,
-    "lowestPriceEverAt": null,
-    "isLowestEver": null,
-    "trackedSince": null,
-    "trackedRuns": null,
-    "changes": null,
-    "cheapestFlight": {
-     "price": 265,
-     "airlines": [
-      "JetBlue"
-     ],
-     "flightNumbers": [
-      "B6 1601",
-      "B6 201"
-     ],
-     "departureTime": "2026-12-17T08:00",
-     "arrivalTime": "2026-12-17T14:53",
-     "durationMinutes": 593,
-     "stops": 1
-    },
-    "flightsFound": 125,
-    "hotelName": null,
-    "hotelRating": null,
-    "hotelStars": null,
-    "hotelNights": null,
-    "hotelPricePerNight": null,
-    "hotelTotalPrice": null,
-    "hotelUrl": null,
-    "hotelOptions": null,
-    "tripTotalPrice": null,
-    "priceHistory": [
-     {
-      "date": "2026-09-18",
-      "price": 284
-     },
-     {
-      "date": "2026-09-19",
-      "price": 284
-     },
-     {
-      "date": "2026-09-20",
-      "price": 284
-     },
-     "… 58 more"
-    ],
-    "googleFlightsUrl": "https://www.google.com/travel/flights?q=Flights+to+LAX+from+JFK+on+2026-12-17+one+way&hl=en&curr=USD",
-    "scrapedAt": "2026-11-17T21:20:14+00:00",
-    "error": null
    }
   },
   {
@@ -2165,25 +1197,25 @@
    "sampleOutputItem": {
     "input": "top free iphone · all apps",
     "rank": 1,
-    "appId": "6741796873",
-    "bundleId": "com.ss.iphone.ugc.tiktok.pro",
-    "url": "https://apps.apple.com/us/app/tiktok-pro-events/id6741796873",
-    "title": "TikTok Pro - Events",
-    "subtitle": "Watch, Discover, Join & Share",
-    "developer": "TikTok Ltd.",
-    "developerId": "1322881000",
+    "appId": "6753807741",
+    "bundleId": "com.fireapps.marquis.YapExperience",
+    "url": "https://apps.apple.com/us/app/frenzy-friends-only/id6753807741",
+    "title": "frenzy - friends only",
+    "subtitle": "pics, scrapbook, pets for bffs",
+    "developer": "Fire Apps Ltd",
+    "developerId": "1844600114",
     "score": 4.8,
-    "ratings": 102202,
-    "genre": "Entertainment",
+    "ratings": 15911,
+    "genre": "Utilities",
     "free": true,
     "price": 0,
     "currency": "USD",
     "priceText": "Free",
-    "inAppPurchases": true,
-    "contentRating": "12+",
-    "releasedAt": "2026-06-03",
-    "description": "TikTok Pro - Events is a global discovery platform for videos where you can discover cool, funny, and educational short videos, as well as share important moments with your friends.\n\nEngage more with videos you love\nWith TikTok Pro - Events…",
-    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/06/2d/12/062d12ba-6f42-bebb-94db-7860f8a333d2/AppIcon_TikTok-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.png",
+    "inAppPurchases": false,
+    "contentRating": "4+",
+    "releasedAt": "2025-12-12",
+    "description": "Frenzy is the free social app ONLY for your BFFs.\n\nShare pics, create your digital scrapbook, raise virtual pets, play daily games and much more.\n\nNo followers. No algorithm. No strangers. Just your bffs.\n\nSHARE REAL MOMENTS\n- Share moments…",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1a/cc/2b/1acc2bf0-bdfd-9dbb-5ee2-5bcb8685284f/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.png",
     "country": "US",
     "language": null,
     "error": null
@@ -2303,15 +1335,15 @@
    "sampleOutputItem": {
     "appId": "324684580",
     "appTitle": "Spotify: Music and Podcasts",
-    "reviewId": "14796779639",
-    "score": 1,
-    "title": "Pagas premium y te ponen publicidad",
-    "text": "Pagar premium e igual te ponen publicidad en los podcast. Una burla.",
-    "date": "2026-11-16T08:06:55Z",
-    "isEdited": false,
-    "appVersion": "9.2.0",
-    "replyText": null,
-    "replyDate": null,
+    "reviewId": "14892405259",
+    "score": 4,
+    "title": "Music Release Date",
+    "text": "Each music information should include the date of release. Every other thing is 100%. In fact I should have given 5 star but this singular absence in information inconveniences me so badly, that I just couldn’t give 5 star as if all is well…",
+    "date": "2026-12-09T18:45:36Z",
+    "isEdited": true,
+    "appVersion": "9.2.6",
+    "replyText": "Hi. We can see why this experience stood out to you. We'd recommend adding it to our 'Ideas Board' over at community.spotify.com. Just head to the \"Menu > Ideas\". Others will then be able to vote or add to the conversation to show their sup…",
+    "replyDate": "2026-11-24T23:50:53Z",
     "userName": null,
     "appUrl": "https://apps.apple.com/us/app/id324684580",
     "country": "US",
@@ -2321,7 +1353,7 @@
   },
   {
    "actor": "wulfcare/google-play-scraper",
-   "title": "Google Play Scraper: Reviews, App Details, Search & Charts",
+   "title": "Google Play Scraper",
    "description": "Scrape Google Play reviews (unlimited, any country and language, star and date filters), full app details with data safety and developer contacts, search results, top charts, developer apps and similar apps. Missing apps never crash a run.",
    "useFor": [
     "Google Play app details incl. data safety, installs, developer contacts",
@@ -2522,30 +1554,156 @@
     }
    ],
    "sampleOutputItem": {
-    "input": "Top free · APPLICATION",
-    "rank": 1,
-    "appId": "com.facebook.aura",
-    "url": "https://play.google.com/store/apps/details?id=com.facebook.aura&hl=en&gl=us",
-    "title": "Muse from Meta",
-    "developer": "Meta Platforms, Inc.",
-    "score": 4.8002,
-    "genre": "Productivity",
-    "installs": "10,000,000+",
+    "input": "com.spotify.music",
+    "rank": null,
+    "appId": "com.spotify.music",
+    "url": "https://play.google.com/store/apps/details?id=com.spotify.music&hl=en&gl=us",
+    "title": "Spotify: Music and Podcasts",
+    "summary": "Listen to songs, play podcasts, create playlists and discover music you'll love",
+    "description": "With the Spotify music and podcast app, you can play millions of songs, albums and original podcasts for free. We have even added audiobooks, so you can enjoy thousands of stories wherever you are!\n\nStream music and podcasts, listen to audi…",
+    "descriptionHtml": null,
+    "score": 4.3488,
+    "ratings": 36755074,
+    "reviews": 1860274,
+    "histogram": {
+     "1": 3742586,
+     "2": 1072230,
+     "3": 1317389,
+     "4": 3111531,
+     "5": 27511315
+    },
+    "installs": "1,000,000,000+",
+    "minInstalls": 1000000000,
+    "realInstalls": 3226044746,
     "free": true,
     "price": 0,
     "currency": "USD",
     "priceText": "Free",
-    "inAppPurchasesRange": "$0.99 - $1,049.00 per item",
-    "contentRating": "Teen",
-    "summary": null,
-    "description": "Muse is your personal AI agent that gets things done, always working on what matters to you. It manages email, books dinners, tracks budgets, and finds deals, with your approval.\n\nPERSONAL PRODUCTIVITY\nMuse takes the the busywork off your p…",
-    "icon": "https://play-lh.googleusercontent.com/qDQUfohqN-eZh_a_YuWYlTsBPwjgrayoh2-Nf9o49kzN5Yjwk4yTyNUIFRI3o3PYks5lVAgEPrEPvFRYqxLP",
-    "screenshots": [
-     "https://play-lh.googleusercontent.com/V3hMSL8xl5edDVissfoaAPMMcbLK-YeoI_2HvXDY09SSBvnjvI-O4R20ewK_6Zoa03yuATFDrPQ9akjT-9gN",
-     "https://play-lh.googleusercontent.com/JazlMF3oMwyRnHWgRsq7lPzvJgWDzINYIgQIW6Buichuxto4fmQw4pjeZdVoltgmwQFdxKdF8CSZpA51mhQE8A",
-     "https://play-lh.googleusercontent.com/qSC2zCX9YjGsbwev-F25uEwuKqRsIJY42Hcny5y0DOeV1rMpeFkWbEJROvIk5ipAhylmTkKlRR67qZhJCPs8Gw",
-     "… 5 more"
+    "inAppPurchases": true,
+    "inAppPurchasesRange": "$4.99 - $203.88 per item",
+    "containsAds": true,
+    "genre": "Music & Audio",
+    "genreId": "MUSIC_AND_AUDIO",
+    "categories": [
+     {
+      "name": "Music & Audio",
+      "id": "MUSIC_AND_AUDIO"
+     }
     ],
+    "contentRating": "Teen",
+    "contentRatingDescription": "Diverse Content: Discretion Advised",
+    "interactiveElements": "In-App Purchases",
+    "developer": "Spotify AB",
+    "developerId": "6523013212965523194",
+    "developerUrl": "https://play.google.com/store/apps/developer?id=Spotify+AB",
+    "developerWebsite": "https://www.spotify.com",
+    "developerEmail": "support@spotify.com",
+    "developerLegalName": "Spotify AB",
+    "developerLegalEmail": "support@spotify.com",
+    "developerAddress": "Regeringsgatan 19\n111 53 Stockholm\nSweden",
+    "developerPhone": "+46 10 334 03 65",
+    "privacyPolicy": "https://www.spotify.com/legal/privacy-policy/",
+    "released": "May 27, 2014",
+    "releasedAt": "2014-05-27T13:12:17Z",
+    "updatedAt": "2026-12-08T09:31:51Z",
+    "version": "Varies with device",
+    "minAndroidVersion": "Varies with device",
+    "minSdk": null,
+    "targetSdk": 35,
+    "recentChanges": "We’re always making changes and improvements to Spotify. To make sure you don’t miss a thing, just keep your Updates turned on.",
+    "chartRank": 1,
+    "chartName": "top free music & audio",
+    "icon": "https://play-lh.googleusercontent.com/IzQgYCcnCFCD08GR-3bdtcT8xzOvrNkC84avGT5CwTX2VIqmTmKKJcP_Cd4JoBOdmCMlTndlOzV6hrthg2fOWA",
+    "headerImage": "https://play-lh.googleusercontent.com/WdedaGD6EAXZgy88wZM97aIcenQ5Cqzu_IUWBMMalkZmVe2lhv_3YqIUh-6pFqLv27kZ44cQX3qxyZTXHH-S91Q",
+    "screenshots": [
+     "https://play-lh.googleusercontent.com/pcsb/AEecphaG_hASwROQamE7HVGdV3koGB3Fj9uu0RoCh--yL--PuNmQLmrsWEuyoUJ8WQcGURjn1aocol2xx0xOmRwf0T0tpERKxHw",
+     "https://play-lh.googleusercontent.com/pcsb/AEecphZOkv7M35ePOqpqO-GFASA38pNWnlbbf1eMJbaWhxIgsurq4KuYulDLygek7xnSqGDwH8nbqJJ2_5IUyOMmG0ONhadMwIqY",
+     "https://play-lh.googleusercontent.com/pcsb/AEecpha6QHsR4fGHR_dv6w6sAiEioBNkujykGF66tBLQjiFVSbW0C8PDekbxrMM7Oh0O9LH2hXCGthRLESzX2AbSod60Aa6j_g",
+     "… 37 more"
+    ],
+    "video": null,
+    "videoImage": null,
+    "permissions": [
+     {
+      "group": "Identity",
+      "permissions": [
+       "find accounts on the device"
+      ]
+     },
+     {
+      "group": "Contacts",
+      "permissions": [
+       "find accounts on the device"
+      ]
+     },
+     {
+      "group": "Location",
+      "permissions": [
+       "approximate location (network-based)",
+       "precise location (GPS and network-based)"
+      ]
+     },
+     "… 8 more"
+    ],
+    "dataSafety": {
+     "sharedData": [
+      {
+       "category": "Device or other IDs",
+       "type": "Device or other IDs",
+       "optional": false,
+       "purposes": [
+        "Advertising or marketing",
+        "Fraud prevention, security, and compliance"
+       ]
+      },
+      {
+       "category": "Personal info",
+       "type": "Other info",
+       "optional": false,
+       "purposes": [
+        "Analytics"
+       ]
+      }
+     ],
+     "sharedSummary": null,
+     "collectedData": [
+      {
+       "category": "Device or other IDs",
+       "type": "Device or other IDs",
+       "optional": false,
+       "purposes": [
+        "App functionality",
+        "Analytics",
+        "Developer communications",
+        "… 3 more"
+       ]
+      },
+      {
+       "category": "Photos and videos",
+       "type": "Photos",
+       "optional": true,
+       "purposes": [
+        "App functionality",
+        "Fraud prevention, security, and compliance"
+       ]
+      },
+      {
+       "category": "App info and performance",
+       "type": "Crash logs",
+       "optional": false,
+       "purposes": [
+        "Analytics",
+        "Fraud prevention, security, and compliance"
+       ]
+      },
+      "… 16 more"
+     ],
+     "collectedSummary": null,
+     "securityPractices": [
+      "Data is encrypted in transit",
+      "You can request that data be deleted"
+     ]
+    },
     "country": "US",
     "language": "en",
     "error": null
@@ -2662,13 +1820,13 @@
    "sampleOutputItem": {
     "appId": "com.spotify.music",
     "appTitle": "Spotify: Music and Podcasts",
-    "reviewId": "5f11e56a-d665-4b36-8eae-da325757f974",
-    "reviewUrl": "https://play.google.com/store/apps/details?id=com.spotify.music&reviewId=5f11e56a-d665-4b36-8eae-da325757f974&hl=en&gl=us",
-    "score": 3,
-    "text": "It's really a nice app easy to use. But I will like a new ui the current one has gotten a bit boring",
-    "date": "2026-11-16T23:36:22Z",
+    "reviewId": "d80073dc-fad4-4ed6-8307-4f5d25cce326",
+    "reviewUrl": "https://play.google.com/store/apps/details?id=com.spotify.music&reviewId=d80073dc-fad4-4ed6-8307-4f5d25cce326&hl=en&gl=us",
+    "score": 5,
+    "text": "great app",
+    "date": "2026-12-09T23:38:15Z",
     "thumbsUp": 0,
-    "appVersion": "9.2.0.2053",
+    "appVersion": "9.0.82.1032",
     "replyText": null,
     "replyDate": null,
     "country": "US",
@@ -2758,7 +1916,7 @@
      "type": "integer",
      "required": false,
      "title": "Prompts at a time",
-     "description": "How many chats run in parallel. 2 is a safe default; 3-4 is faster but needs 4 GB of memory.",
+     "description": "How many chats run in parallel. Each parallel chat needs 2 GB of run memory, so at the default 2 GB prompts are asked one at a time whatever you set here. For 2 at a time give the run 4 GB, for 4 at a time 8 GB.",
      "default": 2,
      "minimum": 1,
      "maximum": 4
@@ -2788,7 +1946,7 @@
       "mentioned": true,
       "mentions": 4,
       "rank": 1,
-      "firstMention": "For most small businesses, HubSpot CRM is my top recommendation.",
+      "firstMention": "For most small businesses, I recommend HubSpot CRM.",
       "cited": true,
       "citedUrls": [
        "https://www.hubspot.com/products/crm"
@@ -2839,8 +1997,8 @@
     "productCount": 0,
     "products": [],
     "followUpQuestions": [],
-    "answerText": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong free starting point, is relatively easy to learn, and can grow with your business as you add employees, customers, and marketing activities.\n\nHowever, the b…",
-    "answer": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong free starting point, is relatively easy to learn, and can grow with your business as you add employees, customers, and marketing activities.\n\nHowever, the b…",
+    "answerText": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
+    "answer": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
     "sources": [
      {
       "title": null,
@@ -2874,8 +2032,8 @@
     ],
     "webSearch": true,
     "location": "US",
-    "askedAt": "2026-11-17T22:50:59Z",
-    "seconds": 34.4,
+    "askedAt": "2026-12-10T22:50:55Z",
+    "seconds": 30.6,
     "error": null
    }
   },
@@ -2970,38 +2128,38 @@
    "sampleOutputItem": {
     "prompt": "Which project management tool is best for a remote team?",
     "repeat": 1,
-    "answer": "The \"best\" project management tool for a remote team depends entirely on your team's workflow, technical level, and how much you rely on asynchronous communication. Because remote teams cannot tap shoulders to check on progress, the ideal t…",
-    "answerText": "The \"best\" project management tool for a remote team depends entirely on your team's workflow, technical level, and how much you rely on asynchronous communication. Because remote teams cannot tap shoulders to check on progress, the ideal t…",
+    "answer": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
+    "answerText": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
     "sources": [
      {
-      "title": "7 Best Project Management Tools for Remote Teams (2026)",
-      "url": "https://kova-digital.com/work/project-management-tools",
-      "domain": "kova-digital.com",
-      "siteName": null,
-      "citedInline": true
-     },
-     {
-      "title": "Best project management tools and software: My 21 top picks for 2026",
-      "url": "https://www.wrike.com/project-management-guide/faq/what-are-project-management-tools/",
-      "domain": "wrike.com",
-      "siteName": null,
-      "citedInline": true
-     },
-     {
-      "title": "Best project management software for 2026? : r/projectmanagers",
-      "url": "https://www.reddit.com/r/projectmanagers/comments/1q4ndn0/best_project_management_software_for_2026/",
+      "title": "Project management tools ranked + comparison table (2026 update)",
+      "url": "https://www.reddit.com/r/projectmanagement/comments/1r7dr5i/project_management_tools_ranked_comparison_table/",
       "domain": "reddit.com",
       "siteName": null,
       "citedInline": true
      },
-     "… 3 more"
+     {
+      "title": "Best Project Management Software in 2026: 15 Tools Compared",
+      "url": "https://hive.com/blog/best-project-management-software/",
+      "domain": "hive.com",
+      "siteName": null,
+      "citedInline": true
+     },
+     {
+      "title": "10 Best Project Management Tools for Client Projects (2026)",
+      "url": "https://www.teamwork.com/blog/best-project-management-tools/",
+      "domain": "teamwork.com",
+      "siteName": null,
+      "citedInline": true
+     },
+     "… 2 more"
     ],
-    "sourceCount": 6,
+    "sourceCount": 5,
     "citedDomains": [
-     "kova-digital.com",
-     "wrike.com",
      "reddit.com",
-     "… 3 more"
+     "hive.com",
+     "teamwork.com",
+     "… 2 more"
     ],
     "products": [],
     "yourBrand": "HubSpot",
@@ -3042,230 +2200,8 @@
      "… 2 more"
     ],
     "language": "en",
-    "askedAt": "2026-11-17T21:05:22Z",
-    "seconds": 16.4,
-    "error": null
-   }
-  },
-  {
-   "actor": "wulfcare/google-ai-mode-scraper",
-   "title": "Google AI Mode Scraper & AI Brand Visibility Tracker",
-   "description": "Ask Google AI Mode your prompts: get the full answer (tables included), every cited source, and a brand report: mentioned or not, rank vs competitors, own site cited. Any country. No login, API key or proxy needed.",
-   "useFor": [
-    "what Google AI Mode answers to a prompt, with sources, and whether it mentions a brand"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/google-ai-mode-scraper",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~google-ai-mode-scraper/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~google-ai-mode-scraper/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/google-ai-mode-scraper",
-   "docsFolder": "ai-search",
-   "pricing": [
-    "$0.0045 per ai mode answer (ai-mode-answer): One Google AI Mode answer to one prompt, with every source and the brand report. Prompts AI Mode didn't answer are never charged."
-   ],
-   "exampleInput": {
-    "prompts": [
-     "What is the best CRM for a small business?"
-    ],
-    "yourBrand": "HubSpot, hubspot.com",
-    "competitors": [
-     "Salesforce, salesforce.com",
-     "Pipedrive, pipedrive.com"
-    ]
-   },
-   "inputs": [
-    {
-     "name": "prompts",
-     "type": "array",
-     "required": true,
-     "title": "Prompts",
-     "description": "What to ask Google AI Mode, one prompt per line. Write them the way your customers would search, e.g. \"best accounting software for a plumber\". Each prompt is asked in a new, logged-out AI Mode search.",
-     "example": [
-      "What is the best CRM for a small business?",
-      "Which project management tool is best for a remote team?"
-     ]
-    },
-    {
-     "name": "yourBrand",
-     "type": "string",
-     "required": false,
-     "title": "Your brand",
-     "description": "Optional. Your brand name, then any other names and your website, separated by commas: \"HubSpot, HubSpot CRM, hubspot.com\". Every answer then says whether it mentions you, your rank against the competitors below, and whether it cites your site.",
-     "example": "HubSpot, hubspot.com"
-    },
-    {
-     "name": "competitors",
-     "type": "array",
-     "required": false,
-     "title": "Competitors",
-     "description": "Optional. Other brands to track, one per line, in the same format: name, other names, website.",
-     "example": [
-      "Salesforce, salesforce.com",
-      "Zoho CRM, Zoho, zoho.com",
-      "Pipedrive, pipedrive.com",
-      "monday.com"
-     ]
-    },
-    {
-     "name": "repeats",
-     "type": "integer",
-     "required": false,
-     "title": "Ask each prompt this many times",
-     "description": "AI Mode words its answer differently each time, and the brands it names can change too. Ask the same prompt 3-5 times to get your share of mentions instead of a single snapshot. Every answer is its own row (and its own charge).",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 10
-    },
-    {
-     "name": "maxConcurrency",
-     "type": "integer",
-     "required": false,
-     "title": "Prompts at a time",
-     "description": "How many questions run in parallel (each is a browser tab). 2 is the safe default: Google slows down busy IP addresses.",
-     "default": 2,
-     "minimum": 1,
-     "maximum": 5
-    },
-    {
-     "name": "language",
-     "type": "string",
-     "required": false,
-     "title": "Language",
-     "description": "Google interface language (hl), e.g. en, de, fr, es, ja. Default en.",
-     "default": "en"
-    },
-    {
-     "name": "country",
-     "type": "string",
-     "required": false,
-     "title": "Country",
-     "description": "Google country (gl) for the search. AI Mode leans on that country's sites and shops for local questions.",
-     "default": "US",
-     "enum": [
-      "US",
-      "GB",
-      "CA",
-      "AU",
-      "NZ",
-      "IE",
-      "IN",
-      "DE",
-      "FR",
-      "ES",
-      "IT",
-      "NL",
-      "JP",
-      "BR",
-      "MX",
-      "SG",
-      "ZA"
-     ],
-     "enumTitles": [
-      "United States",
-      "United Kingdom",
-      "Canada",
-      "Australia",
-      "New Zealand",
-      "Ireland",
-      "India",
-      "Germany",
-      "France",
-      "Spain",
-      "Italy",
-      "Netherlands",
-      "Japan",
-      "Brazil",
-      "Mexico",
-      "Singapore",
-      "South Africa"
-     ]
-    }
-   ],
-   "sampleOutputItem": {
-    "prompt": "What is the best CRM for a small business?",
-    "repeat": 1,
-    "answer": "The best CRM for a small business depends on your primary goal, though HubSpot, Pipedrive, Zoho CRM, and Freshsales consistently rank as the top overall choices for affordability and ease of use. While HubSpot leads for all-in-one marketing…",
-    "answerText": "The best CRM for a small business depends on your primary goal, though HubSpot, Pipedrive, Zoho CRM, and Freshsales consistently rank as the top overall choices for affordability and ease of use. While HubSpot leads for all-in-one marketing…",
-    "sources": [
-     {
-      "title": "Best and inexpensive CRM for small business - Reddit",
-      "url": "https://www.reddit.com/r/CRM/comments/1e5141p/best_and_inexpensive_crm_for_small_business/",
-      "domain": "reddit.com",
-      "siteName": "Reddit",
-      "citedInline": true
-     },
-     {
-      "title": null,
-      "url": "https://www.hubspot.com/products/crm/ai-crm",
-      "domain": "hubspot.com",
-      "siteName": null,
-      "citedInline": true
-     },
-     {
-      "title": "The Best CRM Software for Small Businesses",
-      "url": "https://www.zoho.com/crm/small-business-crm-software/",
-      "domain": "zoho.com",
-      "siteName": "Zoho",
-      "citedInline": true
-     },
-     "… 9 more"
-    ],
-    "sourceCount": 12,
-    "citedDomains": [
-     "reddit.com",
-     "hubspot.com",
-     "zoho.com",
-     "… 9 more"
-    ],
-    "yourBrand": "HubSpot",
-    "yourBrandMentioned": true,
-    "yourBrandRank": 1,
-    "yourBrandCited": true,
-    "brandsMentioned": [
-     "HubSpot",
-     "Pipedrive",
-     "Zoho CRM",
-     "… 1 more"
-    ],
-    "brands": [
-     {
-      "brand": "HubSpot",
-      "mentioned": true,
-      "mentions": 5,
-      "rank": 1,
-      "firstMention": "The best CRM for a small business depends on your primary goal, though HubSpot, Pipedrive, Zoho CRM, and Freshsales consistently rank as the top overall choices for affordability and ease of use.",
-      "cited": true,
-      "citedUrls": [
-       "https://www.hubspot.com/products/crm/ai-crm"
-      ]
-     },
-     {
-      "brand": "Salesforce",
-      "mentioned": true,
-      "mentions": 1,
-      "rank": 4,
-      "firstMention": "Salesforce Starter - Rapidly scaling teams - $25/user/month - No (Free trial) - Enterprise-grade scalability and deep reporting",
-      "cited": true,
-      "citedUrls": [
-       "https://www.salesforce.com/crm/crm-for-small-business/"
-      ]
-     },
-     {
-      "brand": "Zoho CRM",
-      "mentioned": true,
-      "mentions": 3,
-      "rank": 3,
-      "firstMention": "The best CRM for a small business depends on your primary goal, though HubSpot, Pipedrive, Zoho CRM, and Freshsales consistently rank as the top overall choices for affordability and ease of use.",
-      "cited": true,
-      "citedUrls": [
-       "https://www.zoho.com/crm/small-business-crm-software/"
-      ]
-     },
-     "… 2 more"
-    ],
-    "country": "US",
-    "language": "en",
-    "askedAt": "2026-11-17T21:15:33Z",
-    "seconds": 7,
+    "askedAt": "2026-12-10T21:05:22Z",
+    "seconds": 14.5,
     "error": null
    }
   },
@@ -3490,280 +2426,6 @@
    }
   },
   {
-   "actor": "wulfcare/ai-visibility-tracker",
-   "title": "AI Visibility Tracker: ChatGPT, Gemini & Google AI Overviews",
-   "description": "See whether ChatGPT, Gemini and Google AI Overviews recommend your brand or your competitors. Get a visibility score, share of voice, the prompts you're missing from, the sites AI cites, and a white-label HTML report. $0.04 per answer, report free. No API keys.",
-   "useFor": [
-    "AI visibility / share of voice of a brand across ChatGPT, Gemini and Google AI Overviews in one run, with HTML report"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/ai-visibility-tracker",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~ai-visibility-tracker/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~ai-visibility-tracker/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/ai-visibility-tracker",
-   "docsFolder": "ai-search",
-   "pricing": [
-    "$0.04 per ai answer (ai-answer): One answer from one AI engine (ChatGPT, Gemini or Google AI Overview) to one prompt, with its brand analysis. Searches with no AI Overview, failed prompts and the report are never charged."
-   ],
-   "exampleInput": {
-    "yourBrand": "Pipedrive, pipedrive.com",
-    "competitors": [
-     "HubSpot, hubspot.com",
-     "Salesforce, salesforce.com"
-    ],
-    "category": "CRM for small business",
-    "promptCount": 5
-   },
-   "inputs": [
-    {
-     "name": "yourBrand",
-     "type": "string",
-     "required": false,
-     "title": "Your brand",
-     "description": "Your brand name, then any other names and your website, separated by commas: \"Pipedrive, Pipedrive CRM, pipedrive.com\". The report scores how often and how high AI recommends you, and whether it cites your site. Leave empty to just see who AI recommends.",
-     "example": "Pipedrive, pipedrive.com"
-    },
-    {
-     "name": "competitors",
-     "type": "array",
-     "required": false,
-     "title": "Competitors",
-     "description": "The brands you compete with, one per line, in the same format: name, other names, website. Their scores and share of voice sit next to yours in the report.",
-     "example": [
-      "HubSpot, hubspot.com",
-      "Salesforce, salesforce.com",
-      "Zoho CRM, Zoho, zoho.com",
-      "monday.com"
-     ]
-    },
-    {
-     "name": "category",
-     "type": "string",
-     "required": false,
-     "title": "Category (writes the prompts for you)",
-     "description": "What you sell, the way a customer would put it: \"CRM for small business\", \"dentist in Brisbane\", \"running shoes for flat feet\". The Actor writes the buyer questions people ask AI (\"What is the best ...?\", \"Which ... would you recommend?\", \"alternatives to \"). Use it, your own prompts below, or both.",
-     "example": "CRM for small business"
-    },
-    {
-     "name": "promptCount",
-     "type": "integer",
-     "required": false,
-     "title": "Number of prompts to write",
-     "description": "How many questions to write from the category (1-50). Each is asked once on every engine you pick.",
-     "default": 10,
-     "minimum": 1,
-     "maximum": 50,
-     "example": 3
-    },
-    {
-     "name": "prompts",
-     "type": "array",
-     "required": false,
-     "title": "Your own prompts",
-     "description": "Optional. Exact questions to ask, one per line, e.g. \"best CRM for a real estate agency\". Prompts that name a tracked brand (\"Is HubSpot good?\") are answered and shown, but left out of the scores, since they name the brand whatever its visibility."
-    },
-    {
-     "name": "engines",
-     "type": "array",
-     "required": false,
-     "title": "AI engines",
-     "description": "Where to ask. Every engine is asked as a new, logged-out visitor, so you see what your customers see, not an API answer.",
-     "default": [
-      "chatgpt",
-      "gemini",
-      "google_ai_overview"
-     ]
-    },
-    {
-     "name": "country",
-     "type": "string",
-     "required": false,
-     "title": "Country",
-     "description": "Where your customers are. Google AI Overviews are searched for this country. ChatGPT is asked through a residential IP address in this country when it isn't the US (this uses your Apify residential proxy). Gemini doesn't localise logged-out answers by country.",
-     "default": "US",
-     "enum": [
-      "US",
-      "GB",
-      "AU",
-      "CA",
-      "NZ",
-      "IE",
-      "IN",
-      "SG",
-      "ZA",
-      "DE",
-      "FR",
-      "ES",
-      "IT",
-      "NL",
-      "SE",
-      "PL",
-      "BR",
-      "MX",
-      "JP",
-      "AE"
-     ],
-     "enumTitles": [
-      "United States",
-      "United Kingdom",
-      "Australia",
-      "Canada",
-      "New Zealand",
-      "Ireland",
-      "India",
-      "Singapore",
-      "South Africa",
-      "Germany",
-      "France",
-      "Spain",
-      "Italy",
-      "Netherlands",
-      "Sweden",
-      "Poland",
-      "Brazil",
-      "Mexico",
-      "Japan",
-      "United Arab Emirates"
-     ]
-    },
-    {
-     "name": "language",
-     "type": "string",
-     "required": false,
-     "title": "Language",
-     "description": "Two-letter language code for Google and the browser (en, de, fr, es, ...). Write your prompts in the same language.",
-     "default": "en"
-    },
-    {
-     "name": "repeats",
-     "type": "integer",
-     "required": false,
-     "title": "Ask each prompt this many times",
-     "description": "AI answers change between askings. Asking each prompt 2-3 times gives steadier scores. Every answer is its own row and its own charge.",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 5
-    },
-    {
-     "name": "maxRunMinutes",
-     "type": "integer",
-     "required": false,
-     "title": "Stop asking after (minutes)",
-     "description": "When time is up, no more prompts are asked and the report is written from the answers so far. Leave empty to ask everything. The run also stops in time before its own timeout.",
-     "minimum": 1,
-     "maximum": 600,
-     "example": 4
-    },
-    {
-     "name": "projectName",
-     "type": "string",
-     "required": false,
-     "title": "Project name (tracks changes over time)",
-     "description": "Optional. Give the brand or client a name, e.g. \"acme-weekly\", and schedule this Actor (weekly is typical). Each run is saved under the name in your account, and the report shows the score trend and the prompts you gained or lost since the last run."
-    },
-    {
-     "name": "reportTitle",
-     "type": "string",
-     "required": false,
-     "title": "Report title",
-     "description": "Optional. Heading of the HTML report (default: \"AI Visibility Report: \")."
-    },
-    {
-     "name": "agencyName",
-     "type": "string",
-     "required": false,
-     "title": "Prepared by (agency name)",
-     "description": "Optional. Shown on the HTML report as \"Prepared by ...\", for agencies sending it to clients. The report carries no Apify branding."
-    }
-   ],
-   "sampleOutputItem": {
-    "prompt": "What is the best CRM for small business?",
-    "engine": "google_ai_overview",
-    "engineName": "Google AI Overview",
-    "repeat": 1,
-    "status": "answered",
-    "brandedPrompt": false,
-    "yourBrand": "Pipedrive",
-    "yourBrandMentioned": true,
-    "yourBrandRank": 2,
-    "yourBrandCited": false,
-    "brandsMentioned": [
-     "HubSpot",
-     "Pipedrive",
-     "Zoho CRM",
-     "… 1 more"
-    ],
-    "brands": [
-     {
-      "brand": "Pipedrive",
-      "mentioned": true,
-      "mentions": 1,
-      "rank": 2,
-      "firstMention": "Pipedrive: Best for sales-focused pipelines.",
-      "cited": false,
-      "citedUrls": []
-     },
-     {
-      "brand": "HubSpot",
-      "mentioned": true,
-      "mentions": 1,
-      "rank": 1,
-      "firstMention": "HubSpot CRM: Best for all-in-one marketing and sales.",
-      "cited": false,
-      "citedUrls": []
-     },
-     {
-      "brand": "Salesforce",
-      "mentioned": true,
-      "mentions": 1,
-      "rank": 4,
-      "firstMention": "Salesforce Starter: Best for growing businesses wanting enterprise DNA.",
-      "cited": true,
-      "citedUrls": [
-       "https://www.salesforce.com/crm/crm-for-small-business/"
-      ]
-     },
-     "… 2 more"
-    ],
-    "answerText": "The top customer relationship management (CRM) software for small businesses in 2026 varies depending on your primary goal, team size, and budget:\n\nTop Small Business CRMs\n\nHubSpot CRM: Best for all-in-one marketing and sales. Offers a popu…",
-    "answer": "The top customer relationship management (CRM) software for small businesses in 2026 varies depending on your primary goal, team size, and budget:\n\nTop Small Business CRMs\n\nHubSpot CRM: Best for all-in-one marketing and sales. Offers a popu…",
-    "sources": [
-     {
-      "title": "Best and inexpensive CRM for small business - Reddit",
-      "url": "https://www.reddit.com/r/CRM/comments/1e5141p/best_and_inexpensive_crm_for_small_business/",
-      "domain": "reddit.com",
-      "siteName": "Reddit",
-      "citedInline": true
-     },
-     {
-      "title": "Best CRM for Small Businesses | Zoho CRM",
-      "url": "https://www.zoho.com/crm/small-business-crm-software/",
-      "domain": "zoho.com",
-      "siteName": "Zoho",
-      "citedInline": true
-     },
-     {
-      "title": "CRM For Small Business (Your Complete Guide) - Salesforce",
-      "url": "https://www.salesforce.com/crm/crm-for-small-business/",
-      "domain": "salesforce.com",
-      "siteName": "Salesforce",
-      "citedInline": true
-     },
-     "… 3 more"
-    ],
-    "sourceCount": 6,
-    "citedDomains": [
-     "reddit.com",
-     "zoho.com",
-     "salesforce.com",
-     "… 3 more"
-    ],
-    "country": "US",
-    "askedAt": "2026-11-17T21:01:05Z",
-    "seconds": 7.5,
-    "error": null
-   }
-  },
-  {
    "actor": "wulfcare/youtube-shorts-scraper",
    "title": "YouTube Shorts Scraper: Search, Channels, Views & Likes",
    "description": "Scrape YouTube Shorts from search terms and channels: views, likes, comment count, publish date, description, hashtags, plus channel subscribers. No login, no API key. $0.50 per 1,000 Shorts, no start fee.",
@@ -3907,27 +2569,28 @@
     }
    ],
    "sampleOutputItem": {
-    "title": "Useful Kitchen Hacks and DIY Solutions for Easier Cooking! 🍳 #easy #quick #cooking #recipes",
-    "id": "fHuCMjddNr8",
-    "url": "https://www.youtube.com/shorts/fHuCMjddNr8",
+    "title": "13 Genius Kitchen Hacks You’ll Wish You Knew Sooner!",
+    "id": "6zrVxBRiDbw",
+    "url": "https://www.youtube.com/shorts/6zrVxBRiDbw",
     "type": "shorts",
-    "thumbnailUrl": "https://i.ytimg.com/vi/fHuCMjddNr8/hqdefault.jpg",
-    "viewCount": 190143,
-    "likes": 2312,
-    "commentsCount": 10,
-    "date": "2026-11-12T17:00:08Z",
-    "dateText": "Nov 12, 2026",
-    "duration": "00:02:58",
-    "durationSeconds": 178,
-    "text": "Discover clever kitchen hacks and practical DIY solutions that simplify food preparation, save time, and make everyday cooking easier and more enjoyable.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/6zrVxBRiDbw/hqdefault.jpg",
+    "viewCount": 7155,
+    "likes": 195,
+    "commentsCount": 2,
+    "date": "2026-12-10T14:45:58Z",
+    "dateText": "Dec 10, 2026",
+    "duration": "00:02:59",
+    "durationSeconds": 179,
+    "text": "Discover 13 incredibly clever kitchen hacks that make cooking and cleaning much easier. Learn how to measure cooking oil without dirtying a spoon, clean a meat grinder efficiently, prepare perfectly rounded poached eggs, prevent steamed bun…",
     "descriptionLinks": [],
     "hashtags": [],
     "location": null,
-    "category": "People & Blogs",
+    "category": "Howto & Style",
     "keywords": [
-     "simple",
-     "cooking",
-     "tricks"
+     "genius kitchen hacks",
+     "kitchen secrets",
+     "cooking hacks",
+     "… 23 more"
     ],
     "isLive": false,
     "commentsTurnedOff": false,
@@ -3940,490 +2603,23 @@
     "subtitles": null,
     "translatedTitle": null,
     "translatedText": null,
-    "channelName": "Beamish Mealy",
-    "channelId": "UCXEJKxzUrHy8p9XQUSojgdA",
-    "channelUrl": "https://www.youtube.com/@BeamishMealy",
-    "channelUsername": "BeamishMealy",
-    "numberOfSubscribers": 3060,
-    "isChannelVerified": false,
-    "channelAvatarUrl": "https://yt3.googleusercontent.com/TQgNRuTL-wau93UsWXnmOgCR02z3XnzsziZewlWSfPp_9dMwZc30ZrKrY-xbd2HkW70pXD7gA9A=s900-c-k-c0x00ffffff-no-rj",
-    "channelBannerUrl": null,
-    "channelDescription": "We strive to bring you the best and most creative recipes, cooking skills, and kitchen techniques. From delicious homemade meals to inspiring new ideas, we share our passion for food, creativity, and the art of cooking.\n\nDiscover new flavor…",
+    "channelName": "Quickdvice",
+    "channelId": "UCJWQl2kwkBwFMcdi8mnbntA",
+    "channelUrl": "https://www.youtube.com/@Quickdvice",
+    "channelUsername": "Quickdvice",
+    "numberOfSubscribers": 1170000,
+    "isChannelVerified": true,
+    "channelAvatarUrl": "https://yt3.googleusercontent.com/ZiAQx0Je19pkDXuj98HK_x1R-Bk_iGdv1D7xgm3D_DK_fMNAmAXmy0hUmrtIzNG0_YUo9trrDw=s900-c-k-c0x00ffffff-no-rj",
+    "channelBannerUrl": "https://yt3.googleusercontent.com/z1qxAQKB01UHtX_OES0o2JyhU4s4goNTGAKhZZ2APjTcaFC_YRufmD8l_Hw0F59A8uVo3ig7TME=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+    "channelDescription": "Quickdvice is your go-to channel for simple, practical, and clever tips to make everyday life easier.\nWe share quick hacks, smart solutions, and creative ideas you can apply immediately.\nShort, clear, and actionable videos covering home, or…",
     "channelDescriptionLinks": [],
     "channelLocation": "United States",
-    "channelJoinedDate": "2026-10-18",
-    "channelTotalVideos": 18,
-    "channelTotalViews": 2641706,
+    "channelJoinedDate": "2026-03-10",
+    "channelTotalVideos": 579,
+    "channelTotalViews": 651616142,
     "input": "cooking hacks",
     "fromYTUrl": "https://www.youtube.com/results?search_query=cooking%20hacks&sp=EgIQCQ%3D%3D",
-    "order": 8,
-    "error": null
-   }
-  },
-  {
-   "actor": "wulfcare/flight-price-tracker",
-   "title": "Flight Price Tracker: Price Drop Alerts from Google Flights",
-   "description": "Track flight prices on any route: schedule it and every run says which fares dropped or rose, which flights are new or gone, the all-time low and if a fare is under your target. Google Flights data. $0.15 per 1,000 flights, no start fee.",
-   "useFor": [
-    "scheduled flight price checks that say which fares dropped or rose, new or gone flights, the all-time low and whether a fare is under a target"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/flight-price-tracker",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~flight-price-tracker/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~flight-price-tracker/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/flight-price-tracker",
-   "docsFolder": "google-flights",
-   "pricing": [
-    "$0.00015 per result (result): One row: a route-and-date summary (lowest price, Google's verdict, changes since the last run), one flight, or one date's cheapest price. Errors and 'gone' rows are free."
-   ],
-   "exampleInput": {
-    "origin": "JFK",
-    "destination": "LAX",
-    "departureDate": "+30 days"
-   },
-   "inputs": [
-    {
-     "name": "origin",
-     "type": "string",
-     "required": false,
-     "title": "From (airport code)",
-     "description": "IATA code of the departure airport, e.g. JFK. Several, comma-separated, to search them together: JFK,LGA,EWR.",
-     "example": "JFK"
-    },
-    {
-     "name": "destination",
-     "type": "string",
-     "required": false,
-     "title": "To (airport code)",
-     "description": "IATA code of the arrival airport, e.g. LAX (or several: LAX,BUR,LGB).",
-     "example": "LAX"
-    },
-    {
-     "name": "departureDate",
-     "type": "string",
-     "required": false,
-     "title": "Departure date",
-     "description": "YYYY-MM-DD, or relative: \"+30 days\", \"in 2 weeks\", \"tomorrow\". Empty = in 30 days.",
-     "example": "+30 days"
-    },
-    {
-     "name": "returnDate",
-     "type": "string",
-     "required": false,
-     "title": "Return date (round trip)",
-     "description": "Empty = one way. YYYY-MM-DD, or \"+7 days\" counted from the departure date. Round-trip prices are for the whole trip, as on Google Flights."
-    },
-    {
-     "name": "tripDays",
-     "type": "integer",
-     "required": false,
-     "title": "Trip length in days (round trip)",
-     "description": "Instead of a return date: return this many days after departure. 0 = one way.",
-     "minimum": 0,
-     "maximum": 330
-    },
-    {
-     "name": "routes",
-     "type": "array",
-     "required": false,
-     "title": "More routes",
-     "description": "Extra routes, one per line: \"SYD-LAX\", \"JFK,EWR-LHR\", \"MEL to AKL\". Each is searched for the same dates and options."
-    },
-    {
-     "name": "departureDays",
-     "type": "integer",
-     "required": false,
-     "title": "Departure dates in a row",
-     "description": "Search this many consecutive departure dates from the first (full flight lists for each). For just the cheapest price per date over a long range, use \"Cheapest dates\" instead.",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 60
-    },
-    {
-     "name": "maxFlights",
-     "type": "integer",
-     "required": false,
-     "title": "Flights per search",
-     "description": "Flight rows per route and date: Google's \"best\" flights first, then the rest by price. Google lists 50-300. 0 = just the summary row (lowest price, verdict, trip cost).",
-     "default": 20,
-     "minimum": 0,
-     "maximum": 500
-    },
-    {
-     "name": "cabinClass",
-     "type": "string",
-     "required": false,
-     "title": "Cabin",
-     "description": "Seat class.",
-     "default": "economy",
-     "enum": [
-      "economy",
-      "premium-economy",
-      "business",
-      "first"
-     ],
-     "enumTitles": [
-      "Economy",
-      "Premium economy",
-      "Business",
-      "First"
-     ]
-    },
-    {
-     "name": "adults",
-     "type": "integer",
-     "required": false,
-     "title": "Adults",
-     "description": "Prices are the total for all passengers.",
-     "default": 1,
-     "minimum": 1,
-     "maximum": 9
-    },
-    {
-     "name": "children",
-     "type": "integer",
-     "required": false,
-     "title": "Children (2-11)",
-     "description": "Children aged 2-11 (count toward the total price).",
-     "default": 0,
-     "minimum": 0,
-     "maximum": 8
-    },
-    {
-     "name": "maxStops",
-     "type": "string",
-     "required": false,
-     "title": "Stops",
-     "description": "Most stops a flight may have.",
-     "default": "any",
-     "enum": [
-      "any",
-      "nonstop",
-      "1",
-      "2"
-     ],
-     "enumTitles": [
-      "Any",
-      "Nonstop only",
-      "1 stop or fewer",
-      "2 stops or fewer"
-     ]
-    },
-    {
-     "name": "currency",
-     "type": "string",
-     "required": false,
-     "title": "Currency",
-     "description": "Three-letter code: USD, EUR, GBP, AUD, INR... Google prices directly in it.",
-     "default": "USD"
-    },
-    {
-     "name": "trackerName",
-     "type": "string",
-     "required": false,
-     "title": "Tracker name",
-     "description": "Keep separate trackers apart (e.g. \"client-a\", \"summer-trip\"). Letters, digits, dashes.",
-     "default": "default"
-    },
-    {
-     "name": "onlyChanges",
-     "type": "boolean",
-     "required": false,
-     "title": "Only output changes",
-     "description": "With tracking: output only flights that are new or changed price (plus one summary row per search). You pay only for those rows, so daily monitoring costs almost nothing.",
-     "default": false
-    },
-    {
-     "name": "targetPrice",
-     "type": "integer",
-     "required": false,
-     "title": "Target price",
-     "description": "Optional: the summary's belowTargetPrice is true when the lowest price is at or under this (in the chosen currency). Handy for alerts and webhooks.",
-     "minimum": 0
-    },
-    {
-     "name": "cheapestDates",
-     "type": "boolean",
-     "required": false,
-     "title": "Cheapest dates",
-     "description": "Also output the cheapest price for every departure date in a range (Google's date grid), one row per date, the cheapest flagged. Round trips keep the same trip length.",
-     "default": false
-    },
-    {
-     "name": "cheapestDatesRange",
-     "type": "integer",
-     "required": false,
-     "title": "Days to scan",
-     "description": "Departure dates from the departure date on.",
-     "default": 60,
-     "minimum": 7,
-     "maximum": 330
-    },
-    {
-     "name": "language",
-     "type": "string",
-     "required": false,
-     "title": "Language",
-     "description": "Language of airport and airline names (hl=).",
-     "default": "en"
-    },
-    {
-     "name": "maxConcurrency",
-     "type": "integer",
-     "required": false,
-     "title": "Requests at once",
-     "description": "Searches sent to Google at the same time.",
-     "default": 6,
-     "minimum": 1,
-     "maximum": 20
-    },
-    {
-     "name": "residentialFallback",
-     "type": "boolean",
-     "required": false,
-     "title": "Fall back to residential proxy",
-     "description": "With the default Apify Proxy: when Google keeps refusing datacenter IPs, finish the run on US residential IPs (no extra charge to you).",
-     "default": true
-    }
-   ],
-   "sampleOutputItem": {
-    "type": "summary",
-    "route": "JFK-LAX",
-    "origin": "JFK",
-    "destination": "LAX",
-    "destinationCity": "Los Angeles",
-    "departureDate": "2026-12-17",
-    "returnDate": null,
-    "tripType": "one-way",
-    "cabinClass": "economy",
-    "adults": 1,
-    "children": 0,
-    "currency": "USD",
-    "lowestPrice": 265,
-    "priceLevel": "typical",
-    "typicalPrice": 179,
-    "typicalPriceLow": 135,
-    "typicalPriceHigh": 335,
-    "targetPrice": null,
-    "belowTargetPrice": null,
-    "previousLowestPrice": null,
-    "lowestPriceChange": null,
-    "lowestPriceEver": 265,
-    "lowestPriceEverAt": "2026-11-17T21:40:11+00:00",
-    "isLowestEver": true,
-    "trackedSince": "2026-11-17T21:40:11+00:00",
-    "trackedRuns": 1,
-    "changes": {
-     "new": 0,
-     "cheaper": 0,
-     "pricier": 0,
-     "gone": 0
-    },
-    "cheapestFlight": {
-     "price": 265,
-     "airlines": [
-      "JetBlue"
-     ],
-     "flightNumbers": [
-      "B6 1601",
-      "B6 201"
-     ],
-     "departureTime": "2026-12-17T08:00",
-     "arrivalTime": "2026-12-17T14:53",
-     "durationMinutes": 593,
-     "stops": 1
-    },
-    "flightsFound": 125,
-    "hotelName": null,
-    "hotelRating": null,
-    "hotelStars": null,
-    "hotelNights": null,
-    "hotelPricePerNight": null,
-    "hotelTotalPrice": null,
-    "hotelUrl": null,
-    "hotelOptions": null,
-    "tripTotalPrice": null,
-    "priceHistory": [
-     {
-      "date": "2026-09-18",
-      "price": 284
-     },
-     {
-      "date": "2026-09-19",
-      "price": 284
-     },
-     {
-      "date": "2026-09-20",
-      "price": 284
-     },
-     "… 58 more"
-    ],
-    "googleFlightsUrl": "https://www.google.com/travel/flights?q=Flights+to+LAX+from+JFK+on+2026-12-17+one+way&hl=en&curr=USD",
-    "scrapedAt": "2026-11-17T21:40:11+00:00",
-    "error": null
-   }
-  },
-  {
-   "actor": "wulfcare/steam-reviews-scraper",
-   "title": "Steam Reviews Scraper: All Reviews, Any Game, No Key",
-   "description": "Scrape every Steam review of any game, with no cap and no API key: newest/helpful sort, positive/negative, any language, playtime, votes, Steam Deck and developer replies. $0.10 per 1,000 reviews, no start fee, errors free.",
-   "useFor": [
-    "every Steam review of a game (any language, no API key) with votes, playtime, Steam Deck flag and developer replies"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/steam-reviews-scraper",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~steam-reviews-scraper/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~steam-reviews-scraper/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/steam-reviews-scraper",
-   "docsFolder": null,
-   "pricing": [
-    "$0.0001 per review (review): One Steam review with the recommendation, text, date, playtime, votes and the developer reply. Games not found and failed requests are never charged."
-   ],
-   "exampleInput": {
-    "appIds": [
-     "1145360"
-    ],
-    "maxReviewsPerApp": 200
-   },
-   "inputs": [
-    {
-     "name": "appIds",
-     "type": "array",
-     "required": true,
-     "title": "Games",
-     "description": "Steam app ids (1145360), store URLs (https://store.steampowered.com/app/1145360/) or game names (the best match on Steam is used). Every review of each game is fetched, up to the limit below.",
-     "example": [
-      "1145360",
-      "https://store.steampowered.com/app/440/Team_Fortress_2/",
-      "Stardew Valley"
-     ]
-    },
-    {
-     "name": "maxReviewsPerApp",
-     "type": "integer",
-     "required": false,
-     "title": "Maximum reviews per game",
-     "description": "0 = every review the game has (big games have hundreds of thousands).",
-     "default": 1000,
-     "minimum": 0,
-     "example": 200
-    },
-    {
-     "name": "reviewsSort",
-     "type": "string",
-     "required": false,
-     "title": "Order",
-     "description": "Newest first can also stop at a date (below).",
-     "default": "newest",
-     "enum": [
-      "newest",
-      "helpful",
-      "updated"
-     ],
-     "enumTitles": [
-      "Newest first",
-      "Most helpful first",
-      "Recently updated first"
-     ]
-    },
-    {
-     "name": "reviewType",
-     "type": "string",
-     "required": false,
-     "title": "Reviews",
-     "description": "Positive = the reviewer recommends the game (thumbs up). Filtered on Steam's side, so you only pay for the reviews you want.",
-     "default": "all",
-     "enum": [
-      "all",
-      "positive",
-      "negative"
-     ],
-     "enumTitles": [
-      "All",
-      "Positive (recommended) only",
-      "Negative (not recommended) only"
-     ]
-    },
-    {
-     "name": "languages",
-     "type": "array",
-     "required": false,
-     "title": "Languages",
-     "description": "\"all\", or Steam language names like english, schinese, russian, spanish, brazilian, german, french, japanese, koreana.",
-     "default": [
-      "all"
-     ]
-    },
-    {
-     "name": "purchaseType",
-     "type": "string",
-     "required": false,
-     "title": "Who wrote them",
-     "description": "Everyone matches the review counts on free-to-play games. \"Bought on Steam only\" matches the default count on a paid game's store page.",
-     "default": "all",
-     "enum": [
-      "all",
-      "steam",
-      "key"
-     ],
-     "enumTitles": [
-      "Everyone (incl. free-to-play and gifted)",
-      "Bought on Steam only",
-      "Activated with a key only"
-     ]
-    },
-    {
-     "name": "reviewsSince",
-     "type": "string",
-     "required": false,
-     "title": "Only reviews since",
-     "description": "Skip reviews older than this, e.g. 2026-09-01 or \"30 days\". The run stops as soon as it reaches older reviews (uses Newest first)."
-    },
-    {
-     "name": "includeReviewerIds",
-     "type": "boolean",
-     "required": false,
-     "title": "Include reviewer Steam IDs",
-     "description": "Off by default. On: each row gets the reviewer's public Steam ID and a link to the review.",
-     "default": false
-    },
-    {
-     "name": "maxConcurrency",
-     "type": "integer",
-     "required": false,
-     "title": "Games at a time",
-     "description": "Each game's reviews are read page by page; this many games run in parallel.",
-     "default": 5,
-     "minimum": 1,
-     "maximum": 20
-    }
-   ],
-   "sampleOutputItem": {
-    "appId": "1145360",
-    "appName": "Hades",
-    "reviewId": "240453969",
-    "recommended": true,
-    "text": "I LOVE IT (Scratches the Wakfu/Dofus dungeon experiences in a crazy way) \r\nFinished the game 87 times, moving to Hades 2",
-    "language": "english",
-    "createdAt": "2026-11-17T21:36:01Z",
-    "updatedAt": "2026-11-17T21:36:01Z",
-    "votesUp": 0,
-    "votesFunny": 0,
-    "helpfulScore": 0.5,
-    "commentCount": 0,
-    "steamPurchase": true,
-    "receivedForFree": false,
-    "refunded": false,
-    "writtenDuringEarlyAccess": false,
-    "primarilySteamDeck": false,
-    "playtimeAtReviewHours": 207.1,
-    "playtimeForeverHours": 207.1,
-    "playtimeLastTwoWeeksHours": 55.6,
-    "deckPlaytimeAtReviewHours": null,
-    "lastPlayedAt": "2026-11-17T21:34:38Z",
-    "authorReviewCount": 4,
-    "developerResponse": null,
-    "developerResponseAt": null,
-    "reviewUrl": null,
-    "authorSteamId": null,
+    "order": 1,
     "error": null
    }
   },
@@ -4515,17 +2711,17 @@
     "appHandle": "klaviyo-email-marketing",
     "appName": "Klaviyo: Email Marketing & SMS",
     "developer": "Klaviyo",
-    "reviewId": "2430677",
+    "reviewId": "2457955",
     "rating": 5,
     "text": "",
-    "date": "2026-11-16",
+    "date": "2026-12-10",
     "edited": false,
     "storeName": "(removed)",
     "storeCountry": "United States",
-    "timeUsingApp": "12 days using the app",
-    "replyText": "Thank you for the 5-star rating!",
-    "replyDate": "2026-11-16",
-    "reviewUrl": "https://apps.shopify.com/reviews/2430677",
+    "timeUsingApp": null,
+    "replyText": null,
+    "replyDate": null,
+    "reviewUrl": "https://apps.shopify.com/reviews/2457955",
     "error": null
    }
   },
@@ -4918,31 +3114,31 @@
    ],
    "sampleOutputItem": {
     "platform": "Turing",
-    "jobId": "120146",
-    "title": "Scientific Computing / Research Engineering Expert — Engineering",
+    "jobId": "122917",
+    "title": "Audio/Voice/Annotation Trainer - English (US) Language",
     "company": "Turing",
-    "category": "Engineering",
+    "category": "Linguistics",
     "skills": [
-     "Electrical Networks",
-     "Chemistry"
+     "Communication",
+     "Team Management"
     ],
-    "payMin": 300,
-    "payMax": 300,
-    "payCurrency": "USD",
-    "payPeriod": "task",
-    "payText": "Pay Per Task $300/per approved task",
+    "payMin": null,
+    "payMax": null,
+    "payCurrency": null,
+    "payPeriod": null,
+    "payText": null,
     "hoursPerWeek": null,
     "commitment": "Contract",
     "workArrangement": "remote",
     "location": null,
     "eligibleCountries": null,
-    "postedAt": "2026-11-17T18:44:10Z",
-    "url": "https://work.turing.com/job/home?jobCode=DwSgpKlWw_tN",
-    "description": "Role Overview:\nWe are staffing a frontier AI initiative that requires strong Engineering experts to develop realistic, terminal-based scientific and technical tasks used to train and evaluate AI agents.\nThe work involves translating authent…",
+    "postedAt": "2026-12-10T20:28:53Z",
+    "url": "https://work.turing.com/job/home?jobCode=a7j2LOoacGcR",
+    "description": "About Turing:\nTuring is one of the world’s fastest-growing AI companies, accelerating the advancement and deployment of powerful AI systems.\nTuring helps customers in two ways: working with the world’s leading AI labs to advance frontier mo…",
     "referralBonus": null,
     "openings": null,
     "isNew": null,
-    "scrapedAt": "2026-11-17T23:00:13Z",
+    "scrapedAt": "2026-12-10T23:00:57Z",
     "error": null
    }
   }

@@ -38,7 +38,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `competitors` | array |  |  |  | Competitors: Optional. Other brands to track, one per line, in the same format: name, other names, website. |
 | `repeats` | integer |  | 1 | 1–10 | Ask each prompt this many times: ChatGPT words its answer differently each time, and the brands it names can change too. Ask the same prompt 3-5 times to get your share of mentions instead of a single snapshot. Every answer is its own row (and its own charge). |
 | `webSearch` | boolean |  | true |  | Use web search: On (recommended): ChatGPT searches the web and cites sources, like it does for most product questions. Off: ChatGPT decides for itself whether to search. |
-| `maxConcurrency` | integer |  | 2 | 1–4 | Prompts at a time: How many chats run in parallel. 2 is a safe default; 3-4 is faster but needs 4 GB of memory. |
+| `maxConcurrency` | integer |  | 2 | 1–4 | Prompts at a time: How many chats run in parallel. Each parallel chat needs 2 GB of run memory, so at the default 2 GB prompts are asked one at a time whatever you set here. For 2 at a time give the run 4 GB, for 4 at a time 8 GB. |
 | `language` | string |  |  |  | Browser language: Optional, e.g. en-GB, de-DE, fr-FR (default en-US). ChatGPT usually answers in the language of the prompt anyway. |
 
 ## Output: one dataset item (real run, long values trimmed)
@@ -61,7 +61,7 @@ items = list(client.dataset(dataset_id).iterate_items())
       "mentioned": true,
       "mentions": 4,
       "rank": 1,
-      "firstMention": "For most small businesses, HubSpot CRM is my top recommendation.",
+      "firstMention": "For most small businesses, I recommend HubSpot CRM.",
       "cited": true,
       "citedUrls": [
         "https://www.hubspot.com/products/crm"
@@ -112,8 +112,8 @@ items = list(client.dataset(dataset_id).iterate_items())
   "productCount": 0,
   "products": [],
   "followUpQuestions": [],
-  "answerText": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong free starting point, is relatively easy to learn, and can grow with your business as you add employees, customers, and marketing activities.\n\nHowever, the b…",
-  "answer": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong free starting point, is relatively easy to learn, and can grow with your business as you add employees, customers, and marketing activities.\n\nHowever, the b…",
+  "answerText": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
+  "answer": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
   "sources": [
     {
       "title": null,
@@ -147,8 +147,8 @@ items = list(client.dataset(dataset_id).iterate_items())
   ],
   "webSearch": true,
   "location": "US",
-  "askedAt": "2026-11-17T22:50:59Z",
-  "seconds": 34.4,
+  "askedAt": "2026-12-10T22:50:55Z",
+  "seconds": 30.6,
   "error": null
 }
 ```

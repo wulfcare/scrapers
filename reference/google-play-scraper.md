@@ -1,4 +1,4 @@
-# Google Play Scraper: Reviews, App Details, Search & Charts
+# Google Play Scraper
 
 `wulfcare/google-play-scraper`: Scrape Google Play reviews (unlimited, any country and language, star and date filters), full app details with data safety and developer contacts, search results, top charts, developer apps and similar apps. Missing apps never crash a run.
 
@@ -59,30 +59,156 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 ```json
 {
-  "input": "Top free · APPLICATION",
-  "rank": 1,
-  "appId": "com.facebook.aura",
-  "url": "https://play.google.com/store/apps/details?id=com.facebook.aura&hl=en&gl=us",
-  "title": "Muse from Meta",
-  "developer": "Meta Platforms, Inc.",
-  "score": 4.8002,
-  "genre": "Productivity",
-  "installs": "10,000,000+",
+  "input": "com.spotify.music",
+  "rank": null,
+  "appId": "com.spotify.music",
+  "url": "https://play.google.com/store/apps/details?id=com.spotify.music&hl=en&gl=us",
+  "title": "Spotify: Music and Podcasts",
+  "summary": "Listen to songs, play podcasts, create playlists and discover music you'll love",
+  "description": "With the Spotify music and podcast app, you can play millions of songs, albums and original podcasts for free. We have even added audiobooks, so you can enjoy thousands of stories wherever you are!\n\nStream music and podcasts, listen to audi…",
+  "descriptionHtml": null,
+  "score": 4.3488,
+  "ratings": 36755074,
+  "reviews": 1860274,
+  "histogram": {
+    "1": 3742586,
+    "2": 1072230,
+    "3": 1317389,
+    "4": 3111531,
+    "5": 27511315
+  },
+  "installs": "1,000,000,000+",
+  "minInstalls": 1000000000,
+  "realInstalls": 3226044746,
   "free": true,
   "price": 0,
   "currency": "USD",
   "priceText": "Free",
-  "inAppPurchasesRange": "$0.99 - $1,049.00 per item",
-  "contentRating": "Teen",
-  "summary": null,
-  "description": "Muse is your personal AI agent that gets things done, always working on what matters to you. It manages email, books dinners, tracks budgets, and finds deals, with your approval.\n\nPERSONAL PRODUCTIVITY\nMuse takes the the busywork off your p…",
-  "icon": "https://play-lh.googleusercontent.com/qDQUfohqN-eZh_a_YuWYlTsBPwjgrayoh2-Nf9o49kzN5Yjwk4yTyNUIFRI3o3PYks5lVAgEPrEPvFRYqxLP",
-  "screenshots": [
-    "https://play-lh.googleusercontent.com/V3hMSL8xl5edDVissfoaAPMMcbLK-YeoI_2HvXDY09SSBvnjvI-O4R20ewK_6Zoa03yuATFDrPQ9akjT-9gN",
-    "https://play-lh.googleusercontent.com/JazlMF3oMwyRnHWgRsq7lPzvJgWDzINYIgQIW6Buichuxto4fmQw4pjeZdVoltgmwQFdxKdF8CSZpA51mhQE8A",
-    "https://play-lh.googleusercontent.com/qSC2zCX9YjGsbwev-F25uEwuKqRsIJY42Hcny5y0DOeV1rMpeFkWbEJROvIk5ipAhylmTkKlRR67qZhJCPs8Gw",
-    "… 5 more"
+  "inAppPurchases": true,
+  "inAppPurchasesRange": "$4.99 - $203.88 per item",
+  "containsAds": true,
+  "genre": "Music & Audio",
+  "genreId": "MUSIC_AND_AUDIO",
+  "categories": [
+    {
+      "name": "Music & Audio",
+      "id": "MUSIC_AND_AUDIO"
+    }
   ],
+  "contentRating": "Teen",
+  "contentRatingDescription": "Diverse Content: Discretion Advised",
+  "interactiveElements": "In-App Purchases",
+  "developer": "Spotify AB",
+  "developerId": "6523013212965523194",
+  "developerUrl": "https://play.google.com/store/apps/developer?id=Spotify+AB",
+  "developerWebsite": "https://www.spotify.com",
+  "developerEmail": "support@spotify.com",
+  "developerLegalName": "Spotify AB",
+  "developerLegalEmail": "support@spotify.com",
+  "developerAddress": "Regeringsgatan 19\n111 53 Stockholm\nSweden",
+  "developerPhone": "+46 10 334 03 65",
+  "privacyPolicy": "https://www.spotify.com/legal/privacy-policy/",
+  "released": "May 27, 2014",
+  "releasedAt": "2014-05-27T13:12:17Z",
+  "updatedAt": "2026-12-08T09:31:51Z",
+  "version": "Varies with device",
+  "minAndroidVersion": "Varies with device",
+  "minSdk": null,
+  "targetSdk": 35,
+  "recentChanges": "We’re always making changes and improvements to Spotify. To make sure you don’t miss a thing, just keep your Updates turned on.",
+  "chartRank": 1,
+  "chartName": "top free music & audio",
+  "icon": "https://play-lh.googleusercontent.com/IzQgYCcnCFCD08GR-3bdtcT8xzOvrNkC84avGT5CwTX2VIqmTmKKJcP_Cd4JoBOdmCMlTndlOzV6hrthg2fOWA",
+  "headerImage": "https://play-lh.googleusercontent.com/WdedaGD6EAXZgy88wZM97aIcenQ5Cqzu_IUWBMMalkZmVe2lhv_3YqIUh-6pFqLv27kZ44cQX3qxyZTXHH-S91Q",
+  "screenshots": [
+    "https://play-lh.googleusercontent.com/pcsb/AEecphaG_hASwROQamE7HVGdV3koGB3Fj9uu0RoCh--yL--PuNmQLmrsWEuyoUJ8WQcGURjn1aocol2xx0xOmRwf0T0tpERKxHw",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphZOkv7M35ePOqpqO-GFASA38pNWnlbbf1eMJbaWhxIgsurq4KuYulDLygek7xnSqGDwH8nbqJJ2_5IUyOMmG0ONhadMwIqY",
+    "https://play-lh.googleusercontent.com/pcsb/AEecpha6QHsR4fGHR_dv6w6sAiEioBNkujykGF66tBLQjiFVSbW0C8PDekbxrMM7Oh0O9LH2hXCGthRLESzX2AbSod60Aa6j_g",
+    "… 37 more"
+  ],
+  "video": null,
+  "videoImage": null,
+  "permissions": [
+    {
+      "group": "Identity",
+      "permissions": [
+        "find accounts on the device"
+      ]
+    },
+    {
+      "group": "Contacts",
+      "permissions": [
+        "find accounts on the device"
+      ]
+    },
+    {
+      "group": "Location",
+      "permissions": [
+        "approximate location (network-based)",
+        "precise location (GPS and network-based)"
+      ]
+    },
+    "… 8 more"
+  ],
+  "dataSafety": {
+    "sharedData": [
+      {
+        "category": "Device or other IDs",
+        "type": "Device or other IDs",
+        "optional": false,
+        "purposes": [
+          "Advertising or marketing",
+          "Fraud prevention, security, and compliance"
+        ]
+      },
+      {
+        "category": "Personal info",
+        "type": "Other info",
+        "optional": false,
+        "purposes": [
+          "Analytics"
+        ]
+      }
+    ],
+    "sharedSummary": null,
+    "collectedData": [
+      {
+        "category": "Device or other IDs",
+        "type": "Device or other IDs",
+        "optional": false,
+        "purposes": [
+          "App functionality",
+          "Analytics",
+          "Developer communications",
+          "… 3 more"
+        ]
+      },
+      {
+        "category": "Photos and videos",
+        "type": "Photos",
+        "optional": true,
+        "purposes": [
+          "App functionality",
+          "Fraud prevention, security, and compliance"
+        ]
+      },
+      {
+        "category": "App info and performance",
+        "type": "Crash logs",
+        "optional": false,
+        "purposes": [
+          "Analytics",
+          "Fraud prevention, security, and compliance"
+        ]
+      },
+      "… 16 more"
+    ],
+    "collectedSummary": null,
+    "securityPractices": [
+      "Data is encrypted in transit",
+      "You can request that data be deleted"
+    ]
+  },
   "country": "US",
   "language": "en",
   "error": null
