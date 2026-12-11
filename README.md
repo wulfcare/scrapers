@@ -1,4 +1,4 @@
-# Wulfcare Data scrapers: Google Trends, YouTube, App Store, Google Play, Shopify, Google Jobs and AI search APIs
+# Wulfcare Data scrapers: Google Trends, YouTube, App Store, Google Play, Shopify and AI search APIs
 
 Ready-to-run scrapers for data that has no good official API, with Python examples, a pytrends replacement and one-line setup for AI agents (MCP). Each one runs on [Apify](https://apify.com/wulfcare), so you don't manage proxies, IP blocks or rate limits: you send JSON, you get JSON.
 
@@ -10,8 +10,7 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 - YouTube Data API **quotaExceeded** (about 100 searches a day) → [youtube](youtube)
 - App Store reviews stuck at **500 per app** (RSS feed cap) → [app-store](app-store)
 - Google Play Developer API only returns **your own apps' reviews from the last week** → [google-play](google-play)
-- No official **Google Jobs API** → [google-jobs](google-jobs)
-- No API for what **ChatGPT search, Gemini and Copilot** actually tell users about your brand → [ai-search](ai-search)
+- No API for what **ChatGPT search and Gemini** actually tell users about your brand → [ai-search](ai-search)
 - No official **Shopify App Store reviews API** → [`wulfcare/shopify-app-store-reviews-scraper`](https://apify.com/wulfcare/shopify-app-store-reviews-scraper)
 - **YouTube Shorts** views and likes from searches or channels → [`wulfcare/youtube-shorts-scraper`](https://apify.com/wulfcare/youtube-shorts-scraper)
 - Everything **trending on Google right now**, any country → [`wulfcare/google-trends-scraper`](https://apify.com/wulfcare/google-trends-scraper) with `"mode": "trendingNow"`
@@ -26,17 +25,14 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 |---|---|---|---|
 | Google Trends | [`wulfcare/google-trends-scraper`](https://apify.com/wulfcare/google-trends-scraper) | Interest over time, by region, related queries, Trending Now; up to 100 keywords on one scale; daily data for any range | $0.003 / report |
 | YouTube | [`wulfcare/youtube-scraper`](https://apify.com/wulfcare/youtube-scraper) | Videos, Shorts, streams from searches, channels, playlists, hashtags; views, likes, comments count, channel stats | $0.90 / 1,000 |
-| Google Jobs | [`wulfcare/google-jobs-scraper`](https://apify.com/wulfcare/google-jobs-scraper) | Title, company, salary, description, every apply link; 27 countries | $0.004 / job |
 | App Store | [`wulfcare/app-store-scraper`](https://apify.com/wulfcare/app-store-scraper) | Reviews (no 500 cap), app details, privacy labels, search, charts | $0.10 / 1,000 reviews |
 | App Store reviews | [`wulfcare/app-store-reviews-scraper`](https://apify.com/wulfcare/app-store-reviews-scraper) | Every review of any app, any country | $0.10 / 1,000 |
 | Google Play | [`wulfcare/google-play-scraper`](https://apify.com/wulfcare/google-play-scraper) | Reviews, app details with data safety, search, charts | $0.10 / 1,000 reviews |
 | Google Play reviews | [`wulfcare/google-play-reviews-scraper`](https://apify.com/wulfcare/google-play-reviews-scraper) | Every review of any app, any country and language | $0.10 / 1,000 |
 | ChatGPT search | [`wulfcare/chatgpt-search-scraper`](https://apify.com/wulfcare/chatgpt-search-scraper) | Answer, cited sources, recommended products, brand rank | $0.05 / answer |
 | Gemini | [`wulfcare/gemini-search-scraper`](https://apify.com/wulfcare/gemini-search-scraper) | Answer, sources, products, brand rank | $1 / 1,000 (+ proxy) |
-| Microsoft Copilot | [`wulfcare/copilot-search-scraper`](https://apify.com/wulfcare/copilot-search-scraper) | Answer, sources, brand rank | $8 / 1,000 (+ proxy) |
 | YouTube Shorts | [`wulfcare/youtube-shorts-scraper`](https://apify.com/wulfcare/youtube-shorts-scraper) | Shorts from searches and channels: views, likes, comment count, date, hashtags, channel subscribers | $0.50 / 1,000 |
 | Shopify App Store reviews | [`wulfcare/shopify-app-store-reviews-scraper`](https://apify.com/wulfcare/shopify-app-store-reviews-scraper) | Every review of any Shopify app: stars, text, date, merchant store and country, developer reply | $0.03 / 1,000 |
-| Bing Copilot | [`wulfcare/bing-copilot-scraper`](https://apify.com/wulfcare/bing-copilot-scraper) | Answer as markdown, cited sources, brand mentioned or cited | $3 / 1,000 ($10 with residential proxy) |
 
 Failed requests and empty results are never charged. Apify's free plan includes $5 of credit every month.
 
@@ -74,7 +70,7 @@ Give Claude, Cursor, VS Code or any MCP client these scrapers as tools with [Api
 | Bundle | Registry name | MCP URL |
 |---|---|---|
 | Google Trends | `io.github.wulfcare/google-trends` | `https://mcp.apify.com/?tools=wulfcare/google-trends-scraper` |
-| ChatGPT, Gemini & Copilot answers | `io.github.wulfcare/chatgpt-gemini-copilot-search` | `https://mcp.apify.com/?tools=wulfcare/chatgpt-search-scraper,wulfcare/gemini-search-scraper,wulfcare/copilot-search-scraper` |
+| ChatGPT & Gemini answers | `io.github.wulfcare/chatgpt-gemini-copilot-search` | `https://mcp.apify.com/?tools=wulfcare/chatgpt-search-scraper,wulfcare/gemini-search-scraper` |
 | Google Play & App Store reviews | `io.github.wulfcare/app-reviews` | `https://mcp.apify.com/?tools=wulfcare/google-play-reviews-scraper,wulfcare/app-store-reviews-scraper,wulfcare/google-play-scraper` |
 | Shopify App Store Reviews | `io.github.wulfcare/shopify-app-reviews` | `https://mcp.apify.com/?tools=wulfcare/shopify-app-store-reviews-scraper` |
 | YouTube videos & Shorts | `io.github.wulfcare/youtube-transcripts-comments` | `https://mcp.apify.com/?tools=wulfcare/youtube-shorts-scraper,wulfcare/youtube-scraper` |
@@ -84,7 +80,7 @@ All of them at once, or any mix you choose:
 Hosted (sign in with OAuth, or send `Authorization: Bearer <APIFY_TOKEN>`):
 
 ```
-https://mcp.apify.com?tools=wulfcare/google-trends-scraper,wulfcare/youtube-scraper,wulfcare/google-jobs-scraper,wulfcare/app-store-scraper,wulfcare/google-play-scraper,wulfcare/chatgpt-search-scraper,wulfcare/gemini-search-scraper
+https://mcp.apify.com?tools=wulfcare/google-trends-scraper,wulfcare/youtube-scraper,wulfcare/app-store-scraper,wulfcare/google-play-scraper,wulfcare/chatgpt-search-scraper,wulfcare/gemini-search-scraper
 ```
 
 Local (`claude_desktop_config.json`, `.cursor/mcp.json`, ...):
@@ -95,7 +91,7 @@ Local (`claude_desktop_config.json`, `.cursor/mcp.json`, ...):
     "wulfcare": {
       "command": "npx",
       "args": ["-y", "@apify/actors-mcp-server", "--tools",
-               "wulfcare/google-trends-scraper,wulfcare/youtube-scraper,wulfcare/google-jobs-scraper,wulfcare/app-store-scraper,wulfcare/google-play-scraper,wulfcare/chatgpt-search-scraper,wulfcare/gemini-search-scraper"],
+               "wulfcare/google-trends-scraper,wulfcare/youtube-scraper,wulfcare/app-store-scraper,wulfcare/google-play-scraper,wulfcare/chatgpt-search-scraper,wulfcare/gemini-search-scraper"],
       "env": { "APIFY_TOKEN": "your_token" }
     }
   }
