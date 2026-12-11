@@ -14,7 +14,6 @@
 - [ChatGPT Search Scraper](https://apify.com/wulfcare/chatgpt-search-scraper): ChatGPT web-search answers with sources, recommended products and a brand rank report. Input: {"prompts": ["best CRM for a small business?"], "yourBrand": "HubSpot, hubspot.com"}. $0.05 per answer.
 - [Gemini Search Scraper](https://apify.com/wulfcare/gemini-search-scraper): Gemini answers with sources, products and brand report. Same input as ChatGPT. $1 per 1,000 (+$2 when a residential proxy is used).
 - [Copilot Search Scraper](https://apify.com/wulfcare/copilot-search-scraper): Microsoft Copilot Search (Bing) answers with sources and brand report. Same input. $8 per 1,000 (+$8 when the residential proxy is used).
-- [AI Training Jobs Scraper](https://apify.com/wulfcare/ai-training-jobs-scraper): AI trainer and data-annotation jobs from Mercor, Outlier, DataAnnotation, Alignerr and 11 more platforms, pay as numbers. Input: {"keywords": ["python"], "minHourlyRate": 30}. Free.
 
 ## For agents
 

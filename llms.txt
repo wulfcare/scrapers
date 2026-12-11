@@ -21,7 +21,6 @@
 - [YouTube Shorts Scraper](https://apify.com/wulfcare/youtube-shorts-scraper): Shorts from searches and channels with views, likes, comment count, date, hashtags and channel subscribers. Input: {"searchQueries": ["cooking hacks"], "maxResultsShorts": 50}. $0.50 per 1,000 Shorts.
 - [Shopify App Store Reviews Scraper](https://apify.com/wulfcare/shopify-app-store-reviews-scraper): every review of any Shopify App Store app: stars, text, date, merchant store and country, time using the app, developer reply. Input: {"apps": ["judgeme"], "maxReviewsPerApp": 200}. $0.03 per 1,000 reviews.
 - [Bing Copilot Scraper](https://apify.com/wulfcare/bing-copilot-scraper): Bing Copilot answers as markdown with cited sources and whether your brand is mentioned or cited. Input: {"prompts": ["best CRM for a small business?"], "yourBrand": "HubSpot, hubspot.com"}. $3 per 1,000 answers ($10 with a residential proxy).
-- [AI Training Jobs Scraper](https://apify.com/wulfcare/ai-training-jobs-scraper): AI trainer and data-annotation jobs from Mercor, Outlier, DataAnnotation, Alignerr and 11 more platforms, pay as numbers. Input: {"keywords": ["python"], "minHourlyRate": 30}. Free.
 
 ## For agents
 
