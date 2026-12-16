@@ -85,6 +85,12 @@ Give Claude, Cursor, VS Code or any MCP client these scrapers as tools with [Api
 | Google Play & App Store reviews | `io.github.wulfcare/app-reviews` | `https://mcp.apify.com/?tools=wulfcare/google-play-reviews-scraper,wulfcare/app-store-reviews-scraper,wulfcare/google-play-scraper` |
 | Shopify App Store Reviews | `io.github.wulfcare/shopify-app-reviews` | `https://mcp.apify.com/?tools=wulfcare/shopify-app-store-reviews-scraper` |
 | YouTube videos & Shorts | `io.github.wulfcare/youtube-transcripts-comments` | `https://mcp.apify.com/?tools=wulfcare/youtube-shorts-scraper,wulfcare/youtube-scraper` |
+| YouTube Shorts Viral Outliers | `io.github.wulfcare/youtube-shorts-outliers` | `https://mcp.apify.com/?tools=wulfcare/youtube-shorts-viral-outlier` |
+| ASO Keyword Tracker & IAP | `io.github.wulfcare/aso-keyword-tracker` | `https://mcp.apify.com/?tools=wulfcare/aso-keyword-tracker` |
+| Airbnb Reviews Scraper | `io.github.wulfcare/airbnb-reviews` | `https://mcp.apify.com/?tools=wulfcare/airbnb-reviews-scraper` |
+| Twitch Streams, Channels & VOD Chat | `io.github.wulfcare/twitch-scraper` | `https://mcp.apify.com/?tools=wulfcare/twitch-scraper` |
+| Whatnot Marketplace & Live Shows | `io.github.wulfcare/whatnot-scraper` | `https://mcp.apify.com/?tools=wulfcare/whatnot-scraper` |
+| AI Audio & Video Transcriber | `io.github.wulfcare/audio-video-transcriber` | `https://mcp.apify.com/?tools=wulfcare/ai-audio-video-transcriber` |
 
 All of them at once, or any mix you choose:
 

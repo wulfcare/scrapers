@@ -1,6 +1,6 @@
 # Wulfcare Data scrapers
 
-> Apify Actors (hosted scrapers) for data without a good official API. Call any of them with POST https://api.apify.com/v2/acts/{owner}~{name}/run-sync-get-dataset-items?token=APIFY_TOKEN and a JSON input; the response is a JSON array of results. Or use them as MCP tools via https://mcp.apify.com?tools=wulfcare/{name} (comma-separate several), or one of the ready bundles in the official MCP Registry: io.github.wulfcare/google-trends, chatgpt-gemini-copilot-search, app-reviews, shopify-app-reviews, youtube-transcripts-comments (YouTube videos and Shorts). Public, logged-out data only. Failed requests and empty results are not charged.
+> Apify Actors (hosted scrapers) for data without a good official API. Call any of them with POST https://api.apify.com/v2/acts/{owner}~{name}/run-sync-get-dataset-items?token=APIFY_TOKEN and a JSON input; the response is a JSON array of results. Or use them as MCP tools via https://mcp.apify.com?tools=wulfcare/{name} (comma-separate several), or one of the ready bundles in the official MCP Registry: io.github.wulfcare/google-trends, chatgpt-gemini-copilot-search, app-reviews, shopify-app-reviews, youtube-transcripts-comments, youtube-shorts-outliers, aso-keyword-tracker, airbnb-reviews, twitch-scraper, whatnot-scraper, audio-video-transcriber. Public, logged-out data only. Failed requests and empty results are not charged.
 
 ## Free history
 
