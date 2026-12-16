@@ -1,4 +1,4 @@
-# YouTube Scraper: Videos, Shorts, Channels & Search
+# YouTube Scraper: $0.90/1k Videos, Shorts & Channels
 
 `wulfcare/youtube-scraper`: YouTube scraper: videos, Shorts and streams from searches, channels, playlists and hashtags. Views, likes, comments count, publish time, duration, tags, plus channel subscribers, total views and country. Same input and output as the popular YouTube Scraper. $0.90 per 1,000 videos, no start fee.
 
@@ -64,47 +64,47 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 ```json
 {
-  "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
-  "id": "dQw4w9WgXcQ",
-  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-  "type": "video",
-  "thumbnailUrl": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
-  "viewCount": 1845695306,
-  "likes": 19536181,
-  "commentsCount": 2463678,
-  "date": "2009-10-25T06:57:33Z",
-  "dateText": "Oct 24, 2009",
-  "duration": "00:03:33",
-  "durationSeconds": 213,
-  "text": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’s ‘Never’ playlist ❤️ #RickAstleyNever\nhttps://linktr.ee/rickastleynever\n\n“Never Go…",
+  "title": "DOJ scores MAJOR win in Ilhan Omar case",
+  "id": "pzEf5BC-QHg",
+  "url": "https://www.youtube.com/shorts/pzEf5BC-QHg",
+  "type": "shorts",
+  "thumbnailUrl": "https://i.ytimg.com/vi/pzEf5BC-QHg/hqdefault.jpg",
+  "viewCount": 98943,
+  "likes": 3878,
+  "commentsCount": 377,
+  "date": "2026-12-15T19:00:02Z",
+  "dateText": "Dec 15, 2026",
+  "duration": "00:00:21",
+  "durationSeconds": 21,
+  "text": "Judge James Boasberg rejects a push by 15 news organizations to release the main Ilhan Omar search warrant affidavit. #foxnews #news #us #fox\n\nDon’t just watch Fox News—be part of it. Become a Fox News Patriot today. https://youtube.com/fox…",
   "descriptionLinks": [
     {
-      "url": "https://linktr.ee/rickastleynever",
-      "text": "https://linktr.ee/rickastleynever"
+      "url": "https://youtube.com/foxnews/join",
+      "text": "https://youtube.com/foxnews/join"
     },
     {
-      "url": "https://RickAstley.lnk.to/YTSubID",
-      "text": "https://RickAstley.lnk.to/YTSubID"
+      "url": "https://bit.ly/2vBUvAS",
+      "text": "https://bit.ly/2vBUvAS"
     },
     {
-      "url": "https://RickAstley.lnk.to/FBFollowID",
-      "text": "https://RickAstley.lnk.to/FBFollowID"
+      "url": "http://video.foxnews.com/",
+      "text": "http://video.foxnews.com/"
     },
-    "… 8 more"
+    "… 12 more"
   ],
   "hashtags": [
-    "#RickAstley",
-    "#NeverGonnaGiveYouUp",
-    "#OfficialMusicVideo",
-    "… 2 more"
+    "#foxnews",
+    "#news",
+    "#us",
+    "… 1 more"
   ],
   "location": null,
-  "category": "Music",
+  "category": "News & Politics",
   "keywords": [
-    "rick astley",
-    "Never Gonna Give You Up",
-    "nggyu",
-    "… 24 more"
+    "Fox News Channel",
+    "FNC",
+    "Fox News",
+    "… 2 more"
   ],
   "isLive": false,
   "commentsTurnedOff": false,
@@ -117,36 +117,36 @@ items = list(client.dataset(dataset_id).iterate_items())
   "subtitles": null,
   "translatedTitle": null,
   "translatedText": null,
-  "channelName": "Rick Astley",
-  "channelId": "UCuAXFkgsw1L7xaCfnd5JJOw",
-  "channelUrl": "https://www.youtube.com/@RickAstleyYT",
-  "channelUsername": "RickAstleyYT",
-  "numberOfSubscribers": 4560000,
+  "channelName": "Fox News",
+  "channelId": "UCXIJgqnII2ZOINSWNOGFThA",
+  "channelUrl": "https://www.youtube.com/@FoxNews",
+  "channelUsername": "FoxNews",
+  "numberOfSubscribers": 15600000,
   "isChannelVerified": true,
-  "channelAvatarUrl": "https://yt3.googleusercontent.com/_ShEGOdg-t5YGJse14Ooq6FYBZqX_QSlhaTNjG06miYusm5lWm1UroLyVxnYtahADfRTVLtuVQ=s900-c-k-c0x00ffffff-no-rj",
-  "channelBannerUrl": "https://yt3.googleusercontent.com/pi1YBgcetxpQG-xtEKHBLwe3nUxoo-cT1AKYfqLxh8krCgnkpZZM5zOtP2VlFfSFnRFi8EyA=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
-  "channelDescription": "Rick Astley’s Swinging Christmas 2026 🎄 Dec 9th, Royal Albert Hall. SOLD OUT ❤️\n",
+  "channelAvatarUrl": "https://yt3.googleusercontent.com/G3gLy3HBgiZ21mEt1uzR0VPA6VXpsgJReuD7Z91nHwcgyFVu_QpHNpxuULN1D0YEQBwD0F1HwQ=s900-c-k-c0x00ffffff-no-rj",
+  "channelBannerUrl": "https://yt3.googleusercontent.com/Sb1FJ3XDIfEdIabAXPccqHXwn3EbAEhoMvx09M10XBKeoSqehMM-_X2V0KxBPDUZEWfBZJJAng=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+  "channelDescription": "FOX News Channel (FNC) is a 24-hour all-encompassing news service dedicated to delivering breaking news as well as political and business news. A top cable network in both total viewers and Adults 25-54, FNC has been the most-watched news c…",
   "channelDescriptionLinks": [
     {
-      "text": "Swinging Christmas tickets",
-      "url": "https://lnk.to/RASC26"
+      "text": "Facebook",
+      "url": "https://www.facebook.com/FoxNews/"
     },
     {
-      "text": "New single 'Raindrops'",
-      "url": "https://rickastley.lnk.to/Raindrops"
+      "text": "Instagram",
+      "url": "https://www.instagram.com/foxnews/"
     },
     {
-      "text": "Website",
-      "url": "https://www.rickastley.co.uk/"
+      "text": "Fox News",
+      "url": "http://www.foxnews.com"
     },
-    "… 8 more"
+    "… 11 more"
   ],
-  "channelLocation": "United Kingdom",
-  "channelJoinedDate": "2015-02-01",
-  "channelTotalVideos": 445,
-  "channelTotalViews": 2615076286,
-  "input": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-  "fromYTUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "channelLocation": "United States",
+  "channelJoinedDate": "2006-09-18",
+  "channelTotalVideos": 149204,
+  "channelTotalViews": 27813977456,
+  "input": "news",
+  "fromYTUrl": "https://www.youtube.com/results?search_query=news&sp=EgIQCQ%3D%3D",
   "order": 1,
   "error": null
 }

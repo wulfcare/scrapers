@@ -15,6 +15,9 @@
 - $0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.
 - $0.0005 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.
 - $0.0002 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description.
+- From 2026-12-25: $0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.
+- From 2026-12-25: $0.001 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.
+- From 2026-12-25: $0.0004 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description.
 
 ## Call it
 
@@ -36,7 +39,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
-| `mode` | string | yes | "reviews" | `reviews` (Reviews of apps), `apps` (App details (full)), `search` (Search results), `charts` (Top charts), `developer` (Apps by developer), `similar` (Similar apps (You Might Also Like)) | What to scrape: Each run returns one kind of row, so your dataset always has the same columns. Reviews, App details and Similar apps use the app list below; the other modes use their own section. |
+| `mode` | string |  | "reviews" | `reviews` (Reviews of apps), `apps` (App details (full)), `search` (Search results), `charts` (Top charts), `developer` (Apps by developer), `similar` (Similar apps (You Might Also Like)) | What to scrape: Each run returns one kind of row, so your dataset always has the same columns. Reviews, App details and Similar apps use the app list below; the other modes use their own section. |
 | `appIds` | array |  |  |  | Apps: App Store URLs (https://apps.apple.com/us/app/.../id324684580), numeric app ids (324684580) or bundle ids (com.spotify.client). Used by Reviews, App details and Similar apps. |
 | `countries` | array |  | ["us"] |  | Countries: Two-letter App Store country codes (us, gb, de, jp, br, ...). Each country is its own store with its own reviews, prices, charts and search results; add several to cover them all in one run. Every row says which country it came from. |
 | `language` | string |  |  |  | Language: Optional, e.g. en-US, de-DE, fr-FR. App names and descriptions come in this language when the developer provides it. Leave empty for each country's default language. Reviews are always the ones written in that country's store, whatever their language. |
@@ -70,7 +73,7 @@ items = list(client.dataset(dataset_id).iterate_items())
   "developer": "Fire Apps Ltd",
   "developerId": "1844600114",
   "score": 4.8,
-  "ratings": 15911,
+  "ratings": 21437,
   "genre": "Utilities",
   "free": true,
   "price": 0,
@@ -80,7 +83,7 @@ items = list(client.dataset(dataset_id).iterate_items())
   "contentRating": "4+",
   "releasedAt": "2025-12-12",
   "description": "Frenzy is the free social app ONLY for your BFFs.\n\nShare pics, create your digital scrapbook, raise virtual pets, play daily games and much more.\n\nNo followers. No algorithm. No strangers. Just your bffs.\n\nSHARE REAL MOMENTS\n- Share moments…",
-  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1a/cc/2b/1acc2bf0-bdfd-9dbb-5ee2-5bcb8685284f/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.png",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/3f/fb/263ffb29-f10a-339b-e675-9e47eb48122c/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.png",
   "country": "US",
   "language": null,
   "error": null

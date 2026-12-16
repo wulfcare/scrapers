@@ -43,20 +43,20 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 ```json
 {
-  "appHandle": "klaviyo-email-marketing",
-  "appName": "Klaviyo: Email Marketing & SMS",
-  "developer": "Klaviyo",
-  "reviewId": "2457955",
+  "appHandle": "judgeme",
+  "appName": "Judge.me Product Reviews App",
+  "developer": "Judge.me",
+  "reviewId": "2462877",
   "rating": 5,
   "text": "",
-  "date": "2026-12-10",
+  "date": "2026-12-15",
   "edited": false,
   "storeName": "(removed)",
-  "storeCountry": "United States",
+  "storeCountry": "India",
   "timeUsingApp": null,
   "replyText": null,
   "replyDate": null,
-  "reviewUrl": "https://apps.shopify.com/reviews/2457955",
+  "reviewUrl": "https://apps.shopify.com/reviews/2462877",
   "error": null
 }
 ```

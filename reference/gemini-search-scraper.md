@@ -1,4 +1,4 @@
-# Gemini Search Scraper & AI Brand Visibility Tracker ($1/1k)
+# Gemini Search Scraper & AI Brand Visibility Tracker
 
 `wulfcare/gemini-search-scraper`: Ask Google Gemini your prompts: get the full answer (tables and steps included), every cited source, products with prices, and a brand report: mentioned or not, rank vs competitors, own site cited. No login, API key or browser. $1 per 1,000 answers, the lowest Gemini price on Apify.
 
@@ -12,6 +12,8 @@
 **Price:**
 - $0.001 per gemini answer (gemini-answer): One Gemini answer to one prompt, with every source, products and the brand report. Prompts Gemini didn't answer are never charged.
 - $0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth.
+- From 2026-12-25: $0.01 per gemini answer (gemini-answer): One Gemini answer to one prompt, with every source, products and the brand report. Prompts Gemini didn't answer are never charged.
+- From 2026-12-25: $0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth.
 
 ## Call it
 
@@ -44,29 +46,29 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 ```json
 {
-  "prompt": "Which project management tool is best for a remote team?",
+  "prompt": "What is the best CRM for a small business?",
   "repeat": 1,
-  "answer": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
-  "answerText": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
+  "answer": "The \"best\" CRM for a small business depends on your primary workflow—whether you are focused on outbound sales pipelines, inbound marketing, or keeping software costs low. \n\n**HubSpot CRM** is the best all-around starting point for most sma…",
+  "answerText": "The \"best\" CRM for a small business depends on your primary workflow—whether you are focused on outbound sales pipelines, inbound marketing, or keeping software costs low.\n\nHubSpot CRM is the best all-around starting point for most small bu…",
   "sources": [
     {
-      "title": "Project management tools ranked + comparison table (2026 update)",
-      "url": "https://www.reddit.com/r/projectmanagement/comments/1r7dr5i/project_management_tools_ranked_comparison_table/",
-      "domain": "reddit.com",
+      "title": "Best CRM for Small Business in 2026: 5 Platforms Compared",
+      "url": "https://www.convergehub.com/blog/best-crm-for-small-business-in-2026-5-platforms-compared/",
+      "domain": "convergehub.com",
       "siteName": null,
       "citedInline": true
     },
     {
-      "title": "Best Project Management Software in 2026: 15 Tools Compared",
-      "url": "https://hive.com/blog/best-project-management-software/",
-      "domain": "hive.com",
+      "title": "Best CRM for Small Business in 2026 - Slack",
+      "url": "https://slack.com/blog/crm/best-crm-for-small-business",
+      "domain": "slack.com",
       "siteName": null,
       "citedInline": true
     },
     {
-      "title": "10 Best Project Management Tools for Client Projects (2026)",
-      "url": "https://www.teamwork.com/blog/best-project-management-tools/",
-      "domain": "teamwork.com",
+      "title": "Best small business CRM of 2026 - TechRadar",
+      "url": "https://www.techradar.com/best/best-crm-for-small-business",
+      "domain": "techradar.com",
       "siteName": null,
       "citedInline": true
     },
@@ -74,52 +76,55 @@ items = list(client.dataset(dataset_id).iterate_items())
   ],
   "sourceCount": 5,
   "citedDomains": [
-    "reddit.com",
-    "hive.com",
-    "teamwork.com",
+    "convergehub.com",
+    "slack.com",
+    "techradar.com",
     "… 2 more"
   ],
   "products": [],
   "yourBrand": "HubSpot",
-  "yourBrandMentioned": false,
-  "yourBrandRank": null,
+  "yourBrandMentioned": true,
+  "yourBrandRank": 1,
   "yourBrandCited": false,
   "brandsMentioned": [
-    "monday.com"
+    "HubSpot",
+    "Pipedrive",
+    "Zoho CRM",
+    "… 1 more"
   ],
   "brands": [
     {
       "brand": "HubSpot",
-      "mentioned": false,
-      "mentions": 0,
-      "rank": null,
-      "firstMention": null,
+      "mentioned": true,
+      "mentions": 3,
+      "rank": 1,
+      "firstMention": "HubSpot CRM is the best all-around starting point for most small businesses due to its generous free tier and intuitive interface, while Pipedrive is the top pick for pure sales-driven teams, and Zoho CRM offers the highest value per dollar…",
       "cited": false,
       "citedUrls": []
     },
     {
       "brand": "Salesforce",
-      "mentioned": false,
-      "mentions": 0,
-      "rank": null,
-      "firstMention": null,
+      "mentioned": true,
+      "mentions": 1,
+      "rank": 4,
+      "firstMention": "Salesforce Starter - Rapidly scaling companies - ~$25 / user / mo - Yes (up to 2 users) - Enterprise-grade reporting and an unmatched app ecosystem without needing a dedicated admin.",
       "cited": false,
       "citedUrls": []
     },
     {
       "brand": "Zoho CRM",
-      "mentioned": false,
-      "mentions": 0,
-      "rank": null,
-      "firstMention": null,
+      "mentioned": true,
+      "mentions": 7,
+      "rank": 3,
+      "firstMention": "HubSpot CRM is the best all-around starting point for most small businesses due to its generous free tier and intuitive interface, while Pipedrive is the top pick for pure sales-driven teams, and Zoho CRM offers the highest value per dollar…",
       "cited": false,
       "citedUrls": []
     },
     "… 2 more"
   ],
   "language": "en",
-  "askedAt": "2026-12-10T21:05:22Z",
-  "seconds": 14.5,
+  "askedAt": "2026-12-15T21:05:14Z",
+  "seconds": 8.4,
   "error": null
 }
 ```

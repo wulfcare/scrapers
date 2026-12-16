@@ -61,7 +61,7 @@ items = list(client.dataset(dataset_id).iterate_items())
       "mentioned": true,
       "mentions": 4,
       "rank": 1,
-      "firstMention": "For most small businesses, I recommend HubSpot CRM.",
+      "firstMention": "For most small businesses, HubSpot CRM is my top recommendation.",
       "cited": true,
       "citedUrls": [
         "https://www.hubspot.com/products/crm"
@@ -112,8 +112,8 @@ items = list(client.dataset(dataset_id).iterate_items())
   "productCount": 0,
   "products": [],
   "followUpQuestions": [],
-  "answerText": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
-  "answer": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
+  "answerText": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong combination of ease of use, customer management, sales tracking, and marketing tools without requiring a large upfront investment.\n\nHowever, the best choice…",
+  "answer": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong combination of ease of use, customer management, sales tracking, and marketing tools without requiring a large upfront investment.\n\nHowever, the best choice…",
   "sources": [
     {
       "title": null,
@@ -147,8 +147,8 @@ items = list(client.dataset(dataset_id).iterate_items())
   ],
   "webSearch": true,
   "location": "US",
-  "askedAt": "2026-12-10T22:50:55Z",
-  "seconds": 30.6,
+  "askedAt": "2026-12-15T22:51:06Z",
+  "seconds": 39.9,
   "error": null
 }
 ```

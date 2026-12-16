@@ -14,7 +14,14 @@ For past days, try [PastCharts](https://pastcharts.com/) first: App Store and Go
 | What's trending on Google now | `wulfcare/google-trends-scraper` | `{"mode": "trendingNow", "trendingGeos": ["US"], "trendingHours": "24"}` |
 | YouTube videos / search results / channel stats (views, likes, dates) | `wulfcare/youtube-scraper` | `{"searchQueries": ["topic"], "maxResults": 20}` |
 | Shopify App Store reviews of an app | `wulfcare/shopify-app-store-reviews-scraper` | `{"apps": ["judgeme"], "maxReviewsPerApp": 200}` (app handle or apps.shopify.com URL) |
-| YouTube Shorts with views and likes | `wulfcare/youtube-shorts-scraper` | `{"searchQueries": ["cooking hacks"], "maxResultsShorts": 50}` |
+| YouTube Shorts with views, likes, optional transcript & 5s hook | `wulfcare/youtube-shorts-scraper` | `{"searchQueries": ["cooking hacks"], "maxResultsShorts": 50}` |
+| Breakout viral YouTube Shorts outliers + 5s hook & transcript | `wulfcare/youtube-shorts-viral-outlier` | `{"searchQueries": ["cooking hacks"], "minViews": 25000, "minOutlierMultiplier": 2.0, "maxOutliersPerSource": 10}` |
+| App Store & Google Play ASO keyword ranks, autocomplete hints, IAP prices | `wulfcare/aso-keyword-tracker` | `{"mode": "rankings", "stores": ["ios", "android"], "keywords": ["habit tracker"], "countries": ["us"], "topN": 10}` |
+| Airbnb guest reviews (listing, host profile or city search) + sub-ratings | `wulfcare/airbnb-reviews-scraper` | `{"startUrls": ["https://www.airbnb.com/rooms/39389030"], "maxReviewsPerListing": 100}` |
+| Twitch live streams, channel emails/socials, games, clips, VODs | `wulfcare/twitch-scraper` | `{"mode": "streams", "games": ["just-chatting"], "maxItems": 20}` |
+| Twitch VOD chat replay with timestamps & hype-moment peaks | `wulfcare/twitch-scraper` | `{"mode": "vod_chat", "vodUrls": ["https://www.twitch.tv/videos/2958427477"], "maxItems": 2000}` |
+| Whatnot marketplace listings, live auction shows & seller metrics | `wulfcare/whatnot-scraper` | `{"mode": "search", "searchQueries": ["pokemon"], "maxItemsPerInput": 20}` |
+| Transcribe any audio/video URL (MP3/MP4/YouTube/TikTok/podcast) to text/SRT/VTT | `wulfcare/ai-audio-video-transcriber` | `{"urls": ["https://github.com/ggerganov/whisper.cpp/raw/master/samples/jfk.wav"]}` |
 | App Store reviews (any number, any country) | `wulfcare/app-store-reviews-scraper` | `{"appIds": ["324684580"], "countries": ["us"], "maxReviewsPerApp": 1000}` |
 | App Store app details, search, top charts | `wulfcare/app-store-scraper` | `{"mode": "apps", "appIds": ["324684580"]}` / `{"mode": "search", "searchQueries": ["budget"]}` / `{"mode": "charts"}` |
 | Google Play reviews | `wulfcare/google-play-reviews-scraper` | `{"appIds": ["com.spotify.music"], "maxReviewsPerApp": 1000}` |
@@ -51,7 +58,7 @@ The response is a JSON array of items.
 
 ## 4. Cost (per result, failures free)
 
-Google Trends $0.003/report (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.0009 · App Store / Google Play reviews $0.0001 · app details $0.0005 · ChatGPT $0.05/answer · Gemini $0.001 (+$0.002 with residential proxy).
+Google Trends $0.003/report (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.0009 · YouTube Shorts $0.0005 · YouTube Shorts viral outliers $0.008/outlier (non-viral scanned free) · App Store / Google Play reviews $0.0001 · app details $0.0005 · ASO ranks $0.0012 / suggestions $0.0006 / IAP tiers $0.002 · Airbnb reviews $0.0004 · Twitch streams/channels/clips/VODs $0.0004 (VOD chat $0.00005/msg) · Whatnot $0.002/item · Audio/Video transcriber $0.005/min ($0.002 BYOK) · Shopify reviews $0.00003 · ChatGPT $0.05/answer · Gemini $0.001 (+$0.002 with residential proxy).
 
 ## Rules
 

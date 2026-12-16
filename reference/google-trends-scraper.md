@@ -74,14 +74,6 @@ items = list(client.dataset(dataset_id).iterate_items())
   "trendsUrl": "https://trends.google.com/trends/explore?q=weather&date=today+12-m&hl=en-US&geo=US",
   "interestOverTime": [
     {
-      "date": "2025-12-07T00:00:00+00:00",
-      "label": "Dec 7 – 13, 2025",
-      "values": {
-        "weather": 59
-      },
-      "isPartial": false
-    },
-    {
       "date": "2025-12-14T00:00:00+00:00",
       "label": "Dec 14 – 20, 2025",
       "values": {
@@ -93,7 +85,15 @@ items = list(client.dataset(dataset_id).iterate_items())
       "date": "2025-12-21T00:00:00+00:00",
       "label": "Dec 21 – 27, 2025",
       "values": {
-        "weather": 62
+        "weather": 63
+      },
+      "isPartial": false
+    },
+    {
+      "date": "2025-12-28T00:00:00+00:00",
+      "label": "Dec 28, 2025 – Jan 3, 2026",
+      "values": {
+        "weather": 64
       },
       "isPartial": false
     },
@@ -102,10 +102,18 @@ items = list(client.dataset(dataset_id).iterate_items())
   "averages": null,
   "interestByRegion": [
     {
+      "geoCode": "US-WI",
+      "geoName": "Wisconsin",
+      "values": {
+        "weather": 100
+      },
+      "hasData": true
+    },
+    {
       "geoCode": "US-MT",
       "geoName": "Montana",
       "values": {
-        "weather": 100
+        "weather": 98
       },
       "hasData": true
     },
@@ -113,15 +121,7 @@ items = list(client.dataset(dataset_id).iterate_items())
       "geoCode": "US-WV",
       "geoName": "West Virginia",
       "values": {
-        "weather": 94
-      },
-      "hasData": true
-    },
-    {
-      "geoCode": "US-ME",
-      "geoName": "Maine",
-      "values": {
-        "weather": 93
+        "weather": 95
       },
       "hasData": true
     },
@@ -138,14 +138,14 @@ items = list(client.dataset(dataset_id).iterate_items())
         },
         {
           "query": "the weather",
-          "value": 45,
-          "formattedValue": "45",
+          "value": 44,
+          "formattedValue": "44",
           "link": "https://trends.google.com/trends/explore?q=the+weather&date=today+12-m&geo=US"
         },
         {
           "query": "weather forecast",
-          "value": 20,
-          "formattedValue": "20",
+          "value": 19,
+          "formattedValue": "19",
           "link": "https://trends.google.com/trends/explore?q=weather+forecast&date=today+12-m&geo=US"
         },
         "… 22 more"
@@ -153,15 +153,15 @@ items = list(client.dataset(dataset_id).iterate_items())
       "rising": [
         {
           "query": "winter weather advisory",
-          "value": 850,
-          "formattedValue": "+850%",
+          "value": 800,
+          "formattedValue": "+800%",
           "link": "https://trends.google.com/trends/explore?q=winter+weather+advisory&date=today+12-m&geo=US",
           "isBreakout": false
         },
         {
           "query": "fire weather watch",
-          "value": 650,
-          "formattedValue": "+650%",
+          "value": 700,
+          "formattedValue": "+700%",
           "link": "https://trends.google.com/trends/explore?q=fire+weather+watch&date=today+12-m&geo=US",
           "isBreakout": false
         },
@@ -176,7 +176,7 @@ items = list(client.dataset(dataset_id).iterate_items())
       ]
     }
   },
-  "scrapedAt": "2026-12-10T22:00:30+00:00"
+  "scrapedAt": "2026-12-15T22:00:38+00:00"
 }
 ```
 

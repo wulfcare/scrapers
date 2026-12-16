@@ -295,14 +295,6 @@
     "trendsUrl": "https://trends.google.com/trends/explore?q=weather&date=today+12-m&hl=en-US&geo=US",
     "interestOverTime": [
      {
-      "date": "2025-12-07T00:00:00+00:00",
-      "label": "Dec 7 – 13, 2025",
-      "values": {
-       "weather": 59
-      },
-      "isPartial": false
-     },
-     {
       "date": "2025-12-14T00:00:00+00:00",
       "label": "Dec 14 – 20, 2025",
       "values": {
@@ -314,7 +306,15 @@
       "date": "2025-12-21T00:00:00+00:00",
       "label": "Dec 21 – 27, 2025",
       "values": {
-       "weather": 62
+       "weather": 63
+      },
+      "isPartial": false
+     },
+     {
+      "date": "2025-12-28T00:00:00+00:00",
+      "label": "Dec 28, 2025 – Jan 3, 2026",
+      "values": {
+       "weather": 64
       },
       "isPartial": false
      },
@@ -323,10 +323,18 @@
     "averages": null,
     "interestByRegion": [
      {
+      "geoCode": "US-WI",
+      "geoName": "Wisconsin",
+      "values": {
+       "weather": 100
+      },
+      "hasData": true
+     },
+     {
       "geoCode": "US-MT",
       "geoName": "Montana",
       "values": {
-       "weather": 100
+       "weather": 98
       },
       "hasData": true
      },
@@ -334,15 +342,7 @@
       "geoCode": "US-WV",
       "geoName": "West Virginia",
       "values": {
-       "weather": 94
-      },
-      "hasData": true
-     },
-     {
-      "geoCode": "US-ME",
-      "geoName": "Maine",
-      "values": {
-       "weather": 93
+       "weather": 95
       },
       "hasData": true
      },
@@ -359,14 +359,14 @@
        },
        {
         "query": "the weather",
-        "value": 45,
-        "formattedValue": "45",
+        "value": 44,
+        "formattedValue": "44",
         "link": "https://trends.google.com/trends/explore?q=the+weather&date=today+12-m&geo=US"
        },
        {
         "query": "weather forecast",
-        "value": 20,
-        "formattedValue": "20",
+        "value": 19,
+        "formattedValue": "19",
         "link": "https://trends.google.com/trends/explore?q=weather+forecast&date=today+12-m&geo=US"
        },
        "… 22 more"
@@ -374,15 +374,15 @@
       "rising": [
        {
         "query": "winter weather advisory",
-        "value": 850,
-        "formattedValue": "+850%",
+        "value": 800,
+        "formattedValue": "+800%",
         "link": "https://trends.google.com/trends/explore?q=winter+weather+advisory&date=today+12-m&geo=US",
         "isBreakout": false
        },
        {
         "query": "fire weather watch",
-        "value": 650,
-        "formattedValue": "+650%",
+        "value": 700,
+        "formattedValue": "+700%",
         "link": "https://trends.google.com/trends/explore?q=fire+weather+watch&date=today+12-m&geo=US",
         "isBreakout": false
        },
@@ -397,12 +397,12 @@
       ]
      }
     },
-    "scrapedAt": "2026-12-10T22:00:30+00:00"
+    "scrapedAt": "2026-12-15T22:00:38+00:00"
    }
   },
   {
    "actor": "wulfcare/youtube-scraper",
-   "title": "YouTube Scraper: Videos, Shorts, Channels & Search",
+   "title": "YouTube Scraper: $0.90/1k Videos, Shorts & Channels",
    "description": "YouTube scraper: videos, Shorts and streams from searches, channels, playlists and hashtags. Views, likes, comments count, publish time, duration, tags, plus channel subscribers, total views and country. Same input and output as the popular YouTube Scraper. $0.90 per 1,000 videos, no start fee.",
    "useFor": [
     "YouTube video metadata (views, likes, comment count, publish date, duration, tags) from searches, channels, playlists, hashtags",
@@ -675,47 +675,47 @@
     }
    ],
    "sampleOutputItem": {
-    "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
-    "id": "dQw4w9WgXcQ",
-    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "type": "video",
-    "thumbnailUrl": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
-    "viewCount": 1845695306,
-    "likes": 19536181,
-    "commentsCount": 2463678,
-    "date": "2009-10-25T06:57:33Z",
-    "dateText": "Oct 24, 2009",
-    "duration": "00:03:33",
-    "durationSeconds": 213,
-    "text": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’s ‘Never’ playlist ❤️ #RickAstleyNever\nhttps://linktr.ee/rickastleynever\n\n“Never Go…",
+    "title": "DOJ scores MAJOR win in Ilhan Omar case",
+    "id": "pzEf5BC-QHg",
+    "url": "https://www.youtube.com/shorts/pzEf5BC-QHg",
+    "type": "shorts",
+    "thumbnailUrl": "https://i.ytimg.com/vi/pzEf5BC-QHg/hqdefault.jpg",
+    "viewCount": 98943,
+    "likes": 3878,
+    "commentsCount": 377,
+    "date": "2026-12-15T19:00:02Z",
+    "dateText": "Dec 15, 2026",
+    "duration": "00:00:21",
+    "durationSeconds": 21,
+    "text": "Judge James Boasberg rejects a push by 15 news organizations to release the main Ilhan Omar search warrant affidavit. #foxnews #news #us #fox\n\nDon’t just watch Fox News—be part of it. Become a Fox News Patriot today. https://youtube.com/fox…",
     "descriptionLinks": [
      {
-      "url": "https://linktr.ee/rickastleynever",
-      "text": "https://linktr.ee/rickastleynever"
+      "url": "https://youtube.com/foxnews/join",
+      "text": "https://youtube.com/foxnews/join"
      },
      {
-      "url": "https://RickAstley.lnk.to/YTSubID",
-      "text": "https://RickAstley.lnk.to/YTSubID"
+      "url": "https://bit.ly/2vBUvAS",
+      "text": "https://bit.ly/2vBUvAS"
      },
      {
-      "url": "https://RickAstley.lnk.to/FBFollowID",
-      "text": "https://RickAstley.lnk.to/FBFollowID"
+      "url": "http://video.foxnews.com/",
+      "text": "http://video.foxnews.com/"
      },
-     "… 8 more"
+     "… 12 more"
     ],
     "hashtags": [
-     "#RickAstley",
-     "#NeverGonnaGiveYouUp",
-     "#OfficialMusicVideo",
-     "… 2 more"
+     "#foxnews",
+     "#news",
+     "#us",
+     "… 1 more"
     ],
     "location": null,
-    "category": "Music",
+    "category": "News & Politics",
     "keywords": [
-     "rick astley",
-     "Never Gonna Give You Up",
-     "nggyu",
-     "… 24 more"
+     "Fox News Channel",
+     "FNC",
+     "Fox News",
+     "… 2 more"
     ],
     "isLive": false,
     "commentsTurnedOff": false,
@@ -728,36 +728,36 @@
     "subtitles": null,
     "translatedTitle": null,
     "translatedText": null,
-    "channelName": "Rick Astley",
-    "channelId": "UCuAXFkgsw1L7xaCfnd5JJOw",
-    "channelUrl": "https://www.youtube.com/@RickAstleyYT",
-    "channelUsername": "RickAstleyYT",
-    "numberOfSubscribers": 4560000,
+    "channelName": "Fox News",
+    "channelId": "UCXIJgqnII2ZOINSWNOGFThA",
+    "channelUrl": "https://www.youtube.com/@FoxNews",
+    "channelUsername": "FoxNews",
+    "numberOfSubscribers": 15600000,
     "isChannelVerified": true,
-    "channelAvatarUrl": "https://yt3.googleusercontent.com/_ShEGOdg-t5YGJse14Ooq6FYBZqX_QSlhaTNjG06miYusm5lWm1UroLyVxnYtahADfRTVLtuVQ=s900-c-k-c0x00ffffff-no-rj",
-    "channelBannerUrl": "https://yt3.googleusercontent.com/pi1YBgcetxpQG-xtEKHBLwe3nUxoo-cT1AKYfqLxh8krCgnkpZZM5zOtP2VlFfSFnRFi8EyA=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
-    "channelDescription": "Rick Astley’s Swinging Christmas 2026 🎄 Dec 9th, Royal Albert Hall. SOLD OUT ❤️\n",
+    "channelAvatarUrl": "https://yt3.googleusercontent.com/G3gLy3HBgiZ21mEt1uzR0VPA6VXpsgJReuD7Z91nHwcgyFVu_QpHNpxuULN1D0YEQBwD0F1HwQ=s900-c-k-c0x00ffffff-no-rj",
+    "channelBannerUrl": "https://yt3.googleusercontent.com/Sb1FJ3XDIfEdIabAXPccqHXwn3EbAEhoMvx09M10XBKeoSqehMM-_X2V0KxBPDUZEWfBZJJAng=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+    "channelDescription": "FOX News Channel (FNC) is a 24-hour all-encompassing news service dedicated to delivering breaking news as well as political and business news. A top cable network in both total viewers and Adults 25-54, FNC has been the most-watched news c…",
     "channelDescriptionLinks": [
      {
-      "text": "Swinging Christmas tickets",
-      "url": "https://lnk.to/RASC26"
+      "text": "Facebook",
+      "url": "https://www.facebook.com/FoxNews/"
      },
      {
-      "text": "New single 'Raindrops'",
-      "url": "https://rickastley.lnk.to/Raindrops"
+      "text": "Instagram",
+      "url": "https://www.instagram.com/foxnews/"
      },
      {
-      "text": "Website",
-      "url": "https://www.rickastley.co.uk/"
+      "text": "Fox News",
+      "url": "http://www.foxnews.com"
      },
-     "… 8 more"
+     "… 11 more"
     ],
-    "channelLocation": "United Kingdom",
-    "channelJoinedDate": "2015-02-01",
-    "channelTotalVideos": 445,
-    "channelTotalViews": 2615076286,
-    "input": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "fromYTUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "channelLocation": "United States",
+    "channelJoinedDate": "2006-09-18",
+    "channelTotalVideos": 149204,
+    "channelTotalViews": 27813977456,
+    "input": "news",
+    "fromYTUrl": "https://www.youtube.com/results?search_query=news&sp=EgIQCQ%3D%3D",
     "order": 1,
     "error": null
    }
@@ -779,7 +779,10 @@
    "pricing": [
     "$0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.",
     "$0.0005 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.",
-    "$0.0002 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description."
+    "$0.0002 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description.",
+    "From 2026-12-25: $0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.",
+    "From 2026-12-25: $0.001 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.",
+    "From 2026-12-25: $0.0004 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description."
    ],
    "exampleInput": {
     "mode": "apps",
@@ -794,7 +797,7 @@
     {
      "name": "mode",
      "type": "string",
-     "required": true,
+     "required": false,
      "title": "What to scrape",
      "description": "Each run returns one kind of row, so your dataset always has the same columns. Reviews, App details and Similar apps use the app list below; the other modes use their own section.",
      "default": "reviews",
@@ -813,7 +816,8 @@
       "Top charts",
       "Apps by developer",
       "Similar apps (You Might Also Like)"
-     ]
+     ],
+     "example": "reviews"
     },
     {
      "name": "appIds",
@@ -1004,7 +1008,7 @@
     "developer": "Fire Apps Ltd",
     "developerId": "1844600114",
     "score": 4.8,
-    "ratings": 15911,
+    "ratings": 21437,
     "genre": "Utilities",
     "free": true,
     "price": 0,
@@ -1014,7 +1018,7 @@
     "contentRating": "4+",
     "releasedAt": "2025-12-12",
     "description": "Frenzy is the free social app ONLY for your BFFs.\n\nShare pics, create your digital scrapbook, raise virtual pets, play daily games and much more.\n\nNo followers. No algorithm. No strangers. Just your bffs.\n\nSHARE REAL MOMENTS\n- Share moments…",
-    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1a/cc/2b/1acc2bf0-bdfd-9dbb-5ee2-5bcb8685284f/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.png",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/3f/fb/263ffb29-f10a-339b-e675-9e47eb48122c/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.png",
     "country": "US",
     "language": null,
     "error": null
@@ -1134,15 +1138,15 @@
    "sampleOutputItem": {
     "appId": "324684580",
     "appTitle": "Spotify: Music and Podcasts",
-    "reviewId": "14892405259",
-    "score": 4,
-    "title": "Music Release Date",
-    "text": "Each music information should include the date of release. Every other thing is 100%. In fact I should have given 5 star but this singular absence in information inconveniences me so badly, that I just couldn’t give 5 star as if all is well…",
-    "date": "2026-12-09T18:45:36Z",
-    "isEdited": true,
-    "appVersion": "9.2.6",
-    "replyText": "Hi. We can see why this experience stood out to you. We'd recommend adding it to our 'Ideas Board' over at community.spotify.com. Just head to the \"Menu > Ideas\". Others will then be able to vote or add to the conversation to show their sup…",
-    "replyDate": "2026-11-24T23:50:53Z",
+    "reviewId": "14909904427",
+    "score": 5,
+    "title": "Hi",
+    "text": "Hi",
+    "date": "2026-12-14T00:28:12Z",
+    "isEdited": false,
+    "appVersion": "9.2.8",
+    "replyText": null,
+    "replyDate": null,
     "userName": null,
     "appUrl": "https://apps.apple.com/us/app/id324684580",
     "country": "US",
@@ -1152,7 +1156,7 @@
   },
   {
    "actor": "wulfcare/google-play-scraper",
-   "title": "Google Play Scraper",
+   "title": "Google Play Scraper: Reviews, App Details, Search & Charts",
    "description": "Scrape Google Play reviews (unlimited, any country and language, star and date filters), full app details with data safety and developer contacts, search results, top charts, developer apps and similar apps. Missing apps never crash a run.",
    "useFor": [
     "Google Play app details incl. data safety, installs, developer contacts",
@@ -1179,7 +1183,7 @@
     {
      "name": "mode",
      "type": "string",
-     "required": true,
+     "required": false,
      "title": "What to scrape",
      "description": "Each run returns one kind of row, so your dataset always has the same columns. Reviews and App details use the app list below; the other modes use their own section.",
      "default": "reviews",
@@ -1198,7 +1202,8 @@
       "Top charts",
       "Apps by developer",
       "Similar apps"
-     ]
+     ],
+     "example": "reviews"
     },
     {
      "name": "appIds",
@@ -1353,156 +1358,30 @@
     }
    ],
    "sampleOutputItem": {
-    "input": "com.spotify.music",
-    "rank": null,
-    "appId": "com.spotify.music",
-    "url": "https://play.google.com/store/apps/details?id=com.spotify.music&hl=en&gl=us",
-    "title": "Spotify: Music and Podcasts",
-    "summary": "Listen to songs, play podcasts, create playlists and discover music you'll love",
-    "description": "With the Spotify music and podcast app, you can play millions of songs, albums and original podcasts for free. We have even added audiobooks, so you can enjoy thousands of stories wherever you are!\n\nStream music and podcasts, listen to audi…",
-    "descriptionHtml": null,
-    "score": 4.3488,
-    "ratings": 36755074,
-    "reviews": 1860274,
-    "histogram": {
-     "1": 3742586,
-     "2": 1072230,
-     "3": 1317389,
-     "4": 3111531,
-     "5": 27511315
-    },
-    "installs": "1,000,000,000+",
-    "minInstalls": 1000000000,
-    "realInstalls": 3226044746,
+    "input": "Top free · APPLICATION",
+    "rank": 1,
+    "appId": "com.facebook.aura",
+    "url": "https://play.google.com/store/apps/details?id=com.facebook.aura&hl=en&gl=us",
+    "title": "Muse from Meta",
+    "developer": "Meta Platforms, Inc.",
+    "score": 4.7975,
+    "genre": "Productivity",
+    "installs": "10,000,000+",
     "free": true,
     "price": 0,
     "currency": "USD",
     "priceText": "Free",
-    "inAppPurchases": true,
-    "inAppPurchasesRange": "$4.99 - $203.88 per item",
-    "containsAds": true,
-    "genre": "Music & Audio",
-    "genreId": "MUSIC_AND_AUDIO",
-    "categories": [
-     {
-      "name": "Music & Audio",
-      "id": "MUSIC_AND_AUDIO"
-     }
-    ],
+    "inAppPurchasesRange": "$0.99 - $1,049.00 per item",
     "contentRating": "Teen",
-    "contentRatingDescription": "Diverse Content: Discretion Advised",
-    "interactiveElements": "In-App Purchases",
-    "developer": "Spotify AB",
-    "developerId": "6523013212965523194",
-    "developerUrl": "https://play.google.com/store/apps/developer?id=Spotify+AB",
-    "developerWebsite": "https://www.spotify.com",
-    "developerEmail": "support@spotify.com",
-    "developerLegalName": "Spotify AB",
-    "developerLegalEmail": "support@spotify.com",
-    "developerAddress": "Regeringsgatan 19\n111 53 Stockholm\nSweden",
-    "developerPhone": "+46 10 334 03 65",
-    "privacyPolicy": "https://www.spotify.com/legal/privacy-policy/",
-    "released": "May 27, 2014",
-    "releasedAt": "2014-05-27T13:12:17Z",
-    "updatedAt": "2026-12-08T09:31:51Z",
-    "version": "Varies with device",
-    "minAndroidVersion": "Varies with device",
-    "minSdk": null,
-    "targetSdk": 35,
-    "recentChanges": "We’re always making changes and improvements to Spotify. To make sure you don’t miss a thing, just keep your Updates turned on.",
-    "chartRank": 1,
-    "chartName": "top free music & audio",
-    "icon": "https://play-lh.googleusercontent.com/IzQgYCcnCFCD08GR-3bdtcT8xzOvrNkC84avGT5CwTX2VIqmTmKKJcP_Cd4JoBOdmCMlTndlOzV6hrthg2fOWA",
-    "headerImage": "https://play-lh.googleusercontent.com/WdedaGD6EAXZgy88wZM97aIcenQ5Cqzu_IUWBMMalkZmVe2lhv_3YqIUh-6pFqLv27kZ44cQX3qxyZTXHH-S91Q",
+    "summary": null,
+    "description": "Muse is your personal AI agent that gets things done, always working on what matters to you. It manages email, books dinners, tracks budgets, and finds deals, with your approval.\n\nPERSONAL PRODUCTIVITY\nMuse takes the busywork off your plate…",
+    "icon": "https://play-lh.googleusercontent.com/qDQUfohqN-eZh_a_YuWYlTsBPwjgrayoh2-Nf9o49kzN5Yjwk4yTyNUIFRI3o3PYks5lVAgEPrEPvFRYqxLP",
     "screenshots": [
-     "https://play-lh.googleusercontent.com/pcsb/AEecphaG_hASwROQamE7HVGdV3koGB3Fj9uu0RoCh--yL--PuNmQLmrsWEuyoUJ8WQcGURjn1aocol2xx0xOmRwf0T0tpERKxHw",
-     "https://play-lh.googleusercontent.com/pcsb/AEecphZOkv7M35ePOqpqO-GFASA38pNWnlbbf1eMJbaWhxIgsurq4KuYulDLygek7xnSqGDwH8nbqJJ2_5IUyOMmG0ONhadMwIqY",
-     "https://play-lh.googleusercontent.com/pcsb/AEecpha6QHsR4fGHR_dv6w6sAiEioBNkujykGF66tBLQjiFVSbW0C8PDekbxrMM7Oh0O9LH2hXCGthRLESzX2AbSod60Aa6j_g",
-     "… 37 more"
+     "https://play-lh.googleusercontent.com/V3hMSL8xl5edDVissfoaAPMMcbLK-YeoI_2HvXDY09SSBvnjvI-O4R20ewK_6Zoa03yuATFDrPQ9akjT-9gN",
+     "https://play-lh.googleusercontent.com/JazlMF3oMwyRnHWgRsq7lPzvJgWDzINYIgQIW6Buichuxto4fmQw4pjeZdVoltgmwQFdxKdF8CSZpA51mhQE8A",
+     "https://play-lh.googleusercontent.com/qSC2zCX9YjGsbwev-F25uEwuKqRsIJY42Hcny5y0DOeV1rMpeFkWbEJROvIk5ipAhylmTkKlRR67qZhJCPs8Gw",
+     "… 5 more"
     ],
-    "video": null,
-    "videoImage": null,
-    "permissions": [
-     {
-      "group": "Identity",
-      "permissions": [
-       "find accounts on the device"
-      ]
-     },
-     {
-      "group": "Contacts",
-      "permissions": [
-       "find accounts on the device"
-      ]
-     },
-     {
-      "group": "Location",
-      "permissions": [
-       "approximate location (network-based)",
-       "precise location (GPS and network-based)"
-      ]
-     },
-     "… 8 more"
-    ],
-    "dataSafety": {
-     "sharedData": [
-      {
-       "category": "Device or other IDs",
-       "type": "Device or other IDs",
-       "optional": false,
-       "purposes": [
-        "Advertising or marketing",
-        "Fraud prevention, security, and compliance"
-       ]
-      },
-      {
-       "category": "Personal info",
-       "type": "Other info",
-       "optional": false,
-       "purposes": [
-        "Analytics"
-       ]
-      }
-     ],
-     "sharedSummary": null,
-     "collectedData": [
-      {
-       "category": "Device or other IDs",
-       "type": "Device or other IDs",
-       "optional": false,
-       "purposes": [
-        "App functionality",
-        "Analytics",
-        "Developer communications",
-        "… 3 more"
-       ]
-      },
-      {
-       "category": "Photos and videos",
-       "type": "Photos",
-       "optional": true,
-       "purposes": [
-        "App functionality",
-        "Fraud prevention, security, and compliance"
-       ]
-      },
-      {
-       "category": "App info and performance",
-       "type": "Crash logs",
-       "optional": false,
-       "purposes": [
-        "Analytics",
-        "Fraud prevention, security, and compliance"
-       ]
-      },
-      "… 16 more"
-     ],
-     "collectedSummary": null,
-     "securityPractices": [
-      "Data is encrypted in transit",
-      "You can request that data be deleted"
-     ]
-    },
     "country": "US",
     "language": "en",
     "error": null
@@ -1619,13 +1498,13 @@
    "sampleOutputItem": {
     "appId": "com.spotify.music",
     "appTitle": "Spotify: Music and Podcasts",
-    "reviewId": "d80073dc-fad4-4ed6-8307-4f5d25cce326",
-    "reviewUrl": "https://play.google.com/store/apps/details?id=com.spotify.music&reviewId=d80073dc-fad4-4ed6-8307-4f5d25cce326&hl=en&gl=us",
+    "reviewId": "d22b79b9-1d6a-4de1-acab-6fd270714327",
+    "reviewUrl": "https://play.google.com/store/apps/details?id=com.spotify.music&reviewId=d22b79b9-1d6a-4de1-acab-6fd270714327&hl=en&gl=us",
     "score": 5,
-    "text": "great app",
-    "date": "2026-12-09T23:38:15Z",
+    "text": "good music app no bugs or anything I been having Spotify for over 5 years it's a good music player it has good options and in my opinion you should download this app💕",
+    "date": "2026-12-14T23:36:10Z",
     "thumbsUp": 0,
-    "appVersion": "9.0.82.1032",
+    "appVersion": "9.2.8.2987",
     "replyText": null,
     "replyDate": null,
     "country": "US",
@@ -1745,7 +1624,7 @@
       "mentioned": true,
       "mentions": 4,
       "rank": 1,
-      "firstMention": "For most small businesses, I recommend HubSpot CRM.",
+      "firstMention": "For most small businesses, HubSpot CRM is my top recommendation.",
       "cited": true,
       "citedUrls": [
        "https://www.hubspot.com/products/crm"
@@ -1796,8 +1675,8 @@
     "productCount": 0,
     "products": [],
     "followUpQuestions": [],
-    "answerText": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
-    "answer": "For most small businesses, I recommend HubSpot CRM. It offers the best overall balance of ease of use, customer management, sales tracking, automation, and room to grow without requiring a big upfront investment.\n\nHowever, the best choice d…",
+    "answerText": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong combination of ease of use, customer management, sales tracking, and marketing tools without requiring a large upfront investment.\n\nHowever, the best choice…",
+    "answer": "For most small businesses, HubSpot CRM is my top recommendation. It offers a strong combination of ease of use, customer management, sales tracking, and marketing tools without requiring a large upfront investment.\n\nHowever, the best choice…",
     "sources": [
      {
       "title": null,
@@ -1831,14 +1710,14 @@
     ],
     "webSearch": true,
     "location": "US",
-    "askedAt": "2026-12-10T22:50:55Z",
-    "seconds": 30.6,
+    "askedAt": "2026-12-15T22:51:06Z",
+    "seconds": 39.9,
     "error": null
    }
   },
   {
    "actor": "wulfcare/gemini-search-scraper",
-   "title": "Gemini Search Scraper & AI Brand Visibility Tracker ($1/1k)",
+   "title": "Gemini Search Scraper & AI Brand Visibility Tracker",
    "description": "Ask Google Gemini your prompts: get the full answer (tables and steps included), every cited source, products with prices, and a brand report: mentioned or not, rank vs competitors, own site cited. No login, API key or browser. $1 per 1,000 answers, the lowest Gemini price on Apify.",
    "useFor": [
     "what Google Gemini answers to a prompt, with sources, and whether it mentions a brand"
@@ -1850,7 +1729,9 @@
    "docsFolder": "ai-search",
    "pricing": [
     "$0.001 per gemini answer (gemini-answer): One Gemini answer to one prompt, with every source, products and the brand report. Prompts Gemini didn't answer are never charged.",
-    "$0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth."
+    "$0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth.",
+    "From 2026-12-25: $0.01 per gemini answer (gemini-answer): One Gemini answer to one prompt, with every source, products and the brand report. Prompts Gemini didn't answer are never charged.",
+    "From 2026-12-25: $0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth."
    ],
    "exampleInput": {
     "prompts": [
@@ -1925,29 +1806,29 @@
     }
    ],
    "sampleOutputItem": {
-    "prompt": "Which project management tool is best for a remote team?",
+    "prompt": "What is the best CRM for a small business?",
     "repeat": 1,
-    "answer": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
-    "answerText": "The best project management tool for a remote team depends on how your team works, because different tools prioritize different remote challenges—such as reducing meetings via async documentation, tracking complex task dependencies, or simp…",
+    "answer": "The \"best\" CRM for a small business depends on your primary workflow—whether you are focused on outbound sales pipelines, inbound marketing, or keeping software costs low. \n\n**HubSpot CRM** is the best all-around starting point for most sma…",
+    "answerText": "The \"best\" CRM for a small business depends on your primary workflow—whether you are focused on outbound sales pipelines, inbound marketing, or keeping software costs low.\n\nHubSpot CRM is the best all-around starting point for most small bu…",
     "sources": [
      {
-      "title": "Project management tools ranked + comparison table (2026 update)",
-      "url": "https://www.reddit.com/r/projectmanagement/comments/1r7dr5i/project_management_tools_ranked_comparison_table/",
-      "domain": "reddit.com",
+      "title": "Best CRM for Small Business in 2026: 5 Platforms Compared",
+      "url": "https://www.convergehub.com/blog/best-crm-for-small-business-in-2026-5-platforms-compared/",
+      "domain": "convergehub.com",
       "siteName": null,
       "citedInline": true
      },
      {
-      "title": "Best Project Management Software in 2026: 15 Tools Compared",
-      "url": "https://hive.com/blog/best-project-management-software/",
-      "domain": "hive.com",
+      "title": "Best CRM for Small Business in 2026 - Slack",
+      "url": "https://slack.com/blog/crm/best-crm-for-small-business",
+      "domain": "slack.com",
       "siteName": null,
       "citedInline": true
      },
      {
-      "title": "10 Best Project Management Tools for Client Projects (2026)",
-      "url": "https://www.teamwork.com/blog/best-project-management-tools/",
-      "domain": "teamwork.com",
+      "title": "Best small business CRM of 2026 - TechRadar",
+      "url": "https://www.techradar.com/best/best-crm-for-small-business",
+      "domain": "techradar.com",
       "siteName": null,
       "citedInline": true
      },
@@ -1955,61 +1836,64 @@
     ],
     "sourceCount": 5,
     "citedDomains": [
-     "reddit.com",
-     "hive.com",
-     "teamwork.com",
+     "convergehub.com",
+     "slack.com",
+     "techradar.com",
      "… 2 more"
     ],
     "products": [],
     "yourBrand": "HubSpot",
-    "yourBrandMentioned": false,
-    "yourBrandRank": null,
+    "yourBrandMentioned": true,
+    "yourBrandRank": 1,
     "yourBrandCited": false,
     "brandsMentioned": [
-     "monday.com"
+     "HubSpot",
+     "Pipedrive",
+     "Zoho CRM",
+     "… 1 more"
     ],
     "brands": [
      {
       "brand": "HubSpot",
-      "mentioned": false,
-      "mentions": 0,
-      "rank": null,
-      "firstMention": null,
+      "mentioned": true,
+      "mentions": 3,
+      "rank": 1,
+      "firstMention": "HubSpot CRM is the best all-around starting point for most small businesses due to its generous free tier and intuitive interface, while Pipedrive is the top pick for pure sales-driven teams, and Zoho CRM offers the highest value per dollar…",
       "cited": false,
       "citedUrls": []
      },
      {
       "brand": "Salesforce",
-      "mentioned": false,
-      "mentions": 0,
-      "rank": null,
-      "firstMention": null,
+      "mentioned": true,
+      "mentions": 1,
+      "rank": 4,
+      "firstMention": "Salesforce Starter - Rapidly scaling companies - ~$25 / user / mo - Yes (up to 2 users) - Enterprise-grade reporting and an unmatched app ecosystem without needing a dedicated admin.",
       "cited": false,
       "citedUrls": []
      },
      {
       "brand": "Zoho CRM",
-      "mentioned": false,
-      "mentions": 0,
-      "rank": null,
-      "firstMention": null,
+      "mentioned": true,
+      "mentions": 7,
+      "rank": 3,
+      "firstMention": "HubSpot CRM is the best all-around starting point for most small businesses due to its generous free tier and intuitive interface, while Pipedrive is the top pick for pure sales-driven teams, and Zoho CRM offers the highest value per dollar…",
       "cited": false,
       "citedUrls": []
      },
      "… 2 more"
     ],
     "language": "en",
-    "askedAt": "2026-12-10T21:05:22Z",
-    "seconds": 14.5,
+    "askedAt": "2026-12-15T21:05:14Z",
+    "seconds": 8.4,
     "error": null
    }
   },
   {
    "actor": "wulfcare/youtube-shorts-scraper",
-   "title": "YouTube Shorts Scraper: Search, Channels, Views & Likes",
-   "description": "Scrape YouTube Shorts from search terms and channels: views, likes, comment count, publish date, description, hashtags, plus channel subscribers. No login, no API key. $0.50 per 1,000 Shorts, no start fee.",
+   "title": "YouTube Shorts Scraper: $0.50/1k, Views & Likes",
+   "description": "Scrape YouTube Shorts from search terms and channels: views, likes, comments, publish date, hashtags, channel subscribers, free date filter, plus optional spoken transcripts & 5s hooks. No login or API key. $0.50 per 1,000 Shorts, no start fee.",
    "useFor": [
-    "YouTube Shorts from search terms or channels with views, likes, comment count, publish date and hashtags"
+    "YouTube Shorts from search terms or channels with views, likes, comment count, publish date, hashtags, and optional spoken transcript & opening 5s hook"
    ],
    "storeUrl": "https://apify.com/wulfcare/youtube-shorts-scraper",
    "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~youtube-shorts-scraper/builds/default/openapi.json",
@@ -2017,7 +1901,9 @@
    "mcpUrl": "https://mcp.apify.com?tools=wulfcare/youtube-shorts-scraper",
    "docsFolder": "youtube",
    "pricing": [
-    "$0.0005 per short (video): One YouTube Short with all its details. Errors and not-found inputs are never charged. No start fee."
+    "$0.0005 per short (video): One YouTube Short with all its details. Errors and not-found inputs are never charged. No start fee.",
+    "From 2026-12-25: $0.0005 per short (video): One YouTube Short with all its details. Errors and not-found inputs are never charged. No start fee.",
+    "From 2026-12-25: $0.004 per transcript & hook (opt-in) (transcript): Charged per Short only when Include transcript is turned on and captions are found. Shorts without captions are never charged."
    ],
    "exampleInput": {
     "searchQueries": [
@@ -2137,6 +2023,21 @@
      "default": true
     },
     {
+     "name": "includeTranscript",
+     "type": "boolean",
+     "required": false,
+     "title": "Include transcript & opening hook (opt-in add-on)",
+     "description": "Fetch the Short's full spoken transcript, SRT subtitles, and opening 5-second hook (`transcript`, `transcriptHook`, `subtitles`). Off by default; billed as an optional add-on only for Shorts where captions are found.",
+     "default": false
+    },
+    {
+     "name": "transcriptLanguage",
+     "type": "string",
+     "required": false,
+     "title": "Transcript language (optional)",
+     "description": "Preferred caption language code (e.g. en, es, fr, de) when Include transcript is on. Leave empty to get each Short's original spoken language."
+    },
+    {
      "name": "maxConcurrency",
      "type": "integer",
      "required": false,
@@ -2148,28 +2049,33 @@
     }
    ],
    "sampleOutputItem": {
-    "title": "13 Genius Kitchen Hacks You’ll Wish You Knew Sooner!",
-    "id": "6zrVxBRiDbw",
-    "url": "https://www.youtube.com/shorts/6zrVxBRiDbw",
+    "title": "5 Easy Food Tricks That Make a Big Difference! 🤯🥔",
+    "id": "ZY06TGSGo_w",
+    "url": "https://www.youtube.com/shorts/ZY06TGSGo_w",
     "type": "shorts",
-    "thumbnailUrl": "https://i.ytimg.com/vi/6zrVxBRiDbw/hqdefault.jpg",
-    "viewCount": 7155,
-    "likes": 195,
-    "commentsCount": 2,
-    "date": "2026-12-10T14:45:58Z",
-    "dateText": "Dec 10, 2026",
-    "duration": "00:02:59",
-    "durationSeconds": 179,
-    "text": "Discover 13 incredibly clever kitchen hacks that make cooking and cleaning much easier. Learn how to measure cooking oil without dirtying a spoon, clean a meat grinder efficiently, prepare perfectly rounded poached eggs, prevent steamed bun…",
+    "thumbnailUrl": "https://i.ytimg.com/vi/ZY06TGSGo_w/hqdefault.jpg",
+    "viewCount": 19422,
+    "likes": 376,
+    "commentsCount": 0,
+    "date": "2026-09-04T05:38:41Z",
+    "dateText": "Sep 3, 2026",
+    "duration": "00:00:31",
+    "durationSeconds": 31,
+    "text": "📝 Description:\n\nThese simple kitchen tricks can help you get crispier, smoother, and more refreshing results! 👀✨\n\n🥔 Make Hash Browns Crispier\nSqueeze out as much moisture as possible from shredded potatoes before cooking.\n\n🧇 Keep Waffles Cr…",
     "descriptionLinks": [],
-    "hashtags": [],
+    "hashtags": [
+     "#CookingHacks",
+     "#CookingTips",
+     "#KitchenTips",
+     "… 9 more"
+    ],
     "location": null,
-    "category": "Howto & Style",
+    "category": "Education",
     "keywords": [
-     "genius kitchen hacks",
-     "kitchen secrets",
-     "cooking hacks",
-     "… 23 more"
+     "kitchen tips",
+     "kitchen hacks",
+     "life hacks",
+     "… 5 more"
     ],
     "isLive": false,
     "commentsTurnedOff": false,
@@ -2180,25 +2086,695 @@
     "isPaidContent": null,
     "collaborators": null,
     "subtitles": null,
+    "transcript": null,
+    "transcriptHook": null,
     "translatedTitle": null,
     "translatedText": null,
-    "channelName": "Quickdvice",
-    "channelId": "UCJWQl2kwkBwFMcdi8mnbntA",
-    "channelUrl": "https://www.youtube.com/@Quickdvice",
-    "channelUsername": "Quickdvice",
-    "numberOfSubscribers": 1170000,
-    "isChannelVerified": true,
-    "channelAvatarUrl": "https://yt3.googleusercontent.com/ZiAQx0Je19pkDXuj98HK_x1R-Bk_iGdv1D7xgm3D_DK_fMNAmAXmy0hUmrtIzNG0_YUo9trrDw=s900-c-k-c0x00ffffff-no-rj",
-    "channelBannerUrl": "https://yt3.googleusercontent.com/z1qxAQKB01UHtX_OES0o2JyhU4s4goNTGAKhZZ2APjTcaFC_YRufmD8l_Hw0F59A8uVo3ig7TME=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
-    "channelDescription": "Quickdvice is your go-to channel for simple, practical, and clever tips to make everyday life easier.\nWe share quick hacks, smart solutions, and creative ideas you can apply immediately.\nShort, clear, and actionable videos covering home, or…",
+    "channelName": "Fact fix english",
+    "channelId": "UC28qcbscdig9oDuQcWR0X3g",
+    "channelUrl": "https://www.youtube.com/@Factfixenglish-o1g",
+    "channelUsername": "Factfixenglish-o1g",
+    "numberOfSubscribers": 3980,
+    "isChannelVerified": false,
+    "channelAvatarUrl": "https://yt3.googleusercontent.com/EtJNrn7gpYis_GQIyiyN8-u1b4Dvo_pkZfxs54bx3KbVsi0g2ntcM-l5aRbI8mdCOHFyWzAk=s900-c-k-c0x00ffffff-no-rj",
+    "channelBannerUrl": null,
+    "channelDescription": "📚✨ Welcome to FACT FIX ENGLISH! ✨📚\n\nWant to improve your English in a simple, fun, and effective way? You're in the right place!\n\nAt FACT FIX ENGLISH, we help you learn English through easy lessons, daily practice, useful tips, and real-lif…",
     "channelDescriptionLinks": [],
-    "channelLocation": "United States",
-    "channelJoinedDate": "2026-03-10",
-    "channelTotalVideos": 579,
-    "channelTotalViews": 651616142,
+    "channelLocation": null,
+    "channelJoinedDate": "2026-08-03",
+    "channelTotalVideos": 147,
+    "channelTotalViews": 3901503,
     "input": "cooking hacks",
     "fromYTUrl": "https://www.youtube.com/results?search_query=cooking%20hacks&sp=EgIQCQ%3D%3D",
-    "order": 1,
+    "order": 9,
+    "error": null
+   }
+  },
+  {
+   "actor": "wulfcare/youtube-shorts-viral-outlier",
+   "title": "YouTube Shorts Viral Outlier Finder & Hook/Script Analyzer",
+   "description": "Find breakout viral YouTube Shorts in any niche or channel (outlier multiple vs. channel baseline, views/subs ratio, velocity) and extract each winning Short's 5-second opening hook and full transcript. Non-viral Shorts scanned free.",
+   "useFor": [
+    "find breakout viral YouTube Shorts outliers by views vs channel average/median and subscribers, with 5-second opening hooks and full transcripts"
+   ],
+   "storeUrl": "https://apify.com/wulfcare/youtube-shorts-viral-outlier",
+   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~youtube-shorts-viral-outlier/builds/default/openapi.json",
+   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~youtube-shorts-viral-outlier/run-sync-get-dataset-items",
+   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/youtube-shorts-viral-outlier",
+   "docsFolder": "youtube",
+   "pricing": [
+    "$0.008 per qualified viral outlier short (viral-outlier): One breakout YouTube Short that passed all outlier gates, with outlier score, velocity, 5-second opening hook, full transcript and SRT. Non-viral Shorts are scanned free."
+   ],
+   "exampleInput": {
+    "searchQueries": [
+     "cooking hacks"
+    ],
+    "minViews": 25000,
+    "minOutlierMultiplier": 2.0,
+    "maxOutliersPerSource": 10
+   },
+   "inputs": [
+    {
+     "name": "searchQueries",
+     "type": "array",
+     "required": false,
+     "title": "Niche keywords",
+     "description": "Keywords or topics to scan on YouTube Shorts for breakout viral outliers (e.g. cooking hacks, ai tools, fitness tips).",
+     "example": [
+      "cooking hacks"
+     ]
+    },
+    {
+     "name": "channels",
+     "type": "array",
+     "required": false,
+     "title": "Channels (optional)",
+     "description": "Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for outlier Shorts that outperformed the channel's own median views.",
+     "default": []
+    },
+    {
+     "name": "minViews",
+     "type": "integer",
+     "required": false,
+     "title": "Minimum views",
+     "description": "Only return Shorts with at least this many views.",
+     "default": 25000,
+     "minimum": 0
+    },
+    {
+     "name": "minOutlierMultiplier",
+     "type": "number",
+     "required": false,
+     "title": "Minimum outlier multiplier (x)",
+     "description": "Minimum multiple above channel baseline views (or views-to-subscribers ratio). Example: 2.0 means the Short got at least 2x the channel's normal views.",
+     "default": 2,
+     "minimum": 0
+    },
+    {
+     "name": "maxChannelSubscribers",
+     "type": "integer",
+     "required": false,
+     "title": "Max channel subscribers (0 = no limit)",
+     "description": "Optional ceiling to find smaller/mid-size creators going viral (e.g. 500000 to exclude mega-channels). Set 0 for no cap.",
+     "default": 0,
+     "minimum": 0
+    },
+    {
+     "name": "maxOutliersPerSource",
+     "type": "integer",
+     "required": false,
+     "title": "Max viral outliers per keyword / channel",
+     "description": "Maximum qualified viral Shorts to return (sorted by highest outlier score) per keyword or channel.",
+     "default": 15,
+     "minimum": 1,
+     "maximum": 200
+    },
+    {
+     "name": "scanDepthPerSource",
+     "type": "integer",
+     "required": false,
+     "title": "Shorts scanned per source",
+     "description": "How many candidate Shorts to inspect per keyword or channel to find the strongest outliers. Non-qualifying Shorts are never billed.",
+     "default": 60,
+     "minimum": 10,
+     "maximum": 300
+    },
+    {
+     "name": "dateFilter",
+     "type": "string",
+     "required": false,
+     "title": "Upload date filter (searches)",
+     "description": "Optional YouTube upload date filter for niche keyword searches.",
+     "enum": [
+      "today",
+      "week",
+      "month",
+      "year"
+     ],
+     "enumTitles": [
+      "Today",
+      "This week",
+      "This month",
+      "This year"
+     ]
+    },
+    {
+     "name": "oldestPostDate",
+     "type": "string",
+     "required": false,
+     "title": "Only Shorts published on or after",
+     "description": "Optional cutoff date (2026-01-31) or relative age (\"7 days\", \"30 days\", \"3 months\")."
+    },
+    {
+     "name": "includeTranscript",
+     "type": "boolean",
+     "required": false,
+     "title": "Extract 5-second opening hook & full transcript",
+     "description": "Automatically extract each qualified viral Short's first-5-second spoken hook (`openingHook`), full spoken `transcript`, and SRT `subtitles`. Included in the outlier price.",
+     "default": true
+    },
+    {
+     "name": "transcriptLanguage",
+     "type": "string",
+     "required": false,
+     "title": "Preferred transcript language (optional)",
+     "description": "Language code (e.g. en, es, fr). Leave empty to keep each Short's original spoken language."
+    },
+    {
+     "name": "maxConcurrency",
+     "type": "integer",
+     "required": false,
+     "title": "Concurrency",
+     "description": "Parallel video fetches.",
+     "default": 8,
+     "minimum": 1,
+     "maximum": 20
+    }
+   ],
+   "sampleOutputItem": {
+    "sourceType": "channel",
+    "sourceInput": "@MrBeast",
+    "outlierScore": 3.66,
+    "outlierBaselineViews": 105000000,
+    "outlierBaselineType": "channel_median",
+    "viewsToSubsRatio": 0.72,
+    "viewsPerDay": 2489319.8,
+    "ageDays": 154.3,
+    "likeRatePct": 1.5,
+    "commentRatePct": 0.007,
+    "openingHook": "DON'T POP THE BALLOON. >> THIS IS A LOT OF WATER.",
+    "transcript": "DON'T POP THE BALLOON. >> THIS IS A LOT OF WATER. >> OH MY GOD. >> I SWEAR I FEEL LIKE IT'S GOING TO POP. >> THE BALLOON AND it might EXPLODE ON YOU. >> [laughter and screaming] >> OH MY GOD. >> YOU GOT THIS, JIMMY. >> WHOSE IDEA WAS THIS? …",
+    "subtitles": [
+     {
+      "language": "en",
+      "type": "auto_generated",
+      "plaintext": "DON'T POP THE BALLOON. >> THIS IS A LOT OF WATER. >> OH MY GOD. >> I SWEAR I FEEL LIKE IT'S GOING TO POP. >> THE BALLOON AND it might EXPLODE ON YOU. >> [laughter and screaming] >> OH MY GOD. >> YOU GOT THIS, JIMMY. >> WHOSE IDEA WAS THIS? …",
+      "srt": "1\n00:00:00,000 --> 00:00:02,800\nDON'T POP THE BALLOON.\n\n2\n00:00:02,800 --> 00:00:05,760\n>> THIS IS A LOT OF WATER.\n\n3\n00:00:05,760 --> 00:00:08,360\n>> OH MY GOD.\n\n4\n00:00:08,360 --> 00:00:10,120\n>> I SWEAR I FEEL LIKE IT'S GOING TO POP.\n\n5\n…"
+     }
+    ],
+    "title": "Don't Pop the Balloon",
+    "id": "egvLKQe6I4I",
+    "url": "https://www.youtube.com/shorts/egvLKQe6I4I",
+    "thumbnailUrl": "https://i.ytimg.com/vi/egvLKQe6I4I/hqdefault.jpg",
+    "viewCount": 384147113,
+    "likes": 5752974,
+    "commentsCount": 28000,
+    "date": "2026-07-10T16:00:09Z",
+    "duration": "00:00:51",
+    "durationSeconds": 51,
+    "text": null,
+    "hashtags": [],
+    "category": "Entertainment",
+    "keywords": [],
+    "channelName": "MrBeast",
+    "channelId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+    "channelUrl": "https://www.youtube.com/@MrBeast",
+    "channelUsername": "MrBeast",
+    "numberOfSubscribers": 530000000,
+    "channelTotalVideos": null,
+    "channelTotalViews": null,
+    "channelAvgViews": null,
+    "channelLocation": null,
+    "isChannelVerified": true,
+    "error": null
+   }
+  },
+  {
+   "actor": "wulfcare/aso-keyword-tracker",
+   "title": "ASO Keyword Rank Tracker, Suggestions & IAP (iOS/Android)",
+   "description": "Track App Store & Google Play keyword rankings across 100+ countries, mine autocomplete search hints (with optional A-Z expansion), compute keyword difficulty scores, diff ranks across scheduled runs, and extract cross-country In-App Purchase (IAP) pricing tables. No login or API key.",
+   "useFor": [
+    "Apple App Store & Google Play ASO keyword rank tracking across 100+ countries, keyword difficulty scores, scheduled rank-change diffs",
+    "live App Store & Google Play autocomplete keyword suggestions (with optional A-Z expansion)",
+    "cross-country In-App Purchase (IAP) & subscription pricing tables for iOS and Android apps"
+   ],
+   "storeUrl": "https://apify.com/wulfcare/aso-keyword-tracker",
+   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~aso-keyword-tracker/builds/default/openapi.json",
+   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~aso-keyword-tracker/run-sync-get-dataset-items",
+   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/aso-keyword-tracker",
+   "docsFolder": "app-store",
+   "pricing": [
+    "$0.0012 per keyword ranking row (ranking-row): One keyword ranking row (tracked app rank or top-N competing app) with ASO difficulty score and scheduled rank-change diff. Errors never charged.",
+    "$0.0006 per autocomplete suggestion (suggestion-row): One live autocomplete search hint from Apple App Store or Google Play.",
+    "$0.002 per in-app purchase tier (iap-row): One In-App Purchase or subscription tier (name, localized price, numeric price, currency) for an app in a country."
+   ],
+   "exampleInput": {
+    "mode": "rankings",
+    "stores": [
+     "ios",
+     "android"
+    ],
+    "keywords": [
+     "habit tracker"
+    ],
+    "countries": [
+     "us"
+    ],
+    "topN": 10
+   },
+   "inputs": [
+    {
+     "name": "mode",
+     "type": "string",
+     "required": false,
+     "title": "Mode",
+     "description": "Choose what to collect: keyword search rankings with difficulty scores and rank-change diffing, autocomplete search hints, country-by-country In-App Purchase pricing, or a combined audit.",
+     "default": "rankings",
+     "enum": [
+      "rankings",
+      "suggestions",
+      "iap",
+      "audit"
+     ],
+     "enumTitles": [
+      "Keyword rankings & difficulty",
+      "Autocomplete keyword suggestions",
+      "In-App Purchase (IAP) pricing by country",
+      "Full ASO audit (rankings + suggestions)"
+     ],
+     "example": "rankings"
+    },
+    {
+     "name": "stores",
+     "type": "array",
+     "required": false,
+     "title": "App stores",
+     "description": "Which app store(s) to query. Pick iOS, Android, or both.",
+     "default": [
+      "ios",
+      "android"
+     ],
+     "example": [
+      "ios",
+      "android"
+     ]
+    },
+    {
+     "name": "keywords",
+     "type": "array",
+     "required": false,
+     "title": "Keywords",
+     "description": "Keywords to check rankings or autocomplete suggestions for (used in rankings, suggestions and audit modes).",
+     "example": [
+      "habit tracker"
+     ]
+    },
+    {
+     "name": "countries",
+     "type": "array",
+     "required": false,
+     "title": "Countries",
+     "description": "Two-letter country codes (us, gb, de, fr, jp, au, br, ca...). Each country is queried in its own storefront.",
+     "default": [
+      "us"
+     ],
+     "example": [
+      "us"
+     ]
+    },
+    {
+     "name": "language",
+     "type": "string",
+     "required": false,
+     "title": "Language (Google Play)",
+     "description": "Two-letter language code for Google Play queries (e.g. en, de, es, ja). Defaults to en.",
+     "default": "en"
+    },
+    {
+     "name": "trackApps",
+     "type": "array",
+     "required": false,
+     "title": "Tracked apps (optional)",
+     "description": "App IDs, bundle/package IDs, or store URLs to track exact ranks for (e.g. 6443918070, com.duolingo, https://apps.apple.com/us/app/id570060128). Marked tracked=true; reported even if ranked outside topN or unranked."
+    },
+    {
+     "name": "topN",
+     "type": "integer",
+     "required": false,
+     "title": "Top N apps per keyword",
+     "description": "How many top-ranking apps to return per (store, country, keyword). Set to 0 when trackApps is set to return only your tracked apps' exact ranks. Apple returns up to 200; Google Play web search returns about 30.",
+     "default": 10,
+     "minimum": 0,
+     "maximum": 200
+    },
+    {
+     "name": "stateStoreName",
+     "type": "string",
+     "required": false,
+     "title": "Rank history store name (optional)",
+     "description": "Name of an Apify Key-Value Store (e.g. my-aso-ranks) to persist ranks between scheduled runs. When set, every ranking row includes previousRank and rankChange (positive = moved up)."
+    },
+    {
+     "name": "expandAlphabet",
+     "type": "boolean",
+     "required": false,
+     "title": "Expand suggestions A-Z",
+     "description": "In suggestions mode, also query ` a` through ` z` to discover 10x more long-tail keywords.",
+     "default": false
+    },
+    {
+     "name": "appIds",
+     "type": "array",
+     "required": false,
+     "title": "Apps for IAP pricing",
+     "description": "App Store numeric IDs / URLs / bundle IDs and/or Google Play package IDs / URLs to extract In-App Purchase tiers & pricing for across all selected countries.",
+     "example": [
+      "570060128"
+     ]
+    },
+    {
+     "name": "maxConcurrency",
+     "type": "integer",
+     "required": false,
+     "title": "Concurrency",
+     "description": "Parallel requests. Keep at 3-5 for steady Apple/Google pacing.",
+     "default": 4,
+     "minimum": 1,
+     "maximum": 15
+    }
+   ],
+   "sampleOutputItem": {
+    "recordType": "iap",
+    "store": "ios",
+    "country": "US",
+    "appId": "570060128",
+    "appName": "Duolingo: Learn Languages",
+    "developer": "Duolingo",
+    "free": true,
+    "appPrice": 0,
+    "currency": "USD",
+    "iapName": "Barrel of Gems (1200)",
+    "iapPriceText": "$4.99",
+    "iapPrice": 4.99,
+    "iapRange": null,
+    "adSupported": null,
+    "appUrl": "https://apps.apple.com/us/app/id570060128",
+    "checkedAt": "2026-12-11T16:02:12Z",
+    "error": null
+   }
+  },
+  {
+   "actor": "wulfcare/whatnot-scraper",
+   "title": "Whatnot Scraper: Listings, Live Shows & Sellers ($2/1k)",
+   "description": "Scrape Whatnot marketplace listings, live auction shows (with live viewer counts, category & tags) and seller profiles (rating, reviews, total sold, followers, avg ship time). Plain HTTP, no login, $0.002 per item, no start fee.",
+   "useFor": [
+    "Whatnot marketplace listings (price, currency, seller, images), live auction shows (viewer counts, tags, category) and seller profiles (rating, total sold, followers, avg ship time)"
+   ],
+   "storeUrl": "https://apify.com/wulfcare/whatnot-scraper",
+   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~whatnot-scraper/builds/default/openapi.json",
+   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~whatnot-scraper/run-sync-get-dataset-items",
+   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/whatnot-scraper",
+   "docsFolder": null,
+   "pricing": [
+    "$0.002 per whatnot item (listing, live show, or seller) (item): One scraped Whatnot marketplace listing, live show, or seller profile. Errors and not-found inputs are never charged. No start fee."
+   ],
+   "exampleInput": {
+    "mode": "search",
+    "searchQueries": [
+     "pokemon"
+    ],
+    "maxItemsPerInput": 20
+   },
+   "inputs": [
+    {
+     "name": "mode",
+     "type": "string",
+     "required": false,
+     "title": "Mode",
+     "description": "Choose what to scrape from Whatnot: keyword searches, category tag pages, seller profiles, or direct listing URLs.",
+     "default": "search",
+     "enum": [
+      "search",
+      "category",
+      "sellers",
+      "listings"
+     ],
+     "enumTitles": [
+      "Search listings & live shows",
+      "Category / tag live shows & listings",
+      "Seller profiles & metrics",
+      "Direct listing URLs"
+     ],
+     "example": "search"
+    },
+    {
+     "name": "searchQueries",
+     "type": "array",
+     "required": false,
+     "title": "Search keywords",
+     "description": "Keywords to search on Whatnot (used in search mode, e.g. pokemon, jordan 1, graded comic, rolex).",
+     "example": [
+      "pokemon"
+     ]
+    },
+    {
+     "name": "resultType",
+     "type": "string",
+     "required": false,
+     "title": "Result types (search & category)",
+     "description": "Filter whether to return marketplace listings, live shows, or both.",
+     "default": "all",
+     "enum": [
+      "all",
+      "listings",
+      "livestreams"
+     ],
+     "enumTitles": [
+      "Both listings & live shows",
+      "Marketplace listings only",
+      "Live shows only"
+     ]
+    },
+    {
+     "name": "categories",
+     "type": "array",
+     "required": false,
+     "title": "Category slugs or tag URLs",
+     "description": "Whatnot category slugs or URLs for category mode (e.g. pokemon_cards, sports_cards, sneakers_and_streetwear, comics, vintage_clothing, funko, watches, video_games, toys_and_hobbies, coins_and_money).",
+     "example": [
+      "pokemon_cards"
+     ]
+    },
+    {
+     "name": "sellers",
+     "type": "array",
+     "required": false,
+     "title": "Seller usernames or profile URLs",
+     "description": "Whatnot seller usernames or URLs for sellers mode (e.g. imanicards, https://www.whatnot.com/user/imanicards)."
+    },
+    {
+     "name": "listingUrls",
+     "type": "array",
+     "required": false,
+     "title": "Direct listing URLs",
+     "description": "Direct Whatnot listing URLs (https://www.whatnot.com/listing/...) for listings mode."
+    },
+    {
+     "name": "maxItemsPerInput",
+     "type": "integer",
+     "required": false,
+     "title": "Max items per input",
+     "description": "Maximum items to return per search query or category.",
+     "default": 50,
+     "minimum": 1,
+     "maximum": 500
+    },
+    {
+     "name": "maxConcurrency",
+     "type": "integer",
+     "required": false,
+     "title": "Concurrency",
+     "description": "Parallel requests.",
+     "default": 4,
+     "minimum": 1,
+     "maximum": 12
+    }
+   ],
+   "sampleOutputItem": {
+    "itemType": "seller",
+    "id": "imanicards",
+    "url": "https://www.whatnot.com/user/imanicards",
+    "title": "@imanicards's Seller profile on Whatnot",
+    "description": null,
+    "seller": "imanicards",
+    "sellerUrl": "https://www.whatnot.com/user/imanicards",
+    "priceText": null,
+    "price": null,
+    "currency": null,
+    "status": null,
+    "viewers": null,
+    "category": null,
+    "tags": null,
+    "rating": 5,
+    "reviewCount": 1251,
+    "soldCount": 55300,
+    "followers": 6400,
+    "following": 119,
+    "avgShipTime": "<1d",
+    "badges": [
+     "Premier Shop",
+     "Business"
+    ],
+    "imageUrl": "https://images.whatnot.com/eyJidWNrZXQiOiAid2hhdG5vdC1pbWFnZXMiLCAia2V5IjogInVzZXJzLzMxMjE5NjcxL2Q5NDg0OTI2LWM3YTUtNDkxMS04MmRhLTc4MWQ3Mzg0MTQ2Zi5wbmciLCAiZWRpdHMiOiB7InJlc2l6ZSI6IHsid2lkdGgiOiAyNTAsICJoZWlnaHQiOiBudWxsLCAiZml0IjogImNvbnRha…",
+    "sourceInput": "imanicards",
+    "scrapedAt": "2026-12-11T23:53:26Z",
+    "error": null
+   }
+  },
+  {
+   "actor": "wulfcare/ai-audio-video-transcriber",
+   "title": "AI Audio & Video Transcriber: Speech to Text, SRT & VTT",
+   "description": "Transcribe any audio or video URL (MP3, MP4, WAV, podcasts, YouTube, TikTok, Vimeo, SoundCloud, Reels) to clean text, timestamped segments, paragraphs, SRT & VTT subtitles in 99 languages. Built-in Whisper ($0.005/min, no API key) or BYOK Groq/OpenAI ($0.002/min).",
+   "useFor": [
+    "transcribe any audio or video URL (MP3, MP4, WAV, podcasts, YouTube, TikTok, Vimeo, SoundCloud) to text, ~30s RAG paragraphs, opening hook, SRT and VTT subtitles in 99 languages with built-in Whisper or BYOK Groq/OpenAI"
+   ],
+   "storeUrl": "https://apify.com/wulfcare/ai-audio-video-transcriber",
+   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~ai-audio-video-transcriber/builds/default/openapi.json",
+   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~ai-audio-video-transcriber/run-sync-get-dataset-items",
+   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/ai-audio-video-transcriber",
+   "docsFolder": null,
+   "pricing": [
+    "$0.005 per audio minute (built-in whisper) (audio-minute): One started minute of audio transcribed using built-in Whisper (no external API key required). Failed downloads and errors are never charged.",
+    "$0.002 per audio minute (byok groq/openai) (audio-minute-byok): One started minute of audio transcribed using your own Groq or OpenAI API key."
+   ],
+   "exampleInput": {
+    "urls": [
+     "https://github.com/ggerganov/whisper.cpp/raw/master/samples/jfk.wav"
+    ]
+   },
+   "inputs": [
+    {
+     "name": "urls",
+     "type": "array",
+     "required": false,
+     "title": "Audio / video URLs",
+     "description": "Direct audio/video URLs (MP3, MP4, WAV, M4A, OGG, WebM, podcast enclosure URLs) or platform links (YouTube, YouTube Shorts, TikTok, Vimeo, SoundCloud, Rumble, etc.).",
+     "example": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c8/Example.ogg"
+     ]
+    },
+    {
+     "name": "language",
+     "type": "string",
+     "required": false,
+     "title": "Language (optional)",
+     "description": "Two-letter ISO language code (e.g. en, es, fr, de, ja, zh). Leave empty for automatic language detection across 99 languages."
+    },
+    {
+     "name": "task",
+     "type": "string",
+     "required": false,
+     "title": "Task",
+     "description": "Transcribe speech in its spoken language, or translate non-English speech directly to English.",
+     "default": "transcribe",
+     "enum": [
+      "transcribe",
+      "translate"
+     ],
+     "enumTitles": [
+      "Transcribe (keep original language)",
+      "Translate to English"
+     ]
+    },
+    {
+     "name": "modelSize",
+     "type": "string",
+     "required": false,
+     "title": "Whisper model (built-in engine)",
+     "description": "Built-in local Whisper model (no external API key required). `base` is preloaded in the container for instant startup.",
+     "default": "base",
+     "enum": [
+      "tiny",
+      "base",
+      "small"
+     ],
+     "enumTitles": [
+      "tiny (fastest)",
+      "base (balanced — preloaded)",
+      "small (higher accuracy)"
+     ]
+    },
+    {
+     "name": "byokProvider",
+     "type": "string",
+     "required": false,
+     "title": "BYOK API provider (optional turbo mode)",
+     "description": "Optional: bring your own Groq or OpenAI API key for ultra-fast cloud transcription at $0.002/min instead of $0.005/min.",
+     "default": "none",
+     "enum": [
+      "none",
+      "groq",
+      "openai"
+     ],
+     "enumTitles": [
+      "Built-in Whisper ($0.005/min, no API key)",
+      "Groq Whisper Large v3 Turbo ($0.002/min, BYOK)",
+      "OpenAI Whisper-1 ($0.002/min, BYOK)"
+     ]
+    },
+    {
+     "name": "byokApiKey",
+     "type": "string",
+     "required": false,
+     "title": "BYOK API key (optional)",
+     "description": "Your Groq or OpenAI API key (only used if BYOK provider is selected; never logged or stored)."
+    },
+    {
+     "name": "includeSrtVtt",
+     "type": "boolean",
+     "required": false,
+     "title": "Include SRT & VTT subtitles",
+     "description": "Include ready-to-use `srt` and `vtt` subtitle strings in each output row.",
+     "default": true
+    },
+    {
+     "name": "includeSegments",
+     "type": "boolean",
+     "required": false,
+     "title": "Include timestamped segments & paragraphs",
+     "description": "Include `segments` ([{start, end, text}]) and grouped ~30s `paragraphs` for LLM/RAG pipelines.",
+     "default": true
+    },
+    {
+     "name": "maxDurationMinutes",
+     "type": "integer",
+     "required": false,
+     "title": "Max minutes per file (safety cap)",
+     "description": "Skip files longer than this duration to protect your run budget.",
+     "default": 120,
+     "minimum": 1,
+     "maximum": 600
+    }
+   ],
+   "sampleOutputItem": {
+    "url": "https://github.com/ggerganov/whisper.cpp/raw/master/samples/jfk.wav",
+    "title": "jfk.wav",
+    "durationSeconds": 11,
+    "durationMinutes": 0.18,
+    "billableMinutes": 1,
+    "language": "en",
+    "languageProbability": 0.934,
+    "engine": "whisper-base",
+    "wordCount": 22,
+    "openingHook": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+    "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+    "paragraphs": [
+     {
+      "start": 0,
+      "end": 11,
+      "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+     }
+    ],
+    "segments": [
+     {
+      "start": 0,
+      "end": 11,
+      "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+     }
+    ],
+    "srt": "1\n00:00:00,000 --> 00:00:11,000\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+    "vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:11.000\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+    "transcribedAt": "2026-12-11T23:56:38Z",
     "error": null
    }
   },
@@ -2287,20 +2863,382 @@
     }
    ],
    "sampleOutputItem": {
-    "appHandle": "klaviyo-email-marketing",
-    "appName": "Klaviyo: Email Marketing & SMS",
-    "developer": "Klaviyo",
-    "reviewId": "2457955",
+    "appHandle": "judgeme",
+    "appName": "Judge.me Product Reviews App",
+    "developer": "Judge.me",
+    "reviewId": "2462877",
     "rating": 5,
     "text": "",
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "edited": false,
     "storeName": "(removed)",
-    "storeCountry": "United States",
+    "storeCountry": "India",
     "timeUsingApp": null,
     "replyText": null,
     "replyDate": null,
-    "reviewUrl": "https://apps.shopify.com/reviews/2457955",
+    "reviewUrl": "https://apps.shopify.com/reviews/2462877",
+    "error": null
+   }
+  },
+  {
+   "actor": "wulfcare/airbnb-reviews-scraper",
+   "title": "Airbnb Reviews Scraper: All Reviews, Sub-Ratings & Host Mode",
+   "description": "Scrape every Airbnb guest review with no cap: listing URLs, host profiles (all listings) or city search URLs. Includes star ratings, text, date, stay length, host replies, review photos, 6 category sub-ratings and topic tags. $0.40/1k reviews, no start fee, errors free.",
+   "useFor": [
+    "every guest review of any Airbnb listing, host profile (all listings) or city search with no cap, plus 6 category sub-ratings, topic tags, stay length and host replies"
+   ],
+   "storeUrl": "https://apify.com/wulfcare/airbnb-reviews-scraper",
+   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~airbnb-reviews-scraper/builds/default/openapi.json",
+   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~airbnb-reviews-scraper/run-sync-get-dataset-items",
+   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/airbnb-reviews-scraper",
+   "docsFolder": null,
+   "pricing": [
+    "$0.0004 per review (review): One Airbnb guest review with stars, text, date, stay length, host reply, 6 listing sub-ratings and topic tags. Not-found listings and errors are never charged."
+   ],
+   "exampleInput": {
+    "startUrls": [
+     "https://www.airbnb.com/rooms/39389030"
+    ],
+    "maxReviewsPerListing": 100
+   },
+   "inputs": [
+    {
+     "name": "startUrls",
+     "type": "array",
+     "required": false,
+     "title": "Airbnb URLs or listing IDs",
+     "description": "Airbnb listing URLs (https://www.airbnb.com/rooms/39389030), numeric listing IDs (39389030), host profile URLs (https://www.airbnb.com/users/show/5158343 — pulls reviews across all of that host's listings), or city search URLs (https://www.airbnb.com/s/Austin--TX/homes).",
+     "example": [
+      "https://www.airbnb.com/rooms/39389030"
+     ]
+    },
+    {
+     "name": "maxReviewsPerListing",
+     "type": "integer",
+     "required": false,
+     "title": "Max reviews per listing",
+     "description": "0 = every review the listing has (no cap). When star or date filters are set, this counts matching reviews saved.",
+     "default": 100,
+     "minimum": 0,
+     "example": 100
+    },
+    {
+     "name": "sort",
+     "type": "string",
+     "required": false,
+     "title": "Sort order",
+     "description": "Newest first is best for date cutoffs (reviewsSince) and recurring monitoring. Lowest rated first pulls 1–3 star reviews immediately.",
+     "default": "MOST_RECENT",
+     "enum": [
+      "MOST_RECENT",
+      "BEST_QUALITY",
+      "RATING_DESC",
+      "RATING_ASC"
+     ],
+     "enumTitles": [
+      "Most recent (newest first)",
+      "Most relevant (Airbnb default)",
+      "Highest rated first",
+      "Lowest rated first"
+     ]
+    },
+    {
+     "name": "reviewsSince",
+     "type": "string",
+     "required": false,
+     "title": "Only reviews on or after",
+     "description": "Optional date (e.g. 2025-01-01) or relative window (e.g. \"30 days\", \"6 months\", \"1 year\"). With Most recent sort, pagination stops as soon as older reviews are reached."
+    },
+    {
+     "name": "minStars",
+     "type": "integer",
+     "required": false,
+     "title": "Minimum star rating",
+     "description": "Optional: keep only reviews with at least this many stars (1–5).",
+     "minimum": 1,
+     "maximum": 5
+    },
+    {
+     "name": "maxStars",
+     "type": "integer",
+     "required": false,
+     "title": "Maximum star rating",
+     "description": "Optional: keep only reviews with at most this many stars (1–5). Set to 3 to pull only negative/mixed reviews.",
+     "minimum": 1,
+     "maximum": 5
+    },
+    {
+     "name": "language",
+     "type": "string",
+     "required": false,
+     "title": "Locale / translation language",
+     "description": "Two-letter locale code for Airbnb's API (e.g. en, es, fr, de, ja). Non-matching reviews include both original text and localized text when Airbnb provides it.",
+     "default": "en"
+    },
+    {
+     "name": "maxListingsPerSource",
+     "type": "integer",
+     "required": false,
+     "title": "Max listings per host or search URL",
+     "description": "When you pass a host profile URL or city search URL, how many listings to expand from it.",
+     "default": 10,
+     "minimum": 1,
+     "maximum": 100
+    },
+    {
+     "name": "includeListingDetails",
+     "type": "boolean",
+     "required": false,
+     "title": "Include listing title, 6 category sub-ratings & topic tags",
+     "description": "Adds listing title, overall rating, cleanliness/accuracy/check-in/communication/location/value sub-ratings, and Airbnb's review topic tag counts (zero extra charge).",
+     "default": true
+    },
+    {
+     "name": "includeReviewerInfo",
+     "type": "boolean",
+     "required": false,
+     "title": "Include guest first name & location",
+     "description": "Turn off to omit reviewer first name, ID and location for privacy-minimized datasets.",
+     "default": true
+    },
+    {
+     "name": "maxConcurrency",
+     "type": "integer",
+     "required": false,
+     "title": "Listings at a time",
+     "description": "How many listings to scrape in parallel.",
+     "default": 5,
+     "minimum": 1,
+     "maximum": 15
+    }
+   ],
+   "sampleOutputItem": {
+    "reviewId": "1837075147541784789",
+    "listingId": "39389030",
+    "listingUrl": "https://www.airbnb.com/rooms/39389030",
+    "listingTitle": "Entire rental unit in Austin, Texas",
+    "listingLocation": "Austin, Texas, United States",
+    "listingOverallRating": 4.97,
+    "listingReviewsCount": 372,
+    "rating": 5,
+    "text": "Fun place.",
+    "localizedText": null,
+    "language": "en",
+    "createdAt": "2026-12-09T16:20:23Z",
+    "localizedDate": "4 days ago",
+    "stayHighlight": "Stayed a few nights",
+    "hostResponse": null,
+    "hostRespondedDate": null,
+    "hostId": "5158343",
+    "hostName": "(name removed)",
+    "hostIsSuperhost": false,
+    "reviewPhotoUrls": [],
+    "subRatingCleanliness": 5,
+    "subRatingAccuracy": 5,
+    "subRatingCheckin": 5,
+    "subRatingCommunication": 5,
+    "subRatingLocation": 5,
+    "subRatingValue": 4.9,
+    "listingReviewTags": {
+     "Location": 233,
+     "Walkability": 110,
+     "Hospitality": 182,
+     "Comfort": 73,
+     "Cleanliness": 87,
+     "Amenities": 34,
+     "Quiet": 65,
+     "Checkout": 11,
+     "Nearby": 51,
+     "Accuracy": 28
+    },
+    "sourceInput": "https://www.airbnb.com/rooms/39389030",
+    "error": null,
+    "reviewerName": "(name removed)",
+    "reviewerId": "(removed)",
+    "reviewerLocation": "Lewisville, Texas"
+   }
+  },
+  {
+   "actor": "wulfcare/twitch-scraper",
+   "title": "Twitch Scraper: Channels, Streams, VOD Chat Replay & Clips",
+   "description": "Scrape Twitch with no login or API key: live streams, channels with business emails & social links, top games, clips, VODs, PLUS full timestamped VOD chat replay & hype-moment peak detection. $0.40/1k items ($0.05/1k chat msgs), no start fee, errors free.",
+   "useFor": [
+    "Twitch live streams, channel profiles (followers, partner/affiliate, business emails, social links), top games, clips and VODs without login or API key",
+    "full timestamped Twitch VOD chat replay with automatic hype-moment peak detection"
+   ],
+   "storeUrl": "https://apify.com/wulfcare/twitch-scraper",
+   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~twitch-scraper/builds/default/openapi.json",
+   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~twitch-scraper/run-sync-get-dataset-items",
+   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/twitch-scraper",
+   "docsFolder": null,
+   "pricing": [
+    "$0.0004 per stream, channel, game, clip or vod (result): One Twitch live stream, channel profile (with emails & socials), game, clip, or VOD. Not-found targets and errors are never charged.",
+    "$0.00005 per vod chat replay message (chat-message): One timestamped viewer chat message in VOD chat replay mode ($0.05 per 1,000 messages; Hype-Moment Peaks summary included free)."
+   ],
+   "exampleInput": {
+    "mode": "streams",
+    "games": [
+     "just-chatting"
+    ],
+    "maxItems": 20
+   },
+   "inputs": [
+    {
+     "name": "mode",
+     "type": "string",
+     "required": false,
+     "title": "What to scrape",
+     "description": "Choose what to collect. VOD chat replay extracts full timestamped viewer chat messages and automatically finds the highest chat-per-minute hype moments in SUMMARY.",
+     "default": "streams",
+     "enum": [
+      "streams",
+      "channels",
+      "vod_chat",
+      "clips",
+      "vods",
+      "games"
+     ],
+     "enumTitles": [
+      "Live streams (top global or by game)",
+      "Channel profiles (followers, emails & social links)",
+      "VOD chat replay + hype-moment peaks",
+      "Top clips (by channel or game)",
+      "Past broadcasts / VODs (by channel)",
+      "Top games & categories"
+     ],
+     "example": "streams"
+    },
+    {
+     "name": "channels",
+     "type": "array",
+     "required": false,
+     "title": "Channels (usernames or URLs)",
+     "description": "Twitch channel usernames or URLs (e.g. shroud, https://www.twitch.tv/xqc). Used by Channels, Clips, and VODs modes.",
+     "example": [
+      "shroud"
+     ]
+    },
+    {
+     "name": "games",
+     "type": "array",
+     "required": false,
+     "title": "Games / categories (slugs or URLs)",
+     "description": "Game/category slugs or directory URLs (e.g. just-chatting, valorant, https://www.twitch.tv/directory/category/grand-theft-auto-v). Optional in Streams mode (leave empty for top global streams); also used in Clips mode."
+    },
+    {
+     "name": "vodUrls",
+     "type": "array",
+     "required": false,
+     "title": "VOD URLs or IDs (for VOD chat replay)",
+     "description": "Twitch VOD URLs (https://www.twitch.tv/videos/2958427477) or numeric VOD IDs (2958427477). Used by VOD chat replay mode."
+    },
+    {
+     "name": "maxItems",
+     "type": "integer",
+     "required": false,
+     "title": "Max items to return",
+     "description": "Maximum streams, games, clips, VODs, or chat messages to save (for VOD chat replay, set higher e.g. 5000 or 50000; 0 = unlimited for VOD chat).",
+     "default": 50,
+     "minimum": 0,
+     "example": 50
+    },
+    {
+     "name": "languages",
+     "type": "array",
+     "required": false,
+     "title": "Language filter (streams)",
+     "description": "Optional two-letter Twitch language codes (e.g. EN, ES, DE, FR, JA, KO, PT) for Live streams mode."
+    },
+    {
+     "name": "minViewers",
+     "type": "integer",
+     "required": false,
+     "title": "Minimum live viewers (streams)",
+     "description": "Optional: keep only live streams with at least this many concurrent viewers.",
+     "minimum": 0
+    },
+    {
+     "name": "clipsPeriod",
+     "type": "string",
+     "required": false,
+     "title": "Clips time period",
+     "description": "Time window for Top clips mode.",
+     "default": "LAST_WEEK",
+     "enum": [
+      "LAST_DAY",
+      "LAST_WEEK",
+      "LAST_MONTH",
+      "ALL_TIME"
+     ],
+     "enumTitles": [
+      "Last 24 hours",
+      "Last 7 days",
+      "Last 30 days",
+      "All time"
+     ]
+    },
+    {
+     "name": "vodChatStartSeconds",
+     "type": "integer",
+     "required": false,
+     "title": "VOD chat start offset (seconds)",
+     "description": "Start reading chat from this timestamp offset in seconds (0 = start of VOD).",
+     "default": 0,
+     "minimum": 0
+    },
+    {
+     "name": "vodChatEndSeconds",
+     "type": "integer",
+     "required": false,
+     "title": "VOD chat end offset (seconds, optional)",
+     "description": "Optional: stop reading chat once this timestamp offset in seconds is reached.",
+     "minimum": 1
+    },
+    {
+     "name": "vodChatKeyword",
+     "type": "string",
+     "required": false,
+     "title": "VOD chat keyword filter (optional)",
+     "description": "Optional case-insensitive keyword filter for VOD chat messages (e.g. 'clip', 'insane', 'GG')."
+    },
+    {
+     "name": "includeChannelPanels",
+     "type": "boolean",
+     "required": false,
+     "title": "Extract business emails & social links from About panels",
+     "description": "In Channels mode, inspects the channel's bio and About panels to extract business emails and social URLs (YouTube, X/Twitter, Instagram, TikTok, Discord, websites).",
+     "default": true
+    },
+    {
+     "name": "maxConcurrency",
+     "type": "integer",
+     "required": false,
+     "title": "Parallel requests",
+     "description": "How many channels/games/VODs to fetch in parallel.",
+     "default": 5,
+     "minimum": 1,
+     "maximum": 15
+    }
+   ],
+   "sampleOutputItem": {
+    "type": "stream",
+    "streamId": "316919149811",
+    "login": "fps_shaka",
+    "displayName": "fps_shaka",
+    "channelId": "49207184",
+    "title": "ぽりす",
+    "game": "Grand Theft Auto V",
+    "gameSlug": "grand-theft-auto-v",
+    "viewersCount": 39733,
+    "followersCount": 1710031,
+    "isPartner": true,
+    "isAffiliate": false,
+    "language": "EN",
+    "tags": [
+     "日本語"
+    ],
+    "startedAt": "2026-12-14T07:55:10Z",
+    "url": "https://www.twitch.tv/fps_shaka",
     "error": null
    }
   }
