@@ -1,4 +1,4 @@
-# Shopify App Store Reviews Scraper: Every Review, No Cap
+# Shopify App Store Reviews Scraper: $0.025/1k, No Cap
 
 `wulfcare/shopify-app-store-reviews-scraper`: Scrape every review of any Shopify App Store app: stars, text, date, the merchant's store name and country, time using the app and the developer's reply. Star and date filters. $0.03 per 1,000 reviews, no start fee, errors free.
 

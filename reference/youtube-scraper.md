@@ -1,6 +1,6 @@
-# YouTube Scraper: $0.90/1k Videos, Shorts & Channels
+# YouTube Search Scraper: No 500 Cap, $0.25/1k Videos
 
-`wulfcare/youtube-scraper`: YouTube scraper: videos, Shorts and streams from searches, channels, playlists and hashtags. Views, likes, comments count, publish time, duration, tags, plus channel subscribers, total views and country. Same input and output as the popular YouTube Scraper. $0.90 per 1,000 videos, no start fee.
+`wulfcare/youtube-scraper`: YouTube search scraper that goes past YouTube's 500-result cap: thousands of videos per keyword with Deep search. Also channels, Shorts, playlists and hashtags. Views, likes, comments count, publish time, duration, tags and channel subscribers. $0.25 per 1,000 videos, no start fee, no login.
 
 **Use it for:**
 - YouTube video metadata (views, likes, comment count, publish date, duration, tags) from searches, channels, playlists, hashtags
@@ -12,7 +12,7 @@
 - MCP: `https://mcp.apify.com?tools=wulfcare/youtube-scraper`
 
 **Price:**
-- $0.0009 per video (video): One YouTube video, Short or stream row with all its details. Errors and not-found inputs are never charged. No start fee.
+- $0.00025 per video (video): One YouTube video, Short or stream row with all its details. Errors and not-found inputs are never charged. No start fee.
 
 ## Call it
 
@@ -38,6 +38,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `maxResults` | integer |  | 10 | 0–999999 | Maximum videos per search term, channel, playlist or hashtag: Regular videos to get from each search term, channel (its Videos tab), playlist and hashtag. 0 = none. Video URLs in Direct URLs are always scraped. |
 | `maxResultsShorts` | integer |  | 0 | 0–999999 | Maximum Shorts per search term or channel: Shorts to get from each search term (YouTube's "Shorts" search filter) and each channel (its Shorts tab). 0 = none. |
 | `maxResultStreams` | integer |  | 0 | 0–999999 | Maximum live streams per search term or channel: Live streams to get from each channel (its Live tab: past, current and upcoming streams) and each search term (YouTube's "Live" filter: streams live right now). 0 = none. |
+| `deepSearch` | boolean |  | false |  | Deep search: more than 500 videos per search term: YouTube ends every search after about 500 videos. Turn this on and raise "Maximum videos" to go further: the search is repeated for one date range after another, without duplicates. Works for regular videos from Search terms. Costs nothing extra per video. |
 | `startUrls` | array |  | [] |  | Direct URLs: YouTube URLs: videos, Shorts, channels (@handle, /channel/UC..., /c/..., /user/...; a channel tab URL like /@name/shorts gets only that tab), playlists, search result pages (with their filters) and hashtag pages. Bare video ids, @handles and channel ids work too. |
 | `sortingOrder` | string |  |  | `relevance` (Relevance), `rating` (Rating), `date` (Upload date), `views` (View count) | Sorting order: How YouTube orders the search results. YouTube doesn't follow "Upload date" strictly. |
 | `dateFilter` | string |  |  | `hour` (Last hour), `today` (Today), `week` (This week), `month` (This month), `year` (This year) | Upload date: Only videos uploaded within this time. |

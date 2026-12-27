@@ -88,7 +88,7 @@ pytrends.trending_now(geo="US", hours=24)
 
 ## Cost
 
-Pay per report: **$0.003 per report** (interest over time + regions + related queries for up to 5 terms). More than 5 keywords or daily data use one report per Google query needed: 12 keywords ≈ 6 reports, daily data for 5 years = 10. Failed queries are never charged. Apify's free plan includes $5 of credit every month, about 1,600 reports. Calling `interest_by_region()` with a different `resolution` than the first call runs one more report.
+Pay per report: **$0.95 per 1,000 reports** (interest over time + regions + related queries for up to 5 terms). More than 5 keywords or daily data use one report per Google query needed: 12 keywords ≈ 6 reports, daily data for 5 years = 10. Failed queries are never charged. Apify's free plan includes $5 of credit every month, about 5,200 reports. Calling `interest_by_region()` with a different `resolution` than the first call runs one more report.
 
 ## pytrends → this, quick map
 

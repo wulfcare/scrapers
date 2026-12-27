@@ -27,8 +27,8 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 
 | Scraper | Apify Actor | What you get | Price |
 |---|---|---|---|
-| Google Trends | [`wulfcare/google-trends-scraper`](https://apify.com/wulfcare/google-trends-scraper) | Interest over time, by region, related queries, Trending Now; up to 100 keywords on one scale; daily data for any range | $0.003 / report |
-| YouTube | [`wulfcare/youtube-scraper`](https://apify.com/wulfcare/youtube-scraper) | Videos, Shorts, streams from searches, channels, playlists, hashtags; views, likes, comments count, channel stats | $0.90 / 1,000 |
+| Google Trends | [`wulfcare/google-trends-scraper`](https://apify.com/wulfcare/google-trends-scraper) | Interest over time, by region, related queries, Trending Now; up to 100 keywords on one scale; daily data for any range | $0.95 / 1,000 reports (up to 5 keywords each) |
+| YouTube | [`wulfcare/youtube-scraper`](https://apify.com/wulfcare/youtube-scraper) | Videos, Shorts, streams from searches, channels, playlists, hashtags; views, likes, comments count, channel stats | $0.25 / 1,000 |
 | App Store | [`wulfcare/app-store-scraper`](https://apify.com/wulfcare/app-store-scraper) | Reviews (no 500 cap), app details, privacy labels, search, charts | $0.10 / 1,000 reviews |
 | App Store reviews | [`wulfcare/app-store-reviews-scraper`](https://apify.com/wulfcare/app-store-reviews-scraper) | Every review of any app, any country | $0.10 / 1,000 |
 | Google Play | [`wulfcare/google-play-scraper`](https://apify.com/wulfcare/google-play-scraper) | Reviews, app details with data safety, search, charts | $0.10 / 1,000 reviews |

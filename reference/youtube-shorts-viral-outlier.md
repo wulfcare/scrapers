@@ -35,7 +35,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `searchQueries` | array |  |  |  | Niche keywords: Keywords or topics to scan on YouTube Shorts for breakout viral outliers (e.g. cooking hacks, ai tools, fitness tips). |
 | `channels` | array |  | [] |  | Channels (optional): Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for outlier Shorts that outperformed the channel's own median views. |
 | `minViews` | integer |  | 25000 | 0– | Minimum views: Only return Shorts with at least this many views. |
-| `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum multiple above channel baseline views (or views-to-subscribers ratio). Example: 2.0 means the Short got at least 2x the channel's normal views. |
+| `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum outlier score: the Short's views divided by the channel's normal views. Example: 2.0 means the Short got at least 2x the channel's normal views. |
 | `maxChannelSubscribers` | integer |  | 0 | 0– | Max channel subscribers (0 = no limit): Optional ceiling to find smaller/mid-size creators going viral (e.g. 500000 to exclude mega-channels). Set 0 for no cap. |
 | `maxOutliersPerSource` | integer |  | 15 | 1–200 | Max viral outliers per keyword / channel: Maximum qualified viral Shorts to return (sorted by highest outlier score) per keyword or channel. |
 | `scanDepthPerSource` | integer |  | 60 | 10–300 | Shorts scanned per source: How many candidate Shorts to inspect per keyword or channel to find the strongest outliers. Non-qualifying Shorts are never billed. |

@@ -5,8 +5,8 @@
  "actors": [
   {
    "actor": "wulfcare/google-trends-scraper",
-   "title": "Google Trends Scraper: Daily Data Since 2004",
-   "description": "Scrape Google Trends: interest over time, by region and city, related queries and Trending Now. Daily data back to 2004, and up to 100 keywords compared on one scale. Accepts Apify Google Trends Scraper input.",
+   "title": "Google Trends Scraper & API: from $0.19/1k Keywords",
+   "description": "Google Trends scraper & API, a pytrends alternative. $0.95 per 1k reports, up to 5 keywords in each. Interest over time, by region and city, related queries, Trending Now. Daily data since 2004, 100 keywords on one scale. For keyword research, SEO, market research and trend analysis.",
    "useFor": [
     "Google Trends interest over time, interest by region, related queries for keywords",
     "compare more than 5 keywords on one 0-100 scale (up to 100)",
@@ -20,7 +20,7 @@
    "mcpUrl": "https://mcp.apify.com?tools=wulfcare/google-trends-scraper",
    "docsFolder": "google-trends",
    "pricing": [
-    "$0.003 per trends report (trends-report): One Explore report: interest over time, interest by region and related queries for up to 5 compared terms.",
+    "$0.00095 per trends report (trends-report): One Explore report: interest over time, interest by region and related queries for up to 5 compared terms.",
     "$0.0005 per trending search (trending-item): One trending search from Trending Now, with volume, growth, related searches and category."
    ],
    "exampleInput": {
@@ -464,8 +464,8 @@
   },
   {
    "actor": "wulfcare/youtube-scraper",
-   "title": "YouTube Scraper: $0.90/1k Videos, Shorts & Channels",
-   "description": "YouTube scraper: videos, Shorts and streams from searches, channels, playlists and hashtags. Views, likes, comments count, publish time, duration, tags, plus channel subscribers, total views and country. Same input and output as the popular YouTube Scraper. $0.90 per 1,000 videos, no start fee.",
+   "title": "YouTube Search Scraper: No 500 Cap, $0.25/1k Videos",
+   "description": "YouTube search scraper that goes past YouTube's 500-result cap: thousands of videos per keyword with Deep search. Also channels, Shorts, playlists and hashtags. Views, likes, comments count, publish time, duration, tags and channel subscribers. $0.25 per 1,000 videos, no start fee, no login.",
    "useFor": [
     "YouTube video metadata (views, likes, comment count, publish date, duration, tags) from searches, channels, playlists, hashtags",
     "YouTube channel stats (subscribers, total views, country)",
@@ -477,7 +477,7 @@
    "mcpUrl": "https://mcp.apify.com?tools=wulfcare/youtube-scraper",
    "docsFolder": "youtube",
    "pricing": [
-    "$0.0009 per video (video): One YouTube video, Short or stream row with all its details. Errors and not-found inputs are never charged. No start fee."
+    "$0.00025 per video (video): One YouTube video, Short or stream row with all its details. Errors and not-found inputs are never charged. No start fee."
    ],
    "exampleInput": {
     "searchQueries": [
@@ -526,6 +526,14 @@
      "default": 0,
      "minimum": 0,
      "maximum": 999999
+    },
+    {
+     "name": "deepSearch",
+     "type": "boolean",
+     "required": false,
+     "title": "Deep search: more than 500 videos per search term",
+     "description": "YouTube ends every search after about 500 videos. Turn this on and raise \"Maximum videos\" to go further: the search is repeated for one date range after another, without duplicates. Works for regular videos from Search terms. Costs nothing extra per video.",
+     "default": false
     },
     {
      "name": "startUrls",
@@ -1989,11 +1997,26 @@
      "example": 50
     },
     {
+     "name": "includeTranscript",
+     "type": "boolean",
+     "required": false,
+     "title": "Include transcript & opening hook",
+     "description": "Adds what is said in each Short: the full transcript, SRT subtitles and the opening 5-second hook (`transcript`, `subtitles`, `transcriptHook`). Optional extra: $0.004 per Short (less on paid plans), charged only when a transcript is found.",
+     "default": false
+    },
+    {
+     "name": "transcriptLanguage",
+     "type": "string",
+     "required": false,
+     "title": "Transcript language (optional)",
+     "description": "Preferred caption language code (e.g. en, es, fr, de) when Include transcript is on. Leave empty to get each Short's original spoken language. Translations are sometimes refused by YouTube; a Short without a transcript is never charged for one."
+    },
+    {
      "name": "startUrls",
      "type": "array",
      "required": false,
      "title": "Direct URLs",
-     "description": "Channels (@handle, /channel/UC..., /@name/shorts) to get their Shorts tab, or Shorts URLs (youtube.com/shorts/ID) to get those Shorts.",
+     "description": "Channels (@handle, /channel/UC..., /@name/shorts) to get their Shorts tab, Shorts URLs (youtube.com/shorts/ID) to get those Shorts, or hashtag and search links to get the Shorts found there.",
      "default": []
     },
     {
@@ -2001,7 +2024,7 @@
      "type": "string",
      "required": false,
      "title": "Sorting order",
-     "description": "How YouTube orders the search results. YouTube doesn't follow \"Upload date\" strictly.",
+     "description": "How the search results are ordered.",
      "enum": [
       "relevance",
       "rating",
@@ -2076,21 +2099,6 @@
      "title": "Add channel info to each video",
      "description": "The channel's subscribers, total views, video count, country, joined date, description, links, avatar and banner, on every row (one small request per channel).",
      "default": true
-    },
-    {
-     "name": "includeTranscript",
-     "type": "boolean",
-     "required": false,
-     "title": "Include transcript & opening hook (opt-in add-on)",
-     "description": "Fetch the Short's full spoken transcript, SRT subtitles, and opening 5-second hook (`transcript`, `transcriptHook`, `subtitles`). Off by default; billed as an optional add-on only for Shorts where captions are found.",
-     "default": false
-    },
-    {
-     "name": "transcriptLanguage",
-     "type": "string",
-     "required": false,
-     "title": "Transcript language (optional)",
-     "description": "Preferred caption language code (e.g. en, es, fr, de) when Include transcript is on. Leave empty to get each Short's original spoken language."
     },
     {
      "name": "maxConcurrency",
@@ -2221,7 +2229,7 @@
      "type": "number",
      "required": false,
      "title": "Minimum outlier multiplier (x)",
-     "description": "Minimum multiple above channel baseline views (or views-to-subscribers ratio). Example: 2.0 means the Short got at least 2x the channel's normal views.",
+     "description": "Minimum outlier score: the Short's views divided by the channel's normal views. Example: 2.0 means the Short got at least 2x the channel's normal views.",
      "default": 2,
      "minimum": 0
     },
@@ -2678,7 +2686,7 @@
   },
   {
    "actor": "wulfcare/shopify-app-store-reviews-scraper",
-   "title": "Shopify App Store Reviews Scraper: Every Review, No Cap",
+   "title": "Shopify App Store Reviews Scraper: $0.025/1k, No Cap",
    "description": "Scrape every review of any Shopify App Store app: stars, text, date, the merchant's store name and country, time using the app and the developer's reply. Star and date filters. $0.03 per 1,000 reviews, no start fee, errors free.",
    "useFor": [
     "every review of a Shopify App Store app with stars, date, merchant store and country, time using the app and developer reply"

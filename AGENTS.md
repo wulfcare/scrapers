@@ -57,7 +57,7 @@ The response is a JSON array of items.
 
 ## 4. Cost (per result, failures free)
 
-Google Trends $0.003/report (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.0009 · YouTube Shorts $0.0005 (+$0.004 with transcript) · YouTube Shorts viral outliers $0.008/outlier (non-viral scanned free) · App Store / Google Play reviews $0.0001 · App Store app details $0.001, apps in a list $0.0004 · Google Play app details $0.0005, apps in a list $0.0002 · ASO ranks $0.0012 / suggestions $0.0006 / IAP tiers $0.002 · Airbnb reviews $0.0004 · Twitch streams/channels/clips/VODs $0.0004 (VOD chat $0.00005/msg) · Whatnot $0.002/item · Shopify reviews $0.000025 · ChatGPT $0.05/answer · Gemini $0.01 (+$0.002 with residential proxy).
+Google Trends $0.00095/report, up to 5 compared keywords each (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.00025 · YouTube Shorts $0.0005 (+$0.004 with transcript) · YouTube Shorts viral outliers $0.008/outlier (non-viral scanned free) · App Store / Google Play reviews $0.0001 · App Store app details $0.001, apps in a list $0.0004 · Google Play app details $0.0005, apps in a list $0.0002 · ASO ranks $0.0012 / suggestions $0.0006 / IAP tiers $0.002 · Airbnb reviews $0.0004 · Twitch streams/channels/clips/VODs $0.0004 (VOD chat $0.00005/msg) · Whatnot $0.002/item · Shopify reviews $0.000025 · ChatGPT $0.05/answer · Gemini $0.01 (+$0.002 with residential proxy).
 
 ## Rules
 

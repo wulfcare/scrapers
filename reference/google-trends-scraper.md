@@ -1,6 +1,6 @@
-# Google Trends Scraper: Daily Data Since 2004
+# Google Trends Scraper & API: from $0.19/1k Keywords
 
-`wulfcare/google-trends-scraper`: Scrape Google Trends: interest over time, by region and city, related queries and Trending Now. Daily data back to 2004, and up to 100 keywords compared on one scale. Accepts Apify Google Trends Scraper input.
+`wulfcare/google-trends-scraper`: Google Trends scraper & API, a pytrends alternative. $0.95 per 1k reports, up to 5 keywords in each. Interest over time, by region and city, related queries, Trending Now. Daily data since 2004, 100 keywords on one scale. For keyword research, SEO, market research and trend analysis.
 
 **Use it for:**
 - Google Trends interest over time, interest by region, related queries for keywords
@@ -14,7 +14,7 @@
 - MCP: `https://mcp.apify.com?tools=wulfcare/google-trends-scraper`
 
 **Price:**
-- $0.003 per trends report (trends-report): One Explore report: interest over time, interest by region and related queries for up to 5 compared terms.
+- $0.00095 per trends report (trends-report): One Explore report: interest over time, interest by region and related queries for up to 5 compared terms.
 - $0.0005 per trending search (trending-item): One trending search from Trending Now, with volume, growth, related searches and category.
 
 ## Call it

@@ -35,15 +35,15 @@ items = list(client.dataset(dataset_id).iterate_items())
 |---|---|---|---|---|---|
 | `searchQueries` | array |  |  |  | Search terms: What you would type in YouTube's search box. Each term is searched with YouTube's Shorts filter and gets up to "Maximum Shorts" results. |
 | `maxResultsShorts` | integer |  | 50 | 1–999999 | Maximum Shorts per search term or channel: Shorts to get from each search term and each channel (its Shorts tab). |
-| `startUrls` | array |  | [] |  | Direct URLs: Channels (@handle, /channel/UC..., /@name/shorts) to get their Shorts tab, or Shorts URLs (youtube.com/shorts/ID) to get those Shorts. |
-| `sortingOrder` | string |  |  | `relevance` (Relevance), `rating` (Rating), `date` (Upload date), `views` (View count) | Sorting order: How YouTube orders the search results. YouTube doesn't follow "Upload date" strictly. |
+| `includeTranscript` | boolean |  | false |  | Include transcript & opening hook: Adds what is said in each Short: the full transcript, SRT subtitles and the opening 5-second hook (`transcript`, `subtitles`, `transcriptHook`). Optional extra: $0.004 per Short (less on paid plans), charged only when a transcript is found. |
+| `transcriptLanguage` | string |  |  |  | Transcript language (optional): Preferred caption language code (e.g. en, es, fr, de) when Include transcript is on. Leave empty to get each Short's original spoken language. Translations are sometimes refused by YouTube; a Short without a transcript is never charged for one. |
+| `startUrls` | array |  | [] |  | Direct URLs: Channels (@handle, /channel/UC..., /@name/shorts) to get their Shorts tab, Shorts URLs (youtube.com/shorts/ID) to get those Shorts, or hashtag and search links to get the Shorts found there. |
+| `sortingOrder` | string |  |  | `relevance` (Relevance), `rating` (Rating), `date` (Upload date), `views` (View count) | Sorting order: How the search results are ordered. |
 | `dateFilter` | string |  |  | `hour` (Last hour), `today` (Today), `week` (This week), `month` (This month), `year` (This year) | Upload date: Only videos uploaded within this time. |
 | `oldestPostDate` | string |  |  |  | Only videos published on or after: A date (2026-01-31) or an age ("7 days", "2 weeks", "3 months", "1 year"). Works for every source. On a channel listed newest first the run stops at the first older video; elsewhere older videos are skipped. |
 | `sortVideosBy` | string |  | "NEWEST" | `NEWEST` (Newest), `POPULAR` (Popular), `OLDEST` (Oldest) | Channel order: The order of a channel's videos, Shorts and streams (the channel page's Latest / Popular / Oldest buttons). |
 | `includeVideoDetails` | boolean |  | true |  | Open every video (likes, comments, exact date, description, tags...): On: each video's likes, comment count, exact publish time, full description with its links, hashtags, category, tags and more. Off: only what the list shows (title, views, duration, "3 days ago"), several times faster. Video URLs are always opened. |
 | `includeChannelInfo` | boolean |  | true |  | Add channel info to each video: The channel's subscribers, total views, video count, country, joined date, description, links, avatar and banner, on every row (one small request per channel). |
-| `includeTranscript` | boolean |  | false |  | Include transcript & opening hook (opt-in add-on): Fetch the Short's full spoken transcript, SRT subtitles, and opening 5-second hook (`transcript`, `transcriptHook`, `subtitles`). Off by default; billed as an optional add-on only for Shorts where captions are found. |
-| `transcriptLanguage` | string |  |  |  | Transcript language (optional): Preferred caption language code (e.g. en, es, fr, de) when Include transcript is on. Leave empty to get each Short's original spoken language. |
 | `maxConcurrency` | integer |  | 10 | 1–30 | Videos at a time: How many videos are fetched in parallel. |
 
 ## Output: one dataset item (real run, long values trimmed)

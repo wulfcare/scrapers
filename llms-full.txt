@@ -4,9 +4,9 @@ Every Actor below runs on Apify. Call: POST {runSyncUrl}?token=APIFY_TOKEN with 
 
 ---
 
-# Google Trends Scraper: Daily Data Since 2004
+# Google Trends Scraper & API: from $0.19/1k Keywords
 
-`wulfcare/google-trends-scraper`: Scrape Google Trends: interest over time, by region and city, related queries and Trending Now. Daily data back to 2004, and up to 100 keywords compared on one scale. Accepts Apify Google Trends Scraper input.
+`wulfcare/google-trends-scraper`: Google Trends scraper & API, a pytrends alternative. $0.95 per 1k reports, up to 5 keywords in each. Interest over time, by region and city, related queries, Trending Now. Daily data since 2004, 100 keywords on one scale. For keyword research, SEO, market research and trend analysis.
 
 **Use it for:**
 - Google Trends interest over time, interest by region, related queries for keywords
@@ -20,7 +20,7 @@ Every Actor below runs on Apify. Call: POST {runSyncUrl}?token=APIFY_TOKEN with 
 - MCP: `https://mcp.apify.com?tools=wulfcare/google-trends-scraper`
 
 **Price:**
-- $0.003 per trends report (trends-report): One Explore report: interest over time, interest by region and related queries for up to 5 compared terms.
+- $0.00095 per trends report (trends-report): One Explore report: interest over time, interest by region and related queries for up to 5 compared terms.
 - $0.0005 per trending search (trending-item): One trending search from Trending Now, with volume, growth, related searches and category.
 
 ## Call it
@@ -196,9 +196,9 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# YouTube Scraper: $0.90/1k Videos, Shorts & Channels
+# YouTube Search Scraper: No 500 Cap, $0.25/1k Videos
 
-`wulfcare/youtube-scraper`: YouTube scraper: videos, Shorts and streams from searches, channels, playlists and hashtags. Views, likes, comments count, publish time, duration, tags, plus channel subscribers, total views and country. Same input and output as the popular YouTube Scraper. $0.90 per 1,000 videos, no start fee.
+`wulfcare/youtube-scraper`: YouTube search scraper that goes past YouTube's 500-result cap: thousands of videos per keyword with Deep search. Also channels, Shorts, playlists and hashtags. Views, likes, comments count, publish time, duration, tags and channel subscribers. $0.25 per 1,000 videos, no start fee, no login.
 
 **Use it for:**
 - YouTube video metadata (views, likes, comment count, publish date, duration, tags) from searches, channels, playlists, hashtags
@@ -210,7 +210,7 @@ Results are what the source showed at run time and can contain errors; check any
 - MCP: `https://mcp.apify.com?tools=wulfcare/youtube-scraper`
 
 **Price:**
-- $0.0009 per video (video): One YouTube video, Short or stream row with all its details. Errors and not-found inputs are never charged. No start fee.
+- $0.00025 per video (video): One YouTube video, Short or stream row with all its details. Errors and not-found inputs are never charged. No start fee.
 
 ## Call it
 
@@ -236,6 +236,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `maxResults` | integer |  | 10 | 0–999999 | Maximum videos per search term, channel, playlist or hashtag: Regular videos to get from each search term, channel (its Videos tab), playlist and hashtag. 0 = none. Video URLs in Direct URLs are always scraped. |
 | `maxResultsShorts` | integer |  | 0 | 0–999999 | Maximum Shorts per search term or channel: Shorts to get from each search term (YouTube's "Shorts" search filter) and each channel (its Shorts tab). 0 = none. |
 | `maxResultStreams` | integer |  | 0 | 0–999999 | Maximum live streams per search term or channel: Live streams to get from each channel (its Live tab: past, current and upcoming streams) and each search term (YouTube's "Live" filter: streams live right now). 0 = none. |
+| `deepSearch` | boolean |  | false |  | Deep search: more than 500 videos per search term: YouTube ends every search after about 500 videos. Turn this on and raise "Maximum videos" to go further: the search is repeated for one date range after another, without duplicates. Works for regular videos from Search terms. Costs nothing extra per video. |
 | `startUrls` | array |  | [] |  | Direct URLs: YouTube URLs: videos, Shorts, channels (@handle, /channel/UC..., /c/..., /user/...; a channel tab URL like /@name/shorts gets only that tab), playlists, search result pages (with their filters) and hashtag pages. Bare video ids, @handles and channel ids work too. |
 | `sortingOrder` | string |  |  | `relevance` (Relevance), `rating` (Rating), `date` (Upload date), `views` (View count) | Sorting order: How YouTube orders the search results. YouTube doesn't follow "Upload date" strictly. |
 | `dateFilter` | string |  |  | `hour` (Last hour), `today` (Today), `week` (This week), `month` (This month), `year` (This year) | Upload date: Only videos uploaded within this time. |
@@ -1010,15 +1011,15 @@ items = list(client.dataset(dataset_id).iterate_items())
 |---|---|---|---|---|---|
 | `searchQueries` | array |  |  |  | Search terms: What you would type in YouTube's search box. Each term is searched with YouTube's Shorts filter and gets up to "Maximum Shorts" results. |
 | `maxResultsShorts` | integer |  | 50 | 1–999999 | Maximum Shorts per search term or channel: Shorts to get from each search term and each channel (its Shorts tab). |
-| `startUrls` | array |  | [] |  | Direct URLs: Channels (@handle, /channel/UC..., /@name/shorts) to get their Shorts tab, or Shorts URLs (youtube.com/shorts/ID) to get those Shorts. |
-| `sortingOrder` | string |  |  | `relevance` (Relevance), `rating` (Rating), `date` (Upload date), `views` (View count) | Sorting order: How YouTube orders the search results. YouTube doesn't follow "Upload date" strictly. |
+| `includeTranscript` | boolean |  | false |  | Include transcript & opening hook: Adds what is said in each Short: the full transcript, SRT subtitles and the opening 5-second hook (`transcript`, `subtitles`, `transcriptHook`). Optional extra: $0.004 per Short (less on paid plans), charged only when a transcript is found. |
+| `transcriptLanguage` | string |  |  |  | Transcript language (optional): Preferred caption language code (e.g. en, es, fr, de) when Include transcript is on. Leave empty to get each Short's original spoken language. Translations are sometimes refused by YouTube; a Short without a transcript is never charged for one. |
+| `startUrls` | array |  | [] |  | Direct URLs: Channels (@handle, /channel/UC..., /@name/shorts) to get their Shorts tab, Shorts URLs (youtube.com/shorts/ID) to get those Shorts, or hashtag and search links to get the Shorts found there. |
+| `sortingOrder` | string |  |  | `relevance` (Relevance), `rating` (Rating), `date` (Upload date), `views` (View count) | Sorting order: How the search results are ordered. |
 | `dateFilter` | string |  |  | `hour` (Last hour), `today` (Today), `week` (This week), `month` (This month), `year` (This year) | Upload date: Only videos uploaded within this time. |
 | `oldestPostDate` | string |  |  |  | Only videos published on or after: A date (2026-01-31) or an age ("7 days", "2 weeks", "3 months", "1 year"). Works for every source. On a channel listed newest first the run stops at the first older video; elsewhere older videos are skipped. |
 | `sortVideosBy` | string |  | "NEWEST" | `NEWEST` (Newest), `POPULAR` (Popular), `OLDEST` (Oldest) | Channel order: The order of a channel's videos, Shorts and streams (the channel page's Latest / Popular / Oldest buttons). |
 | `includeVideoDetails` | boolean |  | true |  | Open every video (likes, comments, exact date, description, tags...): On: each video's likes, comment count, exact publish time, full description with its links, hashtags, category, tags and more. Off: only what the list shows (title, views, duration, "3 days ago"), several times faster. Video URLs are always opened. |
 | `includeChannelInfo` | boolean |  | true |  | Add channel info to each video: The channel's subscribers, total views, video count, country, joined date, description, links, avatar and banner, on every row (one small request per channel). |
-| `includeTranscript` | boolean |  | false |  | Include transcript & opening hook (opt-in add-on): Fetch the Short's full spoken transcript, SRT subtitles, and opening 5-second hook (`transcript`, `transcriptHook`, `subtitles`). Off by default; billed as an optional add-on only for Shorts where captions are found. |
-| `transcriptLanguage` | string |  |  |  | Transcript language (optional): Preferred caption language code (e.g. en, es, fr, de) when Include transcript is on. Leave empty to get each Short's original spoken language. |
 | `maxConcurrency` | integer |  | 10 | 1–30 | Videos at a time: How many videos are fetched in parallel. |
 
 ## Output: one dataset item (real run, long values trimmed)
@@ -1128,7 +1129,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `searchQueries` | array |  |  |  | Niche keywords: Keywords or topics to scan on YouTube Shorts for breakout viral outliers (e.g. cooking hacks, ai tools, fitness tips). |
 | `channels` | array |  | [] |  | Channels (optional): Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for outlier Shorts that outperformed the channel's own median views. |
 | `minViews` | integer |  | 25000 | 0– | Minimum views: Only return Shorts with at least this many views. |
-| `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum multiple above channel baseline views (or views-to-subscribers ratio). Example: 2.0 means the Short got at least 2x the channel's normal views. |
+| `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum outlier score: the Short's views divided by the channel's normal views. Example: 2.0 means the Short got at least 2x the channel's normal views. |
 | `maxChannelSubscribers` | integer |  | 0 | 0– | Max channel subscribers (0 = no limit): Optional ceiling to find smaller/mid-size creators going viral (e.g. 500000 to exclude mega-channels). Set 0 for no cap. |
 | `maxOutliersPerSource` | integer |  | 15 | 1–200 | Max viral outliers per keyword / channel: Maximum qualified viral Shorts to return (sorted by highest outlier score) per keyword or channel. |
 | `scanDepthPerSource` | integer |  | 60 | 10–300 | Shorts scanned per source: How many candidate Shorts to inspect per keyword or channel to find the strongest outliers. Non-qualifying Shorts are never billed. |
@@ -1354,7 +1355,7 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# Shopify App Store Reviews Scraper: Every Review, No Cap
+# Shopify App Store Reviews Scraper: $0.025/1k, No Cap
 
 `wulfcare/shopify-app-store-reviews-scraper`: Scrape every review of any Shopify App Store app: stars, text, date, the merchant's store name and country, time using the app and the developer's reply. Star and date filters. $0.03 per 1,000 reviews, no start fee, errors free.
 

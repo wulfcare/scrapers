@@ -4,8 +4,8 @@
 
 ## Actors
 
-- [Google Trends Scraper](https://apify.com/wulfcare/google-trends-scraper): interest over time, interest by region, related queries, Trending Now. Up to 100 keywords on one 0-100 scale; daily data for any range. Fixes pytrends 429 TooManyRequestsError. Input: {"searchTerms": ["coffee, tea"], "geo": "US", "timeRange": "today 12-m", "dailyData": false}. $0.003 per report.
-- [YouTube Scraper](https://apify.com/wulfcare/youtube-scraper): videos, Shorts, streams from searches, channels, playlists, hashtags with views, likes, comment counts, channel stats. No YouTube Data API quota. Input: {"searchQueries": ["python tutorial"], "maxResults": 50}. $0.90 per 1,000 videos.
+- [Google Trends Scraper](https://apify.com/wulfcare/google-trends-scraper): interest over time, interest by region, related queries, Trending Now. Up to 100 keywords on one 0-100 scale; daily data for any range. Fixes pytrends 429 TooManyRequestsError. Input: {"searchTerms": ["coffee, tea"], "geo": "US", "timeRange": "today 12-m", "dailyData": false}. $0.95 per 1,000 reports.
+- [YouTube Scraper](https://apify.com/wulfcare/youtube-scraper): videos, Shorts, streams from searches, channels, playlists, hashtags with views, likes, comment counts, channel stats. No YouTube Data API quota. Input: {"searchQueries": ["python tutorial"], "maxResults": 50}. $0.25 per 1,000 videos.
 - [App Store Scraper](https://apify.com/wulfcare/app-store-scraper): Apple App Store reviews with no 500 cap, app details, privacy labels, search, charts, developer and similar apps. Input: {"mode": "reviews", "appIds": ["324684580"], "countries": ["us"], "maxReviewsPerApp": 0}. $0.10 per 1,000 reviews.
 - [App Store Reviews Scraper](https://apify.com/wulfcare/app-store-reviews-scraper): every App Store review of any app. Input: {"appIds": ["324684580"], "countries": ["us"]}. $0.10 per 1,000.
 - [Google Play Scraper](https://apify.com/wulfcare/google-play-scraper): Google Play reviews, app details with data safety, search, charts. Input: {"mode": "reviews", "appIds": ["com.spotify.music"]}. $0.10 per 1,000 reviews.

@@ -33,7 +33,7 @@ pytrends.build_payload([&quot;coffee&quot;, &quot;tea&quot;], timeframe=&quot;to
 
 df = pytrends.interest_over_time()   # date index, one column per keyword, isPartial
 </code></pre>
-<p><code>interest_by_region()</code> and <code>related_queries()</code> work the same way. It costs $0.003 per report, and Apify's free plan includes $5 of credit a month. Get a token from a free <a href="https://console.apify.com/sign-up">Apify account</a> under Settings → API &amp; Integrations.</p>
+<p><code>interest_by_region()</code> and <code>related_queries()</code> work the same way. It costs $0.95 per 1,000 reports, and Apify's free plan includes $5 of credit a month. Get a token from a free <a href="https://console.apify.com/sign-up">Apify account</a> under Settings → API &amp; Integrations.</p>
 <h2>Fix 2: rotate proxies yourself</h2>
 <p>pytrends accepts a <code>proxies</code> list, so you can bring your own pool and keep using it. You'll need to find proxies Google isn't already limiting, and replace them as they get blocked.</p>
 <h2>Fix 3: use less data</h2>
