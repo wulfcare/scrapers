@@ -11,8 +11,7 @@
 
 **Price:**
 - $0.0005 per short (video): One YouTube Short with all its details. Errors and not-found inputs are never charged. No start fee.
-- From 2026-12-25: $0.0005 per short (video): One YouTube Short with all its details. Errors and not-found inputs are never charged. No start fee.
-- From 2026-12-25: $0.004 per transcript & hook (opt-in) (transcript): Charged per Short only when Include transcript is turned on and captions are found. Shorts without captions are never charged.
+- $0.004 per transcript & hook (opt-in) (transcript): Charged per Short only when Include transcript is turned on and captions are found. Shorts without captions are never charged.
 
 ## Call it
 

@@ -5,7 +5,7 @@ The OpenAI and Gemini APIs don't give you what people actually see in **ChatGPT 
 | Actor | Engine | Price per 1,000 answers |
 |---|---|---|
 | [ChatGPT Search Scraper](https://apify.com/wulfcare/chatgpt-search-scraper) | ChatGPT with web search (plus recommended products and follow-up questions) | $50 |
-| [Gemini Search Scraper](https://apify.com/wulfcare/gemini-search-scraper) | Google Gemini | $1 (+$2 when a residential proxy is used) |
+| [Gemini Search Scraper](https://apify.com/wulfcare/gemini-search-scraper) | Google Gemini | $10 (+$2 when a residential proxy is used) |
 
 Both take the same input:
 

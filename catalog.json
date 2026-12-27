@@ -5,8 +5,8 @@
  "actors": [
   {
    "actor": "wulfcare/google-trends-scraper",
-   "title": "Google Trends Scraper: Unlimited Keywords + Daily Data",
-   "description": "Google Trends without its limits: compare up to 100 keywords on one 0-100 scale (Google stops at 5), and daily data for any range, even 5 years or 2004-now (Google gives weekly/monthly). Plus regions, related queries and Trending Now. Paced so runs finish.",
+   "title": "Google Trends Scraper: Daily Data Since 2004",
+   "description": "Scrape Google Trends: interest over time, by region and city, related queries and Trending Now. Daily data back to 2004, and up to 100 keywords compared on one scale. Accepts Apify Google Trends Scraper input.",
    "useFor": [
     "Google Trends interest over time, interest by region, related queries for keywords",
     "compare more than 5 keywords on one 0-100 scale (up to 100)",
@@ -59,6 +59,29 @@
      ]
     },
     {
+     "name": "startUrls",
+     "type": "array",
+     "required": false,
+     "title": "Google Trends URLs",
+     "description": "Explore pages copied from Google Trends, one report each. The URL decides the place, dates, category and search type; the settings below do not apply to it. If it names several places, only the first is used."
+    },
+    {
+     "name": "spreadsheetId",
+     "type": "string",
+     "required": false,
+     "title": "Google Sheet with search terms",
+     "description": "ID of a Google Sheet shared with \"Anyone with the link\". Search terms are read from the first column; the first row is the title and is skipped. Added to the search terms above."
+    },
+    {
+     "name": "maxItems",
+     "type": "integer",
+     "required": false,
+     "title": "Max results (0 = no limit)",
+     "description": "Stop after this many rows, in input order. Nothing beyond it is fetched or charged.",
+     "default": 0,
+     "minimum": 0
+    },
+    {
      "name": "geo",
      "type": "string",
      "required": false,
@@ -82,7 +105,8 @@
       "today 3-m",
       "today 12-m",
       "today 5-y",
-      "all"
+      "all",
+      ""
      ],
      "enumTitles": [
       "Past hour",
@@ -93,7 +117,8 @@
       "Past 90 days",
       "Past 12 months",
       "Past 5 years",
-      "2004 - present"
+      "2004 - present",
+      "Past 12 months (same as above)"
      ]
     },
     {
@@ -113,10 +138,13 @@
     },
     {
      "name": "category",
-     "type": "integer",
+     "type": [
+      "integer",
+      "string"
+     ],
      "required": false,
      "title": "Category ID",
-     "description": "Google Trends category, e.g. 0 = all, 71 = Food & Drink, 7 = Finance. Default 0.",
+     "description": "Google Trends category number, e.g. 0 = all, 71 = Food & Drink, 7 = Finance. A number (71) or text (\"71\"). Default 0.",
      "default": 0
     },
     {
@@ -204,6 +232,26 @@
      "default": true
     },
     {
+     "name": "outputFormat",
+     "type": "string",
+     "required": false,
+     "title": "Fields in each row",
+     "description": "Automatic uses this Actor's own fields, or the field names of apify/google-trends-scraper when the input has an option only that Actor's users send (such as isMultiple, startUrls or a text category). Switching from that Actor? Choose its field names here to be sure. For spreadsheets use this Actor's own fields, or the CSV files saved with each run: Apify exports at most 2,000 columns, and the other two layouts are usually wider, so a CSV or Excel export of them is missing values.",
+     "default": "auto",
+     "enum": [
+      "auto",
+      "original",
+      "compatible",
+      "both"
+     ],
+     "enumTitles": [
+      "Automatic",
+      "This Actor's own fields",
+      "The apify/google-trends-scraper field names",
+      "Both (JSON only)"
+     ]
+    },
+    {
      "name": "trendingGeos",
      "type": "array",
      "required": false,
@@ -278,10 +326,24 @@
      "type": "integer",
      "required": false,
      "title": "Parallel reports",
-     "description": "How many reports run at once, each on its own IP. Only applies when using a proxy.",
+     "description": "How many reports run at once, each on its own IP. At most 10; a higher number counts as 10. Only applies when using a proxy.",
      "default": 3,
-     "minimum": 1,
-     "maximum": 10
+     "minimum": 1
+    },
+    {
+     "name": "maxRequestRetries",
+     "type": "integer",
+     "required": false,
+     "title": "Max retries per report",
+     "description": "How many more times a report is tried, each time on a new IP, when Google refuses it. Leave empty for 11.",
+     "minimum": 1
+    },
+    {
+     "name": "viewedFrom",
+     "type": "string",
+     "required": false,
+     "title": "Proxy country",
+     "description": "Two-letter code, e.g. us, of the country to load Google Trends from. It does not change the place you get data for. Leave empty for any country."
     }
    ],
    "sampleOutputItem": {
@@ -778,11 +840,8 @@
    "docsFolder": "app-store",
    "pricing": [
     "$0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.",
-    "$0.0005 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.",
-    "$0.0002 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description.",
-    "From 2026-12-25: $0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.",
-    "From 2026-12-25: $0.001 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.",
-    "From 2026-12-25: $0.0004 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description."
+    "$0.001 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.",
+    "$0.0004 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description."
    ],
    "exampleInput": {
     "mode": "apps",
@@ -800,7 +859,6 @@
      "required": false,
      "title": "What to scrape",
      "description": "Each run returns one kind of row, so your dataset always has the same columns. Reviews, App details and Similar apps use the app list below; the other modes use their own section.",
-     "default": "reviews",
      "enum": [
       "reviews",
       "apps",
@@ -834,7 +892,7 @@
      "type": "array",
      "required": false,
      "title": "Countries",
-     "description": "Two-letter App Store country codes (us, gb, de, jp, br, ...). Each country is its own store with its own reviews, prices, charts and search results; add several to cover them all in one run. Every row says which country it came from.",
+     "description": "App Store countries: two-letter codes (us, gb, de, jp, br, ...) or names (France). Each country is its own store with its own reviews, prices, charts and search results; add several to cover them all in one run. Every row says which country it came from.",
      "default": [
       "us"
      ],
@@ -891,7 +949,7 @@
      "type": "string",
      "required": false,
      "title": "Only reviews since",
-     "description": "Skip reviews older than this, e.g. 2026-09-01 or \"30 days\". With Newest first the run stops as soon as it reaches older reviews."
+     "description": "Skip reviews older than this, e.g. 2026-09-01 or \"30 days\". With Newest first the run stops as soon as it reaches older reviews. Apple shows new reviews 1-2 days late, so use at least \"4 days\" for daily monitoring."
     },
     {
      "name": "includeReviewerNames",
@@ -1114,7 +1172,7 @@
      "type": "string",
      "required": false,
      "title": "Only reviews since",
-     "description": "Skip reviews older than this, e.g. 2026-09-01 or \"30 days\". With Newest first the run stops as soon as it reaches older reviews."
+     "description": "Skip reviews older than this, e.g. 2026-09-01 or \"30 days\". With Newest first the run stops as soon as it reaches older reviews. Apple shows new reviews 1-2 days late, so use at least \"4 days\" for daily monitoring."
     },
     {
      "name": "includeReviewerNames",
@@ -1156,7 +1214,7 @@
   },
   {
    "actor": "wulfcare/google-play-scraper",
-   "title": "Google Play Scraper: Reviews, App Details, Search & Charts",
+   "title": "Google Play Store Scraper: $0.10/1k Reviews, Details & Emails",
    "description": "Scrape Google Play reviews (unlimited, any country and language, star and date filters), full app details with data safety and developer contacts, search results, top charts, developer apps and similar apps. Missing apps never crash a run.",
    "useFor": [
     "Google Play app details incl. data safety, installs, developer contacts",
@@ -1269,7 +1327,7 @@
      "type": "string",
      "required": false,
      "title": "Only reviews since",
-     "description": "Stop at reviews older than this date, e.g. 2026-09-01 or \"30 days\". Fastest with \"Newest first\"."
+     "description": "Stop at reviews older than this date, e.g. 2026-09-01 or \"30 days\". Fastest with \"Newest first\". Google Play shows new reviews about 24 hours late, so use at least \"3 days\" for daily monitoring."
     },
     {
      "name": "includeReviewerNames",
@@ -1474,7 +1532,7 @@
      "type": "string",
      "required": false,
      "title": "Only reviews since",
-     "description": "Stop at reviews older than this date, e.g. 2026-09-01 or \"30 days\". Fastest with \"Newest first\"."
+     "description": "Stop at reviews older than this date, e.g. 2026-09-01 or \"30 days\". Fastest with \"Newest first\". Google Play shows new reviews about 24 hours late, so use at least \"3 days\" for daily monitoring."
     },
     {
      "name": "includeReviewerNames",
@@ -1728,10 +1786,8 @@
    "mcpUrl": "https://mcp.apify.com?tools=wulfcare/gemini-search-scraper",
    "docsFolder": "ai-search",
    "pricing": [
-    "$0.001 per gemini answer (gemini-answer): One Gemini answer to one prompt, with every source, products and the brand report. Prompts Gemini didn't answer are never charged.",
-    "$0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth.",
-    "From 2026-12-25: $0.01 per gemini answer (gemini-answer): One Gemini answer to one prompt, with every source, products and the brand report. Prompts Gemini didn't answer are never charged.",
-    "From 2026-12-25: $0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth."
+    "$0.01 per gemini answer (gemini-answer): One Gemini answer to one prompt, with every source, products and the brand report. Prompts Gemini didn't answer are never charged.",
+    "$0.002 per residential proxy (per answer) (residential-proxy-answer): Extra per answer only when you turn on Apify Proxy with the Residential group, to cover its bandwidth."
    ],
    "exampleInput": {
     "prompts": [
@@ -1902,8 +1958,7 @@
    "docsFolder": "youtube",
    "pricing": [
     "$0.0005 per short (video): One YouTube Short with all its details. Errors and not-found inputs are never charged. No start fee.",
-    "From 2026-12-25: $0.0005 per short (video): One YouTube Short with all its details. Errors and not-found inputs are never charged. No start fee.",
-    "From 2026-12-25: $0.004 per transcript & hook (opt-in) (transcript): Charged per Short only when Include transcript is turned on and captions are found. Shorts without captions are never charged."
+    "$0.004 per transcript & hook (opt-in) (transcript): Charged per Short only when Include transcript is turned on and captions are found. Shorts without captions are never charged."
    ],
    "exampleInput": {
     "searchQueries": [
@@ -2112,8 +2167,8 @@
   },
   {
    "actor": "wulfcare/youtube-shorts-viral-outlier",
-   "title": "YouTube Shorts Viral Outlier Finder & Hook/Script Analyzer",
-   "description": "Find breakout viral YouTube Shorts in any niche or channel (outlier multiple vs. channel baseline, views/subs ratio, velocity) and extract each winning Short's 5-second opening hook and full transcript. Non-viral Shorts scanned free.",
+   "title": "Viral YouTube Shorts Scraper: Outlier Finder & Transcripts",
+   "description": "Find viral breakout YouTube Shorts by niche keyword or channel: computes outlier score vs. channel baseline, views-to-subscribers ratio, views/day velocity, like/comment rates, and extracts each winning Short's 5-second opening hook, full transcript & SRT captions. Non-viral Shorts scanned free.",
    "useFor": [
     "find breakout viral YouTube Shorts outliers by views vs channel average/median and subscribers, with 5-second opening hooks and full transcripts"
    ],
@@ -2301,8 +2356,8 @@
   },
   {
    "actor": "wulfcare/aso-keyword-tracker",
-   "title": "ASO Keyword Rank Tracker, Suggestions & IAP (iOS/Android)",
-   "description": "Track App Store & Google Play keyword rankings across 100+ countries, mine autocomplete search hints (with optional A-Z expansion), compute keyword difficulty scores, diff ranks across scheduled runs, and extract cross-country In-App Purchase (IAP) pricing tables. No login or API key.",
+   "title": "App Store & Google Play ASO Keyword Rank Tracker",
+   "description": "Track Apple App Store (top 200) & Google Play keyword rankings across 100+ countries, mine autocomplete search suggestions (with A-Z expansion), score keyword difficulty (0–100), diff rank changes on scheduled runs, audit ASO, and compare In-App Purchase (IAP) pricing tables. No login or API key.",
    "useFor": [
     "Apple App Store & Google Play ASO keyword rank tracking across 100+ countries, keyword difficulty scores, scheduled rank-change diffs",
     "live App Store & Google Play autocomplete keyword suggestions (with optional A-Z expansion)",
@@ -2622,163 +2677,6 @@
    }
   },
   {
-   "actor": "wulfcare/ai-audio-video-transcriber",
-   "title": "AI Audio & Video Transcriber: Speech to Text, SRT & VTT",
-   "description": "Transcribe any audio or video URL (MP3, MP4, WAV, podcasts, YouTube, TikTok, Vimeo, SoundCloud, Reels) to clean text, timestamped segments, paragraphs, SRT & VTT subtitles in 99 languages. Built-in Whisper ($0.005/min, no API key) or BYOK Groq/OpenAI ($0.002/min).",
-   "useFor": [
-    "transcribe any audio or video URL (MP3, MP4, WAV, podcasts, YouTube, TikTok, Vimeo, SoundCloud) to text, ~30s RAG paragraphs, opening hook, SRT and VTT subtitles in 99 languages with built-in Whisper or BYOK Groq/OpenAI"
-   ],
-   "storeUrl": "https://apify.com/wulfcare/ai-audio-video-transcriber",
-   "openApiUrl": "https://api.apify.com/v2/acts/wulfcare~ai-audio-video-transcriber/builds/default/openapi.json",
-   "runSyncUrl": "https://api.apify.com/v2/acts/wulfcare~ai-audio-video-transcriber/run-sync-get-dataset-items",
-   "mcpUrl": "https://mcp.apify.com?tools=wulfcare/ai-audio-video-transcriber",
-   "docsFolder": null,
-   "pricing": [
-    "$0.005 per audio minute (built-in whisper) (audio-minute): One started minute of audio transcribed using built-in Whisper (no external API key required). Failed downloads and errors are never charged.",
-    "$0.002 per audio minute (byok groq/openai) (audio-minute-byok): One started minute of audio transcribed using your own Groq or OpenAI API key."
-   ],
-   "exampleInput": {
-    "urls": [
-     "https://github.com/ggerganov/whisper.cpp/raw/master/samples/jfk.wav"
-    ]
-   },
-   "inputs": [
-    {
-     "name": "urls",
-     "type": "array",
-     "required": false,
-     "title": "Audio / video URLs",
-     "description": "Direct audio/video URLs (MP3, MP4, WAV, M4A, OGG, WebM, podcast enclosure URLs) or platform links (YouTube, YouTube Shorts, TikTok, Vimeo, SoundCloud, Rumble, etc.).",
-     "example": [
-      "https://upload.wikimedia.org/wikipedia/commons/c/c8/Example.ogg"
-     ]
-    },
-    {
-     "name": "language",
-     "type": "string",
-     "required": false,
-     "title": "Language (optional)",
-     "description": "Two-letter ISO language code (e.g. en, es, fr, de, ja, zh). Leave empty for automatic language detection across 99 languages."
-    },
-    {
-     "name": "task",
-     "type": "string",
-     "required": false,
-     "title": "Task",
-     "description": "Transcribe speech in its spoken language, or translate non-English speech directly to English.",
-     "default": "transcribe",
-     "enum": [
-      "transcribe",
-      "translate"
-     ],
-     "enumTitles": [
-      "Transcribe (keep original language)",
-      "Translate to English"
-     ]
-    },
-    {
-     "name": "modelSize",
-     "type": "string",
-     "required": false,
-     "title": "Whisper model (built-in engine)",
-     "description": "Built-in local Whisper model (no external API key required). `base` is preloaded in the container for instant startup.",
-     "default": "base",
-     "enum": [
-      "tiny",
-      "base",
-      "small"
-     ],
-     "enumTitles": [
-      "tiny (fastest)",
-      "base (balanced — preloaded)",
-      "small (higher accuracy)"
-     ]
-    },
-    {
-     "name": "byokProvider",
-     "type": "string",
-     "required": false,
-     "title": "BYOK API provider (optional turbo mode)",
-     "description": "Optional: bring your own Groq or OpenAI API key for ultra-fast cloud transcription at $0.002/min instead of $0.005/min.",
-     "default": "none",
-     "enum": [
-      "none",
-      "groq",
-      "openai"
-     ],
-     "enumTitles": [
-      "Built-in Whisper ($0.005/min, no API key)",
-      "Groq Whisper Large v3 Turbo ($0.002/min, BYOK)",
-      "OpenAI Whisper-1 ($0.002/min, BYOK)"
-     ]
-    },
-    {
-     "name": "byokApiKey",
-     "type": "string",
-     "required": false,
-     "title": "BYOK API key (optional)",
-     "description": "Your Groq or OpenAI API key (only used if BYOK provider is selected; never logged or stored)."
-    },
-    {
-     "name": "includeSrtVtt",
-     "type": "boolean",
-     "required": false,
-     "title": "Include SRT & VTT subtitles",
-     "description": "Include ready-to-use `srt` and `vtt` subtitle strings in each output row.",
-     "default": true
-    },
-    {
-     "name": "includeSegments",
-     "type": "boolean",
-     "required": false,
-     "title": "Include timestamped segments & paragraphs",
-     "description": "Include `segments` ([{start, end, text}]) and grouped ~30s `paragraphs` for LLM/RAG pipelines.",
-     "default": true
-    },
-    {
-     "name": "maxDurationMinutes",
-     "type": "integer",
-     "required": false,
-     "title": "Max minutes per file (safety cap)",
-     "description": "Skip files longer than this duration to protect your run budget.",
-     "default": 120,
-     "minimum": 1,
-     "maximum": 600
-    }
-   ],
-   "sampleOutputItem": {
-    "url": "https://github.com/ggerganov/whisper.cpp/raw/master/samples/jfk.wav",
-    "title": "jfk.wav",
-    "durationSeconds": 11,
-    "durationMinutes": 0.18,
-    "billableMinutes": 1,
-    "language": "en",
-    "languageProbability": 0.934,
-    "engine": "whisper-base",
-    "wordCount": 22,
-    "openingHook": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
-    "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
-    "paragraphs": [
-     {
-      "start": 0,
-      "end": 11,
-      "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
-     }
-    ],
-    "segments": [
-     {
-      "start": 0,
-      "end": 11,
-      "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
-     }
-    ],
-    "srt": "1\n00:00:00,000 --> 00:00:11,000\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
-    "vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:11.000\nAnd so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
-    "transcribedAt": "2026-12-11T23:56:38Z",
-    "error": null
-   }
-  },
-  {
    "actor": "wulfcare/shopify-app-store-reviews-scraper",
    "title": "Shopify App Store Reviews Scraper: Every Review, No Cap",
    "description": "Scrape every review of any Shopify App Store app: stars, text, date, the merchant's store name and country, time using the app and the developer's reply. Star and date filters. $0.03 per 1,000 reviews, no start fee, errors free.",
@@ -3060,8 +2958,8 @@
   },
   {
    "actor": "wulfcare/twitch-scraper",
-   "title": "Twitch Scraper: Channels, Streams, VOD Chat Replay & Clips",
-   "description": "Scrape Twitch with no login or API key: live streams, channels with business emails & social links, top games, clips, VODs, PLUS full timestamped VOD chat replay & hype-moment peak detection. $0.40/1k items ($0.05/1k chat msgs), no start fee, errors free.",
+   "title": "Twitch Scraper: Channels, Emails, Streams, Clips & VOD Chat",
+   "description": "Scrape Twitch with no login or API key (6 modes): live streams, channel profiles with business emails & social links, top games, top clips, VODs, PLUS full timestamped VOD chat replay (badges, emotes, ?t= links) with Top 10 Hype-Moment peak detection. $0.40/1k ($0.05/1k chat), no start fee.",
    "useFor": [
     "Twitch live streams, channel profiles (followers, partner/affiliate, business emails, social links), top games, clips and VODs without login or API key",
     "full timestamped Twitch VOD chat replay with automatic hype-moment peak detection"

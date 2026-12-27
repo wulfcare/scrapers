@@ -1,6 +1,6 @@
-# Google Trends Scraper: Unlimited Keywords + Daily Data
+# Google Trends Scraper: Daily Data Since 2004
 
-`wulfcare/google-trends-scraper`: Google Trends without its limits: compare up to 100 keywords on one 0-100 scale (Google stops at 5), and daily data for any range, even 5 years or 2004-now (Google gives weekly/monthly). Plus regions, related queries and Trending Now. Paced so runs finish.
+`wulfcare/google-trends-scraper`: Scrape Google Trends: interest over time, by region and city, related queries and Trending Now. Daily data back to 2004, and up to 100 keywords compared on one scale. Accepts Apify Google Trends Scraper input.
 
 **Use it for:**
 - Google Trends interest over time, interest by region, related queries for keywords
@@ -39,11 +39,14 @@ items = list(client.dataset(dataset_id).iterate_items())
 |---|---|---|---|---|---|
 | `mode` | string |  | "explore" | `explore` (Explore: search terms (interest over time, by region, related queries)), `trendingNow` (Trending Now: what's trending in a country right now) | What to scrape: Explore gives interest over time, by region and related queries for your search terms. Trending Now lists every search trending in the countries you pick. |
 | `searchTerms` | array |  |  |  | Search terms: One report per line. Compare terms by separating them with commas, e.g. coffee, tea. No 5-term limit: put up to 100 terms on one line and they all come back on one 0-100 scale (Google itself compares only 5; we chain overlapping groups, charged per Google query used). You can also paste a Google Trends explore URL, and its terms, country, time range and category are used as-is. |
+| `startUrls` | array |  |  |  | Google Trends URLs: Explore pages copied from Google Trends, one report each. The URL decides the place, dates, category and search type; the settings below do not apply to it. If it names several places, only the first is used. |
+| `spreadsheetId` | string |  |  |  | Google Sheet with search terms: ID of a Google Sheet shared with "Anyone with the link". Search terms are read from the first column; the first row is the title and is skipped. Added to the search terms above. |
+| `maxItems` | integer |  | 0 | 0– | Max results (0 = no limit): Stop after this many rows, in input order. Nothing beyond it is fetched or charged. |
 | `geo` | string |  | "" |  | Country or region: ISO country code like US, AU, GB, or a region like US-CA. Leave empty for worldwide. |
-| `timeRange` | string |  | "today 12-m" | `now 1-H` (Past hour), `now 4-H` (Past 4 hours), `now 1-d` (Past day), `now 7-d` (Past 7 days), `today 1-m` (Past 30 days), `today 3-m` (Past 90 days), `today 12-m` (Past 12 months), `today 5-y` (Past 5 years), `all` (2004 - present) | Time range: Period to analyse. Google picks the resolution: minutes for the past hour or 4 hours, hours for 7 days, days up to 90 days, weeks up to 5 years, and months since 2004. |
+| `timeRange` | string |  | "today 12-m" | `now 1-H` (Past hour), `now 4-H` (Past 4 hours), `now 1-d` (Past day), `now 7-d` (Past 7 days), `today 1-m` (Past 30 days), `today 3-m` (Past 90 days), `today 12-m` (Past 12 months), `today 5-y` (Past 5 years), `all` (2004 - present), `` (Past 12 months (same as above)) | Time range: Period to analyse. Google picks the resolution: minutes for the past hour or 4 hours, hours for 7 days, days up to 90 days, weeks up to 5 years, and months since 2004. |
 | `customTimeRange` | string |  |  |  | Custom time range (optional): Overrides the time range above. Format YYYY-MM-DD YYYY-MM-DD, e.g. 2024-01-01 2024-06-30. |
 | `dailyData` | boolean |  | false |  | Daily data for any time range: Google only gives daily points for ranges under ~9 months, then weekly or monthly. Turn this on to get daily points for the whole range (12 months, 5 years, even 2004 to now): we fetch ~8-month daily windows and scale each one to Google's full-range series. Each window is one more Google query, charged as a report (5 years ≈ 10 reports). Up to 5 terms per line. |
-| `category` | integer |  | 0 |  | Category ID: Google Trends category, e.g. 0 = all, 71 = Food & Drink, 7 = Finance. Default 0. |
+| `category` | ['integer', 'string'] |  | 0 |  | Category ID: Google Trends category number, e.g. 0 = all, 71 = Food & Drink, 7 = Finance. A number (71) or text ("71"). Default 0. |
 | `searchProperty` | string |  | "" | `` (Web search), `images` (Image search), `news` (News search), `froogle` (Google Shopping), `youtube` (YouTube search) | Search type: Which Google search to measure: web (default), images, news, Google Shopping or YouTube. |
 | `interestOverTime` | boolean |  | true |  | Interest over time: Relative search interest (0-100) over the chosen time range. |
 | `interestByRegion` | boolean |  | true |  | Interest by region: Relative search interest (0-100) by country, region, city or US metro area. |
@@ -51,6 +54,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `regionResolution` | string |  | "" | `` (Google default), `COUNTRY` (Countries), `REGION` (Regions / states), `CITY` (Cities), `DMA` (US metro areas (DMA)) | Region resolution: Level of detail for interest by region. "Google default" uses countries for worldwide and regions within a country. |
 | `includeLowVolumeRegions` | boolean |  | false |  | Include low search volume regions: Include regions with too little search volume for Google to rate reliably (they usually show 0). |
 | `saveCsv` | boolean |  | true |  | Also save spreadsheet-friendly CSVs: Saves interest_over_time.csv, interest_by_region.csv and related_queries.csv (one row per value) to the run's key-value store for Excel or Google Sheets. Free. |
+| `outputFormat` | string |  | "auto" | `auto` (Automatic), `original` (This Actor's own fields), `compatible` (The apify/google-trends-scraper field names), `both` (Both (JSON only)) | Fields in each row: Automatic uses this Actor's own fields, or the field names of apify/google-trends-scraper when the input has an option only that Actor's users send (such as isMultiple, startUrls or a text category). Switching from that Actor? Choose its field names here to be sure. For spreadsheets use this Actor's own fields, or the CSV files saved with each run: Apify exports at most 2,000 columns, and the other two layouts are usually wider, so a CSV or Excel export of them is missing values. |
 | `trendingGeos` | array |  |  |  | Countries or regions: ISO codes like US, GB, AU, or regions like US-CA. One set of trends per entry. |
 | `trendingHours` | string |  | "24" | `4` (Past 4 hours), `24` (Past 24 hours), `48` (Past 48 hours), `168` (Past 7 days) | Time window: How far back to look for trending searches. |
 | `trendingCategories` | array |  |  |  | Only these categories (optional): Leave empty for all categories. |
@@ -58,7 +62,9 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `maxTrendsPerGeo` | integer |  | 0 | 0– | Max trends per country (0 = all): Trends are sorted by search volume, highest first. |
 | `language` | string |  | "en-US" |  | Interface language: Language of Google's labels and related queries, e.g. en-US, en-GB, de, ja. |
 | `timezoneOffsetMinutes` | integer |  | 0 |  | Timezone offset (minutes): Google's tz parameter: minutes WEST of UTC (Sydney = -600, New York = 300). |
-| `maxConcurrency` | integer |  | 3 | 1–10 | Parallel reports: How many reports run at once, each on its own IP. Only applies when using a proxy. |
+| `maxConcurrency` | integer |  | 3 | 1– | Parallel reports: How many reports run at once, each on its own IP. At most 10; a higher number counts as 10. Only applies when using a proxy. |
+| `maxRequestRetries` | integer |  |  | 1– | Max retries per report: How many more times a report is tried, each time on a new IP, when Google refuses it. Leave empty for 11. |
+| `viewedFrom` | string |  |  |  | Proxy country: Two-letter code, e.g. us, of the country to load Google Trends from. It does not change the place you get data for. Leave empty for any country. |
 
 ## Output: one dataset item (real run, long values trimmed)
 

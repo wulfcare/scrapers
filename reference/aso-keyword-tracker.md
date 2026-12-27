@@ -1,6 +1,6 @@
-# ASO Keyword Rank Tracker, Suggestions & IAP (iOS/Android)
+# App Store & Google Play ASO Keyword Rank Tracker
 
-`wulfcare/aso-keyword-tracker`: Track App Store & Google Play keyword rankings across 100+ countries, mine autocomplete search hints (with optional A-Z expansion), compute keyword difficulty scores, diff ranks across scheduled runs, and extract cross-country In-App Purchase (IAP) pricing tables. No login or API key.
+`wulfcare/aso-keyword-tracker`: Track Apple App Store (top 200) & Google Play keyword rankings across 100+ countries, mine autocomplete search suggestions (with A-Z expansion), score keyword difficulty (0–100), diff rank changes on scheduled runs, audit ASO, and compare In-App Purchase (IAP) pricing tables. No login or API key.
 
 **Use it for:**
 - Apple App Store & Google Play ASO keyword rank tracking across 100+ countries, keyword difficulty scores, scheduled rank-change diffs

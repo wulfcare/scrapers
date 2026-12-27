@@ -13,11 +13,8 @@
 
 **Price:**
 - $0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.
-- $0.0005 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.
-- $0.0002 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description.
-- From 2026-12-25: $0.0001 per review (review): One App Store review with stars, title, text, date, the developer reply and (for recent reviews) the app version. Not-found apps and failed requests are never charged.
-- From 2026-12-25: $0.001 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.
-- From 2026-12-25: $0.0004 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description.
+- $0.001 per app details (app-details): Full details of one app: rating histogram, price, in-app purchases, version history, age rating, privacy labels, chart position and more.
+- $0.0004 per app in a list (app-list-item): One app from a search, top chart, developer page or similar-apps list, with title, rating, price, category and description.
 
 ## Call it
 
@@ -39,14 +36,14 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
-| `mode` | string |  | "reviews" | `reviews` (Reviews of apps), `apps` (App details (full)), `search` (Search results), `charts` (Top charts), `developer` (Apps by developer), `similar` (Similar apps (You Might Also Like)) | What to scrape: Each run returns one kind of row, so your dataset always has the same columns. Reviews, App details and Similar apps use the app list below; the other modes use their own section. |
+| `mode` | string |  |  | `reviews` (Reviews of apps), `apps` (App details (full)), `search` (Search results), `charts` (Top charts), `developer` (Apps by developer), `similar` (Similar apps (You Might Also Like)) | What to scrape: Each run returns one kind of row, so your dataset always has the same columns. Reviews, App details and Similar apps use the app list below; the other modes use their own section. |
 | `appIds` | array |  |  |  | Apps: App Store URLs (https://apps.apple.com/us/app/.../id324684580), numeric app ids (324684580) or bundle ids (com.spotify.client). Used by Reviews, App details and Similar apps. |
-| `countries` | array |  | ["us"] |  | Countries: Two-letter App Store country codes (us, gb, de, jp, br, ...). Each country is its own store with its own reviews, prices, charts and search results; add several to cover them all in one run. Every row says which country it came from. |
+| `countries` | array |  | ["us"] |  | Countries: App Store countries: two-letter codes (us, gb, de, jp, br, ...) or names (France). Each country is its own store with its own reviews, prices, charts and search results; add several to cover them all in one run. Every row says which country it came from. |
 | `language` | string |  |  |  | Language: Optional, e.g. en-US, de-DE, fr-FR. App names and descriptions come in this language when the developer provides it. Leave empty for each country's default language. Reviews are always the ones written in that country's store, whatever their language. |
 | `maxReviewsPerApp` | integer |  | 100 | 0– | Max reviews per app: 0 = every review the App Store has for the app in each country (no 500 cap). With a star filter, this counts only reviews with those stars. |
 | `reviewsSort` | string |  | "newest" | `newest` (Newest first), `helpful` (Most helpful (App Store default)), `favorable` (Most favorable (5 stars first)), `critical` (Most critical (1 star first)) | Sort reviews by: Newest first is best for monitoring and date cutoffs. Most critical is the fastest way to get complaints. |
 | `reviewStars` | array |  |  |  | Only these star ratings: Leave empty for all ratings. You're only charged for reviews with these stars. Tip: with Most critical (or Most favorable) the run stops as soon as it's past the stars you picked. |
-| `reviewsSince` | string |  |  |  | Only reviews since: Skip reviews older than this, e.g. 2026-09-01 or "30 days". With Newest first the run stops as soon as it reaches older reviews. |
+| `reviewsSince` | string |  |  |  | Only reviews since: Skip reviews older than this, e.g. 2026-09-01 or "30 days". With Newest first the run stops as soon as it reaches older reviews. Apple shows new reviews 1-2 days late, so use at least "4 days" for daily monitoring. |
 | `includeReviewerNames` | boolean |  | false |  | Include reviewer nicknames: Off by default. The App Store shows a nickname for each reviewer; no other reviewer data is collected. |
 | `searchQueries` | array |  |  |  | Search terms: One search per line, e.g. "habit tracker". Up to 200 apps per term and country. |
 | `chartCollections` | array |  | ["topfree"] |  | Charts: Which top charts to fetch (up to 100 apps each, Apple's limit). |

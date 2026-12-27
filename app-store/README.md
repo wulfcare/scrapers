@@ -7,7 +7,7 @@ These two Actors read the App Store's own review catalog instead, so you get **e
 | Actor | What | Price |
 |---|---|---|
 | [App Store Reviews Scraper](https://apify.com/wulfcare/app-store-reviews-scraper) | Reviews only, simplest input | $0.10 / 1,000 reviews |
-| [App Store Scraper](https://apify.com/wulfcare/app-store-scraper) | Reviews, plus app details (rating histogram, version history, App Privacy labels), search, top charts, developer apps, similar apps | $0.10 / 1,000 reviews, $0.50 / 1,000 app details |
+| [App Store Scraper](https://apify.com/wulfcare/app-store-scraper) | Reviews, plus app details (rating histogram, version history, App Privacy labels), search, top charts, developer apps, similar apps | $0.10 / 1,000 reviews, $1.00 / 1,000 app details, $0.40 / 1,000 apps in a list |
 
 ```python
 from wulfcare import run   # ../wulfcare.py

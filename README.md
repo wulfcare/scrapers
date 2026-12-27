@@ -17,7 +17,6 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 - Every **Airbnb guest review** with no cap, plus 6 category sub-ratings and host-profile mode → [`wulfcare/airbnb-reviews-scraper`](https://apify.com/wulfcare/airbnb-reviews-scraper)
 - **Twitch** live streams, channels with business emails/socials, clips, VODs & timestamped **VOD chat replay** with hype peaks → [`wulfcare/twitch-scraper`](https://apify.com/wulfcare/twitch-scraper)
 - **Whatnot** marketplace listings, live auction shows & seller metrics → [`wulfcare/whatnot-scraper`](https://apify.com/wulfcare/whatnot-scraper)
-- **Transcribe any audio or video URL** (podcasts, YouTube, TikTok, Reels, MP3/MP4) to text, SRT & VTT in 99 languages → [`wulfcare/ai-audio-video-transcriber`](https://apify.com/wulfcare/ai-audio-video-transcriber)
 - Everything **trending on Google right now**, any country → [`wulfcare/google-trends-scraper`](https://apify.com/wulfcare/google-trends-scraper) with `"mode": "trendingNow"`
 
 **Guides:** [pytrends 429](https://wulfcare.github.io/scrapers/pytrends-429-fix/) · [YouTube quotaExceeded](https://wulfcare.github.io/scrapers/youtube-api-quota-exceeded/)
@@ -35,14 +34,13 @@ Ready-to-run scrapers for data that has no good official API, with Python exampl
 | Google Play | [`wulfcare/google-play-scraper`](https://apify.com/wulfcare/google-play-scraper) | Reviews, app details with data safety, search, charts | $0.10 / 1,000 reviews |
 | Google Play reviews | [`wulfcare/google-play-reviews-scraper`](https://apify.com/wulfcare/google-play-reviews-scraper) | Every review of any app, any country and language | $0.10 / 1,000 |
 | ChatGPT search | [`wulfcare/chatgpt-search-scraper`](https://apify.com/wulfcare/chatgpt-search-scraper) | Answer, cited sources, recommended products, brand rank | $0.05 / answer |
-| Gemini | [`wulfcare/gemini-search-scraper`](https://apify.com/wulfcare/gemini-search-scraper) | Answer, sources, products, brand rank | $1 / 1,000 (+ proxy) |
+| Gemini | [`wulfcare/gemini-search-scraper`](https://apify.com/wulfcare/gemini-search-scraper) | Answer, sources, products, brand rank | $10 / 1,000 (+ proxy) |
 | YouTube Shorts | [`wulfcare/youtube-shorts-scraper`](https://apify.com/wulfcare/youtube-shorts-scraper) | Shorts from searches and channels: views, likes, comment count, date, hashtags, channel subscribers, optional transcript & 5s hook | $0.50 / 1,000 |
 | YouTube Shorts viral outliers | [`wulfcare/youtube-shorts-viral-outlier`](https://apify.com/wulfcare/youtube-shorts-viral-outlier) | Breakout viral Shorts vs channel baseline & subs, with 5s opening hook, full transcript & SRT (non-viral scanned free) | $0.008 / outlier |
 | ASO keyword tracker | [`wulfcare/aso-keyword-tracker`](https://apify.com/wulfcare/aso-keyword-tracker) | App Store & Google Play keyword rankings (100+ countries), autocomplete suggestions (A–Z), difficulty scores, rank diffs & IAP pricing | $1.20 / 1k ranks · $0.60 / 1k hints · $2 / 1k IAP |
 | Airbnb reviews | [`wulfcare/airbnb-reviews-scraper`](https://apify.com/wulfcare/airbnb-reviews-scraper) | Every guest review (no cap) from listings, host profiles or city searches; 6 category sub-ratings, topic tags, stay length & host replies | $0.40 / 1,000 |
 | Twitch | [`wulfcare/twitch-scraper`](https://apify.com/wulfcare/twitch-scraper) | Live streams, channels (followers, business emails & socials), top games, clips, VODs & timestamped VOD chat replay + hype peaks | $0.40 / 1,000 ($0.05 / 1k chat msgs) |
 | Whatnot | [`wulfcare/whatnot-scraper`](https://apify.com/wulfcare/whatnot-scraper) | Marketplace listings, live auction shows (viewer counts, category, tags) and seller profiles (rating, total sold, followers, ship time) | $2.00 / 1,000 |
-| AI audio & video transcriber | [`wulfcare/ai-audio-video-transcriber`](https://apify.com/wulfcare/ai-audio-video-transcriber) | Speech-to-text, ~30s RAG paragraphs, opening hook, SRT & VTT for any audio/video URL in 99 languages (Whisper or BYOK Groq/OpenAI) | $0.005 / min ($0.002 BYOK) |
 | Shopify App Store reviews | [`wulfcare/shopify-app-store-reviews-scraper`](https://apify.com/wulfcare/shopify-app-store-reviews-scraper) | Every review of any Shopify app: stars, text, date, merchant store and country, developer reply | $0.03 / 1,000 |
 
 Failed requests and empty results are never charged. Apify's free plan includes $5 of credit every month.
@@ -90,7 +88,6 @@ Give Claude, Cursor, VS Code or any MCP client these scrapers as tools with [Api
 | Airbnb Reviews Scraper | `io.github.wulfcare/airbnb-reviews` | `https://mcp.apify.com/?tools=wulfcare/airbnb-reviews-scraper` |
 | Twitch Streams, Channels & VOD Chat | `io.github.wulfcare/twitch-scraper` | `https://mcp.apify.com/?tools=wulfcare/twitch-scraper` |
 | Whatnot Marketplace & Live Shows | `io.github.wulfcare/whatnot-scraper` | `https://mcp.apify.com/?tools=wulfcare/whatnot-scraper` |
-| AI Audio & Video Transcriber | `io.github.wulfcare/audio-video-transcriber` | `https://mcp.apify.com/?tools=wulfcare/ai-audio-video-transcriber` |
 
 All of them at once, or any mix you choose:
 

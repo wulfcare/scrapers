@@ -1,6 +1,6 @@
-# Twitch Scraper: Channels, Streams, VOD Chat Replay & Clips
+# Twitch Scraper: Channels, Emails, Streams, Clips & VOD Chat
 
-`wulfcare/twitch-scraper`: Scrape Twitch with no login or API key: live streams, channels with business emails & social links, top games, clips, VODs, PLUS full timestamped VOD chat replay & hype-moment peak detection. $0.40/1k items ($0.05/1k chat msgs), no start fee, errors free.
+`wulfcare/twitch-scraper`: Scrape Twitch with no login or API key (6 modes): live streams, channel profiles with business emails & social links, top games, top clips, VODs, PLUS full timestamped VOD chat replay (badges, emotes, ?t= links) with Top 10 Hype-Moment peak detection. $0.40/1k ($0.05/1k chat), no start fee.
 
 **Use it for:**
 - Twitch live streams, channel profiles (followers, partner/affiliate, business emails, social links), top games, clips and VODs without login or API key

@@ -1,6 +1,6 @@
-# YouTube Shorts Viral Outlier Finder & Hook/Script Analyzer
+# Viral YouTube Shorts Scraper: Outlier Finder & Transcripts
 
-`wulfcare/youtube-shorts-viral-outlier`: Find breakout viral YouTube Shorts in any niche or channel (outlier multiple vs. channel baseline, views/subs ratio, velocity) and extract each winning Short's 5-second opening hook and full transcript. Non-viral Shorts scanned free.
+`wulfcare/youtube-shorts-viral-outlier`: Find viral breakout YouTube Shorts by niche keyword or channel: computes outlier score vs. channel baseline, views-to-subscribers ratio, views/day velocity, like/comment rates, and extracts each winning Short's 5-second opening hook, full transcript & SRT captions. Non-viral Shorts scanned free.
 
 **Use it for:**
 - find breakout viral YouTube Shorts outliers by views vs channel average/median and subscribers, with 5-second opening hooks and full transcripts

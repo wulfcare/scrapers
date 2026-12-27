@@ -1,4 +1,4 @@
-# Google Play Scraper: Reviews, App Details, Search & Charts
+# Google Play Store Scraper: $0.10/1k Reviews, Details & Emails
 
 `wulfcare/google-play-scraper`: Scrape Google Play reviews (unlimited, any country and language, star and date filters), full app details with data safety and developer contacts, search results, top charts, developer apps and similar apps. Missing apps never crash a run.
 
@@ -43,7 +43,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `maxReviewsPerApp` | integer |  | 100 | 0– | Max reviews per app: 0 = every review Google Play has (it pages through them all). With a star filter the limit applies to each star rating separately. |
 | `reviewsSort` | string |  | "newest" | `newest` (Newest first), `relevant` (Most relevant (Play default)) | Sort reviews by: Newest first is best for monitoring and date cutoffs. |
 | `reviewStars` | array |  |  |  | Only these star ratings: Leave empty for all ratings. Filtering happens on Google Play's side, so asking for 1-star reviews doesn't cost you the others. |
-| `reviewsSince` | string |  |  |  | Only reviews since: Stop at reviews older than this date, e.g. 2026-09-01 or "30 days". Fastest with "Newest first". |
+| `reviewsSince` | string |  |  |  | Only reviews since: Stop at reviews older than this date, e.g. 2026-09-01 or "30 days". Fastest with "Newest first". Google Play shows new reviews about 24 hours late, so use at least "3 days" for daily monitoring. |
 | `includeReviewerNames` | boolean |  | false |  | Include reviewer display names: Off by default. Reviewer ids and profile pictures are never collected. |
 | `searchQueries` | array |  |  |  | Search terms: One search per line, e.g. "budget tracker". Google Play's website shows up to about 30 apps per search. |
 | `chartCollections` | array |  | ["topselling_free"] |  | Charts: Which top charts to fetch (up to 200 apps each). |
