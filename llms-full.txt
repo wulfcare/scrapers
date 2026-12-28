@@ -976,7 +976,7 @@ Results are what the source showed at run time and can contain errors; check any
 
 # YouTube Shorts Scraper: $0.50/1k, Views & Likes
 
-`wulfcare/youtube-shorts-scraper`: Scrape YouTube Shorts from search terms and channels: views, likes, comments, publish date, hashtags, channel subscribers, free date filter, plus optional spoken transcripts & 5s hooks. No login or API key. $0.50 per 1,000 Shorts, no start fee.
+`wulfcare/youtube-shorts-scraper`: Scrape YouTube Shorts from many channels at once or by keyword search: views, likes, comments, publish date, hashtags, channel subscribers, free date filter, plus optional spoken transcripts & 5s hooks. No login or API key. $0.50 per 1,000 Shorts, no start fee.
 
 **Use it for:**
 - YouTube Shorts from search terms or channels with views, likes, comment count, publish date, hashtags, and optional spoken transcript & opening 5s hook
@@ -1092,19 +1092,19 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# Viral YouTube Shorts Scraper: Outlier Finder & Transcripts
+# YouTube Shorts Outlier Finder: Hooks & Transcripts, $1/1k
 
-`wulfcare/youtube-shorts-viral-outlier`: Find viral breakout YouTube Shorts by niche keyword or channel: computes outlier score vs. channel baseline, views-to-subscribers ratio, views/day velocity, like/comment rates, and extracts each winning Short's 5-second opening hook, full transcript & SRT captions. Non-viral Shorts scanned free.
+`wulfcare/youtube-shorts-viral-outlier`: Find YouTube Shorts that beat their own channel's normal views, by keyword or channel. Each winner has its outlier score, views per day, 5-second hook, full transcript & SRT. Searches every topic 5 ways, last month by default. $1 per 1,000 winners; Shorts that don't qualify are free.
 
 **Use it for:**
-- find breakout viral YouTube Shorts outliers by views vs channel average/median and subscribers, with 5-second opening hooks and full transcripts
+- find YouTube Shorts that beat their own channel's normal views, by keyword or channel, with 5-second opening hooks and full transcripts for outlier scores of 2 or more
 
 - Store page: https://apify.com/wulfcare/youtube-shorts-viral-outlier
 - OpenAPI spec: https://api.apify.com/v2/acts/wulfcare~youtube-shorts-viral-outlier/builds/default/openapi.json
 - MCP: `https://mcp.apify.com?tools=wulfcare/youtube-shorts-viral-outlier`
 
 **Price:**
-- $0.008 per qualified viral outlier short (viral-outlier): One breakout YouTube Short that passed all outlier gates, with outlier score, velocity, 5-second opening hook, full transcript and SRT. Non-viral Shorts are scanned free.
+- $0.001 per qualified viral outlier short (viral-outlier): One YouTube Short that beat its own channel's normal views, with outlier score, views per day and, for scores of 2 or more, the 5-second hook, full transcript and SRT. Shorts that don't qualify are free.
 
 ## Call it
 
@@ -1127,16 +1127,16 @@ items = list(client.dataset(dataset_id).iterate_items())
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
 | `searchQueries` | array |  |  |  | Niche keywords: Keywords or topics to scan on YouTube Shorts for breakout viral outliers (e.g. cooking hacks, ai tools, fitness tips). |
-| `channels` | array |  | [] |  | Channels (optional): Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for outlier Shorts that outperformed the channel's own median views. |
+| `channels` | array |  | [] |  | Channels (optional): Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for Shorts that beat the channel's own median views. |
 | `minViews` | integer |  | 25000 | 0– | Minimum views: Only return Shorts with at least this many views. |
-| `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum outlier score: the Short's views divided by the channel's normal views. Example: 2.0 means the Short got at least 2x the channel's normal views. |
+| `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum outlier score: the Short's views divided by the median views of the channel's recent Shorts. Example: 2.0 means the Short got at least 2x the channel's normal views. |
 | `maxChannelSubscribers` | integer |  | 0 | 0– | Max channel subscribers (0 = no limit): Optional ceiling to find smaller/mid-size creators going viral (e.g. 500000 to exclude mega-channels). Set 0 for no cap. |
-| `maxOutliersPerSource` | integer |  | 15 | 1–200 | Max viral outliers per keyword / channel: Maximum qualified viral Shorts to return (sorted by highest outlier score) per keyword or channel. |
-| `scanDepthPerSource` | integer |  | 60 | 10–300 | Shorts scanned per source: How many candidate Shorts to inspect per keyword or channel to find the strongest outliers. Non-qualifying Shorts are never billed. |
-| `dateFilter` | string |  |  | `today` (Today), `week` (This week), `month` (This month), `year` (This year) | Upload date filter (searches): Optional YouTube upload date filter for niche keyword searches. |
-| `oldestPostDate` | string |  |  |  | Only Shorts published on or after: Optional cutoff date (2026-01-31) or relative age ("7 days", "30 days", "3 months"). |
-| `includeTranscript` | boolean |  | true |  | Extract 5-second opening hook & full transcript: Automatically extract each qualified viral Short's first-5-second spoken hook (`openingHook`), full spoken `transcript`, and SRT `subtitles`. Included in the outlier price. |
-| `transcriptLanguage` | string |  |  |  | Preferred transcript language (optional): Language code (e.g. en, es, fr). Leave empty to keep each Short's original spoken language. |
+| `maxOutliersPerSource` | integer |  | 15 | 1–200 | Max viral outliers per keyword / channel: Maximum viral Shorts to return per keyword or channel, highest outlier score first. This caps what a run can cost: 15 = at most $0.015 per keyword or channel. |
+| `scanDepthPerSource` | integer |  |  | 10–600 | Shorts scanned per source: How many Shorts to look through per keyword or channel. Leave empty for up to 500 per keyword (the topic is searched in 5 ways, because YouTube lists only 100-130 per search) and the latest 100 per channel. Shorts that don't qualify are never billed. |
+| `dateFilter` | string |  | "month" | `today` (Today), `week` (Last 7 days), `month` (Last month), `year` (Last year), `any` (Any time) | Published in (searches): Only Shorts published in this period, for keyword searches. Channels are scanned newest first. |
+| `oldestPostDate` | string |  |  |  | Only Shorts published on or after: Optional cutoff date (2026-01-31) or relative age ("7 days", "30 days", "3 months"), for keywords and channels. Used instead of the period above. |
+| `includeTranscript` | boolean |  | true |  | Extract 5-second opening hook & full transcript: Extract each viral Short's first-5-second spoken hook (`openingHook`), full spoken `transcript`, and SRT `subtitles`. Included in the price, for Shorts with an outlier score of 2 or more. Shorts without speech or captions have none. |
+| `transcriptLanguage` | string |  |  |  | Preferred transcript language (optional): Language code (e.g. en, es, fr). Leave empty for the language spoken in the Short. If YouTube has no captions in your language and won't translate them, you get the original language; `subtitles` says which. |
 | `maxConcurrency` | integer |  | 8 | 1–20 | Concurrency: Parallel video fetches. |
 
 ## Output: one dataset item (real run, long values trimmed)
@@ -1422,12 +1422,12 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# Airbnb Reviews Scraper: All Reviews, Sub-Ratings & Host Mode
+# Airbnb Reviews Scraper: $0.40/1k, All Reviews + Host Mode
 
-`wulfcare/airbnb-reviews-scraper`: Scrape every Airbnb guest review with no cap: listing URLs, host profiles (all listings) or city search URLs. Includes star ratings, text, date, stay length, host replies, review photos, 6 category sub-ratings and topic tags. $0.40/1k reviews, no start fee, errors free.
+`wulfcare/airbnb-reviews-scraper`: $0.40 per 1k Airbnb reviews, no start fee. Airbnb reviews scraper & API with no review cap. Takes listing URLs, host profiles or city searches, up to ~270 listings each. Review text, stars, dates, host replies, photos, 6 sub-ratings and topic tags. Errors and repeat reviews are free.
 
 **Use it for:**
-- every guest review of any Airbnb listing, host profile (all listings) or city search with no cap, plus 6 category sub-ratings, topic tags, stay length and host replies
+- every guest review of an Airbnb listing, or of up to about 270 listings from a host profile or city search, plus 6 category sub-ratings, topic tags, stay length and host replies
 
 - Store page: https://apify.com/wulfcare/airbnb-reviews-scraper
 - OpenAPI spec: https://api.apify.com/v2/acts/wulfcare~airbnb-reviews-scraper/builds/default/openapi.json
@@ -1457,13 +1457,13 @@ items = list(client.dataset(dataset_id).iterate_items())
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
 | `startUrls` | array |  |  |  | Airbnb URLs or listing IDs: Airbnb listing URLs (https://www.airbnb.com/rooms/39389030), numeric listing IDs (39389030), host profile URLs (https://www.airbnb.com/users/show/5158343 — pulls reviews across all of that host's listings), or city search URLs (https://www.airbnb.com/s/Austin--TX/homes). |
-| `maxReviewsPerListing` | integer |  | 100 | 0– | Max reviews per listing: 0 = every review the listing has (no cap). When star or date filters are set, this counts matching reviews saved. |
+| `maxReviewsPerListing` | integer |  |  | 0– | Max reviews per listing: 0 = every review the listing has (no cap). Left out = 100. When star or date filters are set, this counts matching reviews saved. |
 | `sort` | string |  | "MOST_RECENT" | `MOST_RECENT` (Most recent (newest first)), `BEST_QUALITY` (Most relevant (Airbnb default)), `RATING_DESC` (Highest rated first), `RATING_ASC` (Lowest rated first) | Sort order: Newest first is best for date cutoffs (reviewsSince) and recurring monitoring. Lowest rated first pulls 1–3 star reviews immediately. |
 | `reviewsSince` | string |  |  |  | Only reviews on or after: Optional date (e.g. 2025-01-01) or relative window (e.g. "30 days", "6 months", "1 year"). With Most recent sort, pagination stops as soon as older reviews are reached. |
 | `minStars` | integer |  |  | 1–5 | Minimum star rating: Optional: keep only reviews with at least this many stars (1–5). |
 | `maxStars` | integer |  |  | 1–5 | Maximum star rating: Optional: keep only reviews with at most this many stars (1–5). Set to 3 to pull only negative/mixed reviews. |
 | `language` | string |  | "en" |  | Locale / translation language: Two-letter locale code for Airbnb's API (e.g. en, es, fr, de, ja). Non-matching reviews include both original text and localized text when Airbnb provides it. |
-| `maxListingsPerSource` | integer |  | 10 | 1–100 | Max listings per host or search URL: When you pass a host profile URL or city search URL, how many listings to expand from it. |
+| `maxListingsPerSource` | integer |  | 10 | 1–300 | Max listings per host or search URL: When you pass a host profile URL or city search URL, how many of its listings to get reviews from. The run log shows how many listings a host has. Airbnb shows about 270 listings per search or host at most. |
 | `includeListingDetails` | boolean |  | true |  | Include listing title, 6 category sub-ratings & topic tags: Adds listing title, overall rating, cleanliness/accuracy/check-in/communication/location/value sub-ratings, and Airbnb's review topic tag counts (zero extra charge). |
 | `includeReviewerInfo` | boolean |  | true |  | Include guest first name & location: Turn off to omit reviewer first name, ID and location for privacy-minimized datasets. |
 | `maxConcurrency` | integer |  | 5 | 1–15 | Listings at a time: How many listings to scrape in parallel. |
@@ -1522,9 +1522,9 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# Twitch Scraper: Channels, Emails, Streams, Clips & VOD Chat
+# Twitch Scraper: Streamer Emails & Live Streams from $0.25/1k
 
-`wulfcare/twitch-scraper`: Scrape Twitch with no login or API key (6 modes): live streams, channel profiles with business emails & social links, top games, top clips, VODs, PLUS full timestamped VOD chat replay (badges, emotes, ?t= links) with Top 10 Hype-Moment peak detection. $0.40/1k ($0.05/1k chat), no start fee.
+`wulfcare/twitch-scraper`: Scrape Twitch with no login or API key: streamer profiles with business emails & social links, hundreds of live streams per game, top games, clips, VODs and full VOD chat replay with a Top 10 Hype Moments list. $0.40/1k on the free plan, from $0.25/1k on Gold. Emails included, no start fee.
 
 **Use it for:**
 - Twitch live streams, channel profiles (followers, partner/affiliate, business emails, social links), top games, clips and VODs without login or API key
@@ -1560,10 +1560,10 @@ items = list(client.dataset(dataset_id).iterate_items())
 |---|---|---|---|---|---|
 | `mode` | string |  | "streams" | `streams` (Live streams (top global or by game)), `channels` (Channel profiles (followers, emails & social links)), `vod_chat` (VOD chat replay + hype-moment peaks), `clips` (Top clips (by channel or game)), `vods` (Past broadcasts / VODs (by channel)), `games` (Top games & categories) | What to scrape: Choose what to collect. VOD chat replay extracts full timestamped viewer chat messages and automatically finds the highest chat-per-minute hype moments in SUMMARY. |
 | `channels` | array |  |  |  | Channels (usernames or URLs): Twitch channel usernames or URLs (e.g. shroud, https://www.twitch.tv/xqc). Used by Channels, Clips, and VODs modes. |
-| `games` | array |  |  |  | Games / categories (slugs or URLs): Game/category slugs or directory URLs (e.g. just-chatting, valorant, https://www.twitch.tv/directory/category/grand-theft-auto-v). Optional in Streams mode (leave empty for top global streams); also used in Clips mode. |
+| `games` | array |  |  |  | Games / categories (names, slugs or URLs): Game or category names, slugs or directory URLs (e.g. Just Chatting, valorant, https://www.twitch.tv/directory/category/grand-theft-auto-v). Optional in Streams mode (leave empty for the top streams on all of Twitch); also used in Clips mode. |
 | `vodUrls` | array |  |  |  | VOD URLs or IDs (for VOD chat replay): Twitch VOD URLs (https://www.twitch.tv/videos/2958427477) or numeric VOD IDs (2958427477). Used by VOD chat replay mode. |
-| `maxItems` | integer |  | 50 | 0– | Max items to return: Maximum streams, games, clips, VODs, or chat messages to save (for VOD chat replay, set higher e.g. 5000 or 50000; 0 = unlimited for VOD chat). |
-| `languages` | array |  |  |  | Language filter (streams): Optional two-letter Twitch language codes (e.g. EN, ES, DE, FR, JA, KO, PT) for Live streams mode. |
+| `maxItems` | integer |  | 50 | 0– | Max items to return: Maximum streams, games, clips, VODs, or chat messages to save. Live streams can go past 1,000 for a big game; games stop at 100. For clips and VODs this is the limit for the whole run, shared evenly between your channels and games (up to 100 from each). For VOD chat replay, set it higher (e.g. 5000 or 50000; 0 = unlimited for VOD chat). |
+| `languages` | array |  |  |  | Language filter (streams): Optional two-letter Twitch language codes for Live streams mode (e.g. EN, ES, DE, FR, JA, KO, PT). Only streams in these languages are returned. |
 | `minViewers` | integer |  |  | 0– | Minimum live viewers (streams): Optional: keep only live streams with at least this many concurrent viewers. |
 | `clipsPeriod` | string |  | "LAST_WEEK" | `LAST_DAY` (Last 24 hours), `LAST_WEEK` (Last 7 days), `LAST_MONTH` (Last 30 days), `ALL_TIME` (All time) | Clips time period: Time window for Top clips mode. |
 | `vodChatStartSeconds` | integer |  | 0 | 0– | VOD chat start offset (seconds): Start reading chat from this timestamp offset in seconds (0 = start of VOD). |
@@ -1597,5 +1597,219 @@ items = list(client.dataset(dataset_id).iterate_items())
   "error": null
 }
 ```
+
+Results are what the source showed at run time and can contain errors; check anything important before relying on it.
+
+---
+
+# Amazon Product Scraper: 10,000+ per Search, from $0.20/1k
+
+`wulfcare/amazon-product-scraper`: Amazon.com stops at about 300 products per search. This keeps going: 10,000 from one search in our test. Prices, ratings, units bought, plus optional full details, PDF manuals and the "Customers usually keep" badge. By search, category or ASIN. No login. If we don't get the product, you don't pay.
+
+**Use it for:**
+- Amazon.com products from a search term, category or ASIN list, past the ~300 products Amazon shows per search
+- Amazon price, rating, review count and units bought; optional full details (brand, seller, stock, specs, images, variants, best sellers rank)
+
+- Store page: https://apify.com/wulfcare/amazon-product-scraper
+- OpenAPI spec: https://api.apify.com/v2/acts/wulfcare~amazon-product-scraper/builds/default/openapi.json
+- MCP: `https://mcp.apify.com?tools=wulfcare/amazon-product-scraper`
+
+**Price:**
+- $0.0002 per product from search results (product): One Amazon product with the data shown in the search results: title, price, rating, units bought, badges, delivery and image. Errors and products that can't be loaded are never charged. No start fee.
+- $0.0009 per product with full details (product-with-details): One Amazon product with everything from its product page: brand, seller, stock, specs, images, variants, ranks, star breakdown, manuals and more. Charged instead of the search result price, not on top of it.
+
+## Call it
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/wulfcare~amazon-product-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"searchTerms": ["yoga mat"], "maxProductsPerSearch": 100}'
+```
+
+```python
+from apify_client import ApifyClient
+client = ApifyClient(APIFY_TOKEN)
+run = client.actor("wulfcare/amazon-product-scraper").call(run_input={"searchTerms": ["yoga mat"], "maxProductsPerSearch": 100})
+dataset_id = run["defaultDatasetId"] if isinstance(run, dict) else run.default_dataset_id  # apify-client 1-2 vs 3+
+items = list(client.dataset(dataset_id).iterate_items())
+```
+
+## Input
+
+| Field | Type | Required | Default | Allowed values | Description |
+|---|---|---|---|---|---|
+| `searchTerms` | array |  |  |  | Search terms: What you would type into Amazon's search box, one per line. Amazon.com only. |
+| `maxProductsPerSearch` | integer |  | 100 | 0– | Max products per search: 0 = every product found. Amazon shows only about 300 products per search. Ask for more and the search is read again by price range, with duplicates removed. Broad searches can hold tens of thousands of products, so set a number or a maximum cost per run. |
+| `includeDetails` | boolean |  | false |  | Get full product details: Opens every product page and adds brand, seller, stock, bullet points, specs, all images, variants, best sellers rank, star breakdown, Amazon's review summary, manuals and safety documents (PDF links), and the "Customers usually keep this item" badge. Costs more per product. |
+| `urls` | array |  |  |  | Amazon addresses: amazon.com search, category or product addresses, one per line. Filters you picked on Amazon (brand, stars, Prime, department) are kept. |
+| `asins` | array |  |  |  | ASINs: Product codes such as B00939I7EK. These always return full details. |
+| `minPrice` | number |  |  | 0– | Lowest price: Only products at or above this price. |
+| `maxPrice` | number |  |  | 0– | Highest price: Only products at or below this price. |
+| `onlyMatchingTitles` | boolean |  | false |  | Only titles with all search words: Amazon adds loosely related products, most of all deep in the results. Turn this on to keep only products whose title has every word of your search. The others are not charged. |
+| `includeSponsored` | boolean |  | false |  | Include sponsored products: Also return ads shown among the results, marked with isSponsored. |
+| `sortBy` | string |  | "relevance" | `relevance` (Relevance (Amazon's default)), `best-selling` (Best selling), `rating` (Customer rating), `newest` (Newest), `price-low` (Price: low to high), `price-high` (Price: high to low) | Sort by: Amazon's own order for the first 300 or so products. Products past that come by price range. |
+| `maxConcurrency` | integer |  | 8 | 1–20 | Pages at the same time: Higher is faster, but Amazon blocks more. |
+
+## Output: one dataset item (real run, long values trimmed)
+
+```json
+{
+  "input": "B0BZYCJK89",
+  "position": null,
+  "asin": "B0BZYCJK89",
+  "title": "Owala FreeSip Stainless Steel Water Bottle 24 oz Denim",
+  "price": 29.99,
+  "listPrice": null,
+  "discountPercent": null,
+  "unitPrice": null,
+  "rating": 4.6,
+  "ratingsCount": 154069,
+  "boughtPastMonth": 50000,
+  "badge": null,
+  "deal": null,
+  "coupon": null,
+  "isSponsored": null,
+  "stockLeft": null,
+  "delivery": null,
+  "image": "https://m.media-amazon.com/images/I/61Gvw0-b0eL.jpg",
+  "url": "https://www.amazon.com/dp/B0BZYCJK89",
+  "scrapedAt": "2026-12-27T22:25:10Z",
+  "error": null,
+  "brand": "Owala",
+  "availability": "In Stock",
+  "inStock": true,
+  "seller": "Amazon.com",
+  "sellerId": null,
+  "shipsFrom": "Amazon.com",
+  "usedPrice": 28.49,
+  "category": "Home & Kitchen > Kitchen & Dining > Storage & Organization > Thermoses > Insulated Beverage Containers > Thermoses",
+  "bestSellersRank": [
+    {
+      "rank": 3,
+      "category": "Kitchen & Dining"
+    },
+    {
+      "rank": 1,
+      "category": "Travel & To-Go Drinkware"
+    },
+    {
+      "rank": 1,
+      "category": "Insulated Bottles"
+    }
+  ],
+  "customersUsuallyKeep": "item",
+  "frequentlyReturned": false,
+  "documents": [
+    {
+      "name": "User Guide",
+      "url": "https://m.media-amazon.com/images/I/61fcE7JkepL.pdf"
+    }
+  ],
+  "aiReviewSummary": "Customers find this Owala water bottle great, with one noting the perfect size, and appreciate its cute, well designed look and nice colors. It keeps water cold all day, doesn't leak, and the built-in hidden straw is awesome. Some customers…",
+  "ratingBreakdown": {
+    "1": 4,
+    "2": 1,
+    "3": 3,
+    "4": 7,
+    "5": 85
+  },
+  "features": [
+    "TWO WAYS TO SIP: The Owala FreeSip 24 oz waterbottle spout lets you sip upright through the built-in straw or tilt to swig, with a push-button lid for easy opening that keeps the spout clean.",
+    "100% LEAKPROOF WHEN LOCKED: The convenient carry loop doubles as a lock to help prevent accidental opening, making it easy to take on the go.",
+    "COLD FOR UP TO 24 HOURS: Triple-wall insulated stainless steel keeps drinks cold throughout the day. Not intended for hot liquids.",
+    "… 2 more"
+  ],
+  "description": "The Owala FreeSip Insulated Stainless-Steel Water Bottle with Locking Push-Button Lid easily tackles every thirst. With a built-in, easy-clean straw and a wide-mouth opening, the FreeSip reusable bottle is designed for drinking two differen…",
+  "specs": {
+    "Brand": "Owala",
+    "Material": "Stainless Steel",
+    "Bottle Type": "Sports Bottle",
+    "Color": "Denim",
+    "Capacity": "710 ml"
+  },
+  "dateFirstAvailable": null,
+  "images": [
+    "https://m.media-amazon.com/images/I/61Gvw0-b0eL.jpg",
+    "https://m.media-amazon.com/images/I/81gPgBnMQML.jpg",
+    "https://m.media-amazon.com/images/I/61Eher5nn0L.jpg",
+    "… 5 more"
+  ],
+  "variants": [
+    {
+      "asin": "B0FFTNNXQD",
+      "options": "Daybreak / 32 Ounces"
+    },
+    {
+      "asin": "B0FFTLNC5S",
+      "options": "Daybreak / 24 Ounces"
+    },
+    {
+      "asin": "B0F3L5R5LB",
+      "options": "Citrus Crush / 40 Ounces"
+    },
+    "… 107 more"
+  ]
+}
+```
+
+Results are what the source showed at run time and can contain errors; check anything important before relying on it.
+
+---
+
+# Council Minutes & Tenders Scraper: Australia, UK & NZ
+
+`wulfcare/au-council-meetings-scraper`: Scrape local council minutes, agendas, officer reports, tenders, DAs, UK planning permissions, rezonings & $100k+/£100k+ budgets across 230 verified Australia, UK & NZ councils (InfoCouncil, ModernGov, CMIS, CivicClerk + custom URLs). 7 topic tags, $/£ values, PDF links & weekly onlyNew alerts.
+
+**Use it for:**
+- local council minutes, agendas and officer reports from Australia, the UK and New Zealand
+- council tenders, development and planning applications, rezonings and budgets, filtered by keyword, topic or dollar value
+- scheduled alerts that return only new council items
+
+- Store page: https://apify.com/wulfcare/au-council-meetings-scraper
+- OpenAPI spec: https://api.apify.com/v2/acts/wulfcare~au-council-meetings-scraper/builds/default/openapi.json
+- MCP: `https://mcp.apify.com?tools=wulfcare/au-council-meetings-scraper`
+
+**Price:**
+- $0.008 per scraped council item (item): One parsed council agenda or minutes item with topics, extracted dollar value, summary, and PDF/HTML links.
+- $0.01 per actor start (apify-actor-start): Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).
+
+## Call it
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/wulfcare~au-council-meetings-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"countries": ["AU"], "maxCouncils": 10, "keywords": ["tender"], "maxResults": 100}'
+```
+
+```python
+from apify_client import ApifyClient
+client = ApifyClient(APIFY_TOKEN)
+run = client.actor("wulfcare/au-council-meetings-scraper").call(run_input={"countries": ["AU"], "maxCouncils": 10, "keywords": ["tender"], "maxResults": 100})
+dataset_id = run["defaultDatasetId"] if isinstance(run, dict) else run.default_dataset_id  # apify-client 1-2 vs 3+
+items = list(client.dataset(dataset_id).iterate_items())
+```
+
+## Input
+
+| Field | Type | Required | Default | Allowed values | Description |
+|---|---|---|---|---|---|
+| `countries` | array |  |  |  | Countries: Countries to scrape (Australia, United Kingdom, New Zealand). Leave empty to include all built-in councils. |
+| `states` | array |  |  |  | Australian states / regions (optional): Optionally narrow down to specific Australian states (NSW, QLD, VIC, WA, SA, TAS, NT) or UK / NZ. |
+| `councils` | array |  |  |  | Specific councils (optional): Filter built-in councils by name or slug (e.g. "Sydney", "Leeds", "City of London", "Christchurch", "Wellington", "Townsville", "Brisbane"). Leave empty for all councils in the selected countries/states. |
+| `customUrls` | array |  |  |  | Custom portal URLs (optional — AU, NZ, UK & US): Paste any InfoCouncil (*.infocouncil.biz — AU/NZ), ModernGov (UK/AU), CivicClerk (AU/US), or open council meetings page URL. If set with no states/councils selected, only these URLs are scraped. |
+| `maxCouncils` | integer |  | 15 | 1–300 | Max built-in councils per run: Caps how many built-in councils are scanned in one run (fast InfoCouncil, ModernGov, and CivicClerk portals run first). Set to 250 to sweep an entire list. |
+| `keywords` | array |  |  |  | Keywords: Only return items matching at least one keyword in the title or body (e.g. "tender", "solar", "rezoning", "bridge", "development application"). Leave empty for all items. |
+| `topics` | array |  |  |  | Topics: Only return items tagged with at least one of these topics. Leave empty for all topics. |
+| `docTypes` | array |  |  |  | Document types: Filter by Agenda (upcoming proposals) or Minutes (confirmed resolutions). Leave empty for both. |
+| `minDollar` | integer |  | 0 | 0– | Minimum project/contract value ($): Only keep items with an extracted project, tender, or DA dollar figure at or above this amount (e.g. 100000 for $100k+). |
+| `excludeRoutineAdmin` | boolean |  | false |  | Hide routine financial/admin reports: Excludes recurring admin items such as Monthly Payment Listings, Annual Reports, Delegations, and Audit Committees. |
+| `sinceDate` | string |  |  |  | Since date (YYYY-MM-DD): Optional. Only keep items from meetings on or after this date (e.g. 2026-11-01). |
+| `maxMeetingsPerCouncil` | integer |  | 2 | 1–10 | Meetings per council: How many recent meetings (or PDFs) to parse per council. |
+| `docsPerMeeting` | integer |  | 1 | 1–2 | Documents per meeting: 1 = Minutes if available else Agenda (fastest, avoids duplicates). 2 = Both Minutes and Agenda. |
+| `includeFullText` | boolean |  | false |  | Include full item text: Adds a fullText field (up to 15,000 chars) for AI/RAG pipelines. Keep off for smaller, cleaner Excel/CSV exports. |
+| `onlyNew` | boolean |  | false |  | Only new items (for weekly schedules): Remembers previously returned item IDs so scheduled runs only return newly published council items once. |
+| `monitorName` | string |  | "default" |  | Monitor name: Separate seen-item list name when Only new items is enabled (use a different name per watchlist). |
+| `maxResults` | integer |  | 250 | 0–50000 | Maximum items to return: Maximum number of council items to output (0 = unlimited). |
+| `engines` | array |  |  |  | Limit by portal platform (optional): Advanced: restrict to specific council portal platforms. Leave empty to use all. |
 
 Results are what the source showed at run time and can contain errors; check anything important before relying on it.

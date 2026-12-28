@@ -1,6 +1,6 @@
-# Twitch Scraper: Channels, Emails, Streams, Clips & VOD Chat
+# Twitch Scraper: Streamer Emails & Live Streams from $0.25/1k
 
-`wulfcare/twitch-scraper`: Scrape Twitch with no login or API key (6 modes): live streams, channel profiles with business emails & social links, top games, top clips, VODs, PLUS full timestamped VOD chat replay (badges, emotes, ?t= links) with Top 10 Hype-Moment peak detection. $0.40/1k ($0.05/1k chat), no start fee.
+`wulfcare/twitch-scraper`: Scrape Twitch with no login or API key: streamer profiles with business emails & social links, hundreds of live streams per game, top games, clips, VODs and full VOD chat replay with a Top 10 Hype Moments list. $0.40/1k on the free plan, from $0.25/1k on Gold. Emails included, no start fee.
 
 **Use it for:**
 - Twitch live streams, channel profiles (followers, partner/affiliate, business emails, social links), top games, clips and VODs without login or API key
@@ -36,10 +36,10 @@ items = list(client.dataset(dataset_id).iterate_items())
 |---|---|---|---|---|---|
 | `mode` | string |  | "streams" | `streams` (Live streams (top global or by game)), `channels` (Channel profiles (followers, emails & social links)), `vod_chat` (VOD chat replay + hype-moment peaks), `clips` (Top clips (by channel or game)), `vods` (Past broadcasts / VODs (by channel)), `games` (Top games & categories) | What to scrape: Choose what to collect. VOD chat replay extracts full timestamped viewer chat messages and automatically finds the highest chat-per-minute hype moments in SUMMARY. |
 | `channels` | array |  |  |  | Channels (usernames or URLs): Twitch channel usernames or URLs (e.g. shroud, https://www.twitch.tv/xqc). Used by Channels, Clips, and VODs modes. |
-| `games` | array |  |  |  | Games / categories (slugs or URLs): Game/category slugs or directory URLs (e.g. just-chatting, valorant, https://www.twitch.tv/directory/category/grand-theft-auto-v). Optional in Streams mode (leave empty for top global streams); also used in Clips mode. |
+| `games` | array |  |  |  | Games / categories (names, slugs or URLs): Game or category names, slugs or directory URLs (e.g. Just Chatting, valorant, https://www.twitch.tv/directory/category/grand-theft-auto-v). Optional in Streams mode (leave empty for the top streams on all of Twitch); also used in Clips mode. |
 | `vodUrls` | array |  |  |  | VOD URLs or IDs (for VOD chat replay): Twitch VOD URLs (https://www.twitch.tv/videos/2958427477) or numeric VOD IDs (2958427477). Used by VOD chat replay mode. |
-| `maxItems` | integer |  | 50 | 0– | Max items to return: Maximum streams, games, clips, VODs, or chat messages to save (for VOD chat replay, set higher e.g. 5000 or 50000; 0 = unlimited for VOD chat). |
-| `languages` | array |  |  |  | Language filter (streams): Optional two-letter Twitch language codes (e.g. EN, ES, DE, FR, JA, KO, PT) for Live streams mode. |
+| `maxItems` | integer |  | 50 | 0– | Max items to return: Maximum streams, games, clips, VODs, or chat messages to save. Live streams can go past 1,000 for a big game; games stop at 100. For clips and VODs this is the limit for the whole run, shared evenly between your channels and games (up to 100 from each). For VOD chat replay, set it higher (e.g. 5000 or 50000; 0 = unlimited for VOD chat). |
+| `languages` | array |  |  |  | Language filter (streams): Optional two-letter Twitch language codes for Live streams mode (e.g. EN, ES, DE, FR, JA, KO, PT). Only streams in these languages are returned. |
 | `minViewers` | integer |  |  | 0– | Minimum live viewers (streams): Optional: keep only live streams with at least this many concurrent viewers. |
 | `clipsPeriod` | string |  | "LAST_WEEK" | `LAST_DAY` (Last 24 hours), `LAST_WEEK` (Last 7 days), `LAST_MONTH` (Last 30 days), `ALL_TIME` (All time) | Clips time period: Time window for Top clips mode. |
 | `vodChatStartSeconds` | integer |  | 0 | 0– | VOD chat start offset (seconds): Start reading chat from this timestamp offset in seconds (0 = start of VOD). |

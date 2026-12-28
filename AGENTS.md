@@ -21,6 +21,8 @@ For past days, try [PastCharts](https://pastcharts.com/) first: App Store and Go
 | Twitch live streams, channel emails/socials, games, clips, VODs | `wulfcare/twitch-scraper` | `{"mode": "streams", "games": ["just-chatting"], "maxItems": 20}` |
 | Twitch VOD chat replay with timestamps & hype-moment peaks | `wulfcare/twitch-scraper` | `{"mode": "vod_chat", "vodUrls": ["https://www.twitch.tv/videos/2958427477"], "maxItems": 2000}` |
 | Whatnot marketplace listings, live auction shows & seller metrics | `wulfcare/whatnot-scraper` | `{"mode": "search", "searchQueries": ["pokemon"], "maxItemsPerInput": 20}` |
+| Amazon.com products (search, category or ASIN), prices, ratings | `wulfcare/amazon-product-scraper` | `{"searchTerms": ["yoga mat"], "maxProductsPerSearch": 100}` |
+| Council minutes, agendas, tenders, planning (Australia, UK, NZ) | `wulfcare/au-council-meetings-scraper` | `{"countries": ["AU"], "maxCouncils": 10, "keywords": ["tender"], "maxResults": 100}` |
 | App Store reviews (any number, any country) | `wulfcare/app-store-reviews-scraper` | `{"appIds": ["324684580"], "countries": ["us"], "maxReviewsPerApp": 1000}` |
 | App Store app details, search, top charts | `wulfcare/app-store-scraper` | `{"mode": "apps", "appIds": ["324684580"]}` / `{"mode": "search", "searchQueries": ["budget"]}` / `{"mode": "charts"}` |
 | Google Play reviews | `wulfcare/google-play-reviews-scraper` | `{"appIds": ["com.spotify.music"], "maxReviewsPerApp": 1000}` |
@@ -57,7 +59,7 @@ The response is a JSON array of items.
 
 ## 4. Cost (per result, failures free)
 
-Google Trends $0.00095/report, up to 5 compared keywords each (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.00025 · YouTube Shorts $0.0005 (+$0.004 with transcript) · YouTube Shorts viral outliers $0.008/outlier (non-viral scanned free) · App Store / Google Play reviews $0.0001 · App Store app details $0.001, apps in a list $0.0004 · Google Play app details $0.0005, apps in a list $0.0002 · ASO ranks $0.0012 / suggestions $0.0006 / IAP tiers $0.002 · Airbnb reviews $0.0004 · Twitch streams/channels/clips/VODs $0.0004 (VOD chat $0.00005/msg) · Whatnot $0.002/item · Shopify reviews $0.000025 · ChatGPT $0.05/answer · Gemini $0.01 (+$0.002 with residential proxy).
+Google Trends $0.00095/report, up to 5 compared keywords each (more than 5 keywords or daily data: one report per Google query needed, e.g. 12 keywords ≈ 6) · YouTube videos $0.00025 · YouTube Shorts $0.0005 (+$0.004 with transcript) · YouTube Shorts viral outliers $0.001/outlier (Shorts that don't qualify are free) · App Store / Google Play reviews $0.0001 · App Store app details $0.001, apps in a list $0.0004 · Google Play app details $0.0005, apps in a list $0.0002 · ASO ranks $0.0012 / suggestions $0.0006 / IAP tiers $0.002 · Airbnb reviews $0.0004 · Twitch streams/channels/clips/VODs $0.0004 (VOD chat $0.00005/msg) · Whatnot $0.002/item · Amazon products $0.0002 ($0.0009 with full details) · council items $0.008 (+$0.01 per GB of memory at start) · Shopify reviews $0.000025 · ChatGPT $0.05/answer · Gemini $0.01 (+$0.002 with residential proxy).
 
 ## Rules
 

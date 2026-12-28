@@ -1,6 +1,6 @@
 # YouTube Shorts Scraper: $0.50/1k, Views & Likes
 
-`wulfcare/youtube-shorts-scraper`: Scrape YouTube Shorts from search terms and channels: views, likes, comments, publish date, hashtags, channel subscribers, free date filter, plus optional spoken transcripts & 5s hooks. No login or API key. $0.50 per 1,000 Shorts, no start fee.
+`wulfcare/youtube-shorts-scraper`: Scrape YouTube Shorts from many channels at once or by keyword search: views, likes, comments, publish date, hashtags, channel subscribers, free date filter, plus optional spoken transcripts & 5s hooks. No login or API key. $0.50 per 1,000 Shorts, no start fee.
 
 **Use it for:**
 - YouTube Shorts from search terms or channels with views, likes, comment count, publish date, hashtags, and optional spoken transcript & opening 5s hook
