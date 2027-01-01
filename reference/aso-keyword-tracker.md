@@ -1,9 +1,10 @@
-# App Store & Google Play ASO Keyword Rank Tracker
+# App Store ASO Keyword Rank Tracker from $0.24/1k + Popularity
 
-`wulfcare/aso-keyword-tracker`: Track Apple App Store (top 200) & Google Play keyword rankings across 100+ countries, mine autocomplete search suggestions (with A-Z expansion), score keyword difficulty (0–100), diff rank changes on scheduled runs, audit ASO, and compare In-App Purchase (IAP) pricing tables. No login or API key.
+`wulfcare/aso-keyword-tracker`: Real App Store keyword rankings (top 250, 175 countries) and Google Play ranks from $0.24 per 1,000 rows. See which keywords any app ranks for, get a popularity estimate and difficulty score, autocomplete keyword ideas, rank changes on a schedule, and In-App Purchase prices.
 
 **Use it for:**
-- Apple App Store & Google Play ASO keyword rank tracking across 100+ countries, keyword difficulty scores, scheduled rank-change diffs
+- App Store keyword ranks in the real App Store order (175 countries) and Google Play ranks, difficulty scores, scheduled rank changes
+- the keywords any App Store app ranks for, and a popularity estimate per App Store keyword (our own estimate, not Apple's score)
 - live App Store & Google Play autocomplete keyword suggestions (with optional A-Z expansion)
 - cross-country In-App Purchase (IAP) & subscription pricing tables for iOS and Android apps
 
@@ -12,9 +13,10 @@
 - MCP: `https://mcp.apify.com?tools=wulfcare/aso-keyword-tracker`
 
 **Price:**
-- $0.0012 per keyword ranking row (ranking-row): One keyword ranking row (tracked app rank or top-N competing app) with ASO difficulty score and scheduled rank-change diff. Errors never charged.
-- $0.0006 per autocomplete suggestion (suggestion-row): One live autocomplete search hint from Apple App Store or Google Play.
+- $0.00029 per keyword ranking row (ranking-row): One keyword ranking row (tracked app rank or top-N competing app) with ASO difficulty score and scheduled rank-change diff. Errors never charged.
+- $0.00019 per autocomplete suggestion (suggestion-row): One live autocomplete search hint from Apple App Store or Google Play.
 - $0.002 per in-app purchase tier (iap-row): One In-App Purchase or subscription tier (name, localized price, numeric price, currency) for an app in a country.
+- $0.00099 per keyword popularity estimate + difficulty (popularity-row): One App Store keyword in one country: our 5-100 popularity estimate (not Apple's own score), difficulty score and autocomplete position. Errors never charged.
 
 ## Call it
 
@@ -36,13 +38,15 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
-| `mode` | string |  | "rankings" | `rankings` (Keyword rankings & difficulty), `suggestions` (Autocomplete keyword suggestions), `iap` (In-App Purchase (IAP) pricing by country), `audit` (Full ASO audit (rankings + suggestions)) | Mode: Choose what to collect: keyword search rankings with difficulty scores and rank-change diffing, autocomplete search hints, country-by-country In-App Purchase pricing, or a combined audit. |
+| `mode` | string |  | "rankings" | `rankings` (Keyword rankings & difficulty), `popularity` (Keyword popularity (estimate) & difficulty - App Store), `appKeywords` (Find the keywords an app ranks for - App Store), `suggestions` (Autocomplete keyword suggestions), `audit` (Full ASO audit (rankings + suggestions)), `iap` (In-App Purchase (IAP) pricing by country) | Mode: Choose what to collect: who ranks for your keywords, one popularity estimate + difficulty row per keyword, the keywords any app (yours or a rival's) already ranks for, keyword ideas from the store's own search box, or In-App Purchase prices by country. |
 | `stores` | array |  | ["ios", "android"] |  | App stores: Which app store(s) to query. Pick iOS, Android, or both. |
-| `keywords` | array |  |  |  | Keywords: Keywords to check rankings or autocomplete suggestions for (used in rankings, suggestions and audit modes). |
-| `countries` | array |  | ["us"] |  | Countries: Two-letter country codes (us, gb, de, fr, jp, au, br, ca...). Each country is queried in its own storefront. |
+| `keywords` | array |  |  |  | Keywords: Keywords to check. Not used for In-App Purchase pricing or for finding the keywords an app ranks for. |
+| `countries` | array |  | ["us"] |  | Countries: Two-letter country codes (us, gb, de, fr, jp, au, br, ca...). All 175 App Store countries work, each with its own results. |
 | `language` | string |  | "en" |  | Language (Google Play): Two-letter language code for Google Play queries (e.g. en, de, es, ja). Defaults to en. |
-| `trackApps` | array |  |  |  | Tracked apps (optional): App IDs, bundle/package IDs, or store URLs to track exact ranks for (e.g. 6443918070, com.duolingo, https://apps.apple.com/us/app/id570060128). Marked tracked=true; reported even if ranked outside topN or unranked. |
-| `topN` | integer |  | 10 | 0–200 | Top N apps per keyword: How many top-ranking apps to return per (store, country, keyword). Set to 0 when trackApps is set to return only your tracked apps' exact ranks. Apple returns up to 200; Google Play web search returns about 30. |
+| `trackApps` | array |  |  |  | Tracked apps (optional): App IDs, bundle/package IDs, or store URLs (e.g. 6443918070, com.duolingo, https://apps.apple.com/us/app/id570060128). In rankings mode you get each app's exact rank even outside the top N. In popularity mode the rank is added to the keyword's row. In the app keywords mode these are the apps to look up. |
+| `maxKeywordsPerApp` | integer |  | 100 | 1–500 | Keywords to check per app: Only for finding the keywords an app ranks for: how many likely keywords to check per app and country. You pay only for the ones the app ranks for. |
+| `topN` | integer |  | 10 | 0–250 | Top N apps per keyword: How many top-ranking apps to return per keyword, country and store. Set to 0 with tracked apps filled in to get only your apps' ranks. Apple lists up to about 250 apps per keyword; Google Play returns about 30. |
+| `includePopularity` | boolean |  | false |  | Add keyword popularity (App Store): Adds our 5-100 popularity estimate and the difficulty score, charged as one popularity row per App Store keyword. Rankings and audit: one extra row per keyword. Suggestions and app keywords: each keyword comes back as a popularity row instead of a plain one. This is our own estimate, not Apple's Search Popularity. |
 | `stateStoreName` | string |  |  |  | Rank history store name (optional): Name of an Apify Key-Value Store (e.g. my-aso-ranks) to persist ranks between scheduled runs. When set, every ranking row includes previousRank and rankChange (positive = moved up). |
 | `expandAlphabet` | boolean |  | false |  | Expand suggestions A-Z: In suggestions mode, also query ` a` through ` z` to discover 10x more long-tail keywords. |
 | `appIds` | array |  |  |  | Apps for IAP pricing: App Store numeric IDs / URLs / bundle IDs and/or Google Play package IDs / URLs to extract In-App Purchase tiers & pricing for across all selected countries. |

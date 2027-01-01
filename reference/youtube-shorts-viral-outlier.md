@@ -1,6 +1,6 @@
 # YouTube Shorts Outlier Finder: Hooks & Transcripts, $1/1k
 
-`wulfcare/youtube-shorts-viral-outlier`: Find YouTube Shorts that beat their own channel's normal views, by keyword or channel. Each winner has its outlier score, views per day, 5-second hook, full transcript & SRT. Searches every topic 5 ways, last month by default. $1 per 1,000 winners; Shorts that don't qualify are free.
+`wulfcare/youtube-shorts-viral-outlier`: Find YouTube Shorts that beat their own channel's normal views, by keyword or channel. Each winner has its outlier score, views per day, 5-second hook, full transcript & SRT. Searches every topic 5 ways; filter by spoken language & date. $1 per 1,000 winners; Shorts that don't qualify are free.
 
 **Use it for:**
 - find YouTube Shorts that beat their own channel's normal views, by keyword or channel, with 5-second opening hooks and full transcripts for outlier scores of 2 or more
@@ -34,6 +34,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 |---|---|---|---|---|---|
 | `searchQueries` | array |  |  |  | Niche keywords: Keywords or topics to scan on YouTube Shorts for breakout viral outliers (e.g. cooking hacks, ai tools, fitness tips). |
 | `channels` | array |  | [] |  | Channels (optional): Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for Shorts that beat the channel's own median views. |
+| `spokenLanguage` | string |  |  |  | Spoken language (optional): Only Shorts spoken in this language: en, es, pt, hi, fr... Others, and Shorts without speech, are left out and not charged. Leave empty for every language. |
 | `minViews` | integer |  | 25000 | 0– | Minimum views: Only return Shorts with at least this many views. |
 | `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum outlier score: the Short's views divided by the median views of the channel's recent Shorts. Example: 2.0 means the Short got at least 2x the channel's normal views. |
 | `maxChannelSubscribers` | integer |  | 0 | 0– | Max channel subscribers (0 = no limit): Optional ceiling to find smaller/mid-size creators going viral (e.g. 500000 to exclude mega-channels). Set 0 for no cap. |
@@ -42,6 +43,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `dateFilter` | string |  | "month" | `today` (Today), `week` (Last 7 days), `month` (Last month), `year` (Last year), `any` (Any time) | Published in (searches): Only Shorts published in this period, for keyword searches. Channels are scanned newest first. |
 | `oldestPostDate` | string |  |  |  | Only Shorts published on or after: Optional cutoff date (2026-01-31) or relative age ("7 days", "30 days", "3 months"), for keywords and channels. Used instead of the period above. |
 | `includeTranscript` | boolean |  | true |  | Extract 5-second opening hook & full transcript: Extract each viral Short's first-5-second spoken hook (`openingHook`), full spoken `transcript`, and SRT `subtitles`. Included in the price, for Shorts with an outlier score of 2 or more. Shorts without speech or captions have none. |
+| `onlyWithTranscript` | boolean |  | false |  | Only Shorts with a transcript: Leave out Shorts without speech or captions (about a third are music only) and Shorts with an outlier score under 2. You don't pay for them, and the next best Shorts take their place. |
 | `transcriptLanguage` | string |  |  |  | Preferred transcript language (optional): Language code (e.g. en, es, fr). Leave empty for the language spoken in the Short. If YouTube has no captions in your language and won't translate them, you get the original language; `subtitles` says which. |
 | `maxConcurrency` | integer |  | 8 | 1–20 | Concurrency: Parallel video fetches. |
 

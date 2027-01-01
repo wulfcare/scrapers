@@ -400,12 +400,13 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `maxReviewsPerApp` | integer |  | 100 | 0– | Max reviews per app: 0 = every review the App Store has for the app in each country (no 500 cap). With a star filter, this counts only reviews with those stars. |
 | `reviewsSort` | string |  | "newest" | `newest` (Newest first), `helpful` (Most helpful (App Store default)), `favorable` (Most favorable (5 stars first)), `critical` (Most critical (1 star first)) | Sort reviews by: Newest first is best for monitoring and date cutoffs. Most critical is the fastest way to get complaints. |
 | `reviewStars` | array |  |  |  | Only these star ratings: Leave empty for all ratings. You're only charged for reviews with these stars. Tip: with Most critical (or Most favorable) the run stops as soon as it's past the stars you picked. |
-| `reviewsSince` | string |  |  |  | Only reviews since: Skip reviews older than this, e.g. 2026-09-01 or "30 days". With Newest first the run stops as soon as it reaches older reviews. Apple shows new reviews 1-2 days late, so use at least "4 days" for daily monitoring. |
+| `reviewsSince` | string |  |  |  | Only reviews since: Skip reviews older than this, e.g. 2026-09-01 or "30 days". With Newest first the run stops as soon as it reaches older reviews. Apple shows new reviews 1-2 days late, so use at least "4 days" for daily monitoring. With the option below on, this only sets how far back the first run goes. |
+| `onlyNewReviews` | boolean |  | false |  | Only new reviews since my last run: For daily or weekly runs: skips reviews you already got, so you never pay for the same one twice. The first run gets the reviews you ask for above, later runs only get what's new. Remembered per task, app, country and star filter. Always goes newest first. |
 | `includeReviewerNames` | boolean |  | false |  | Include reviewer nicknames: Off by default. The App Store shows a nickname for each reviewer; no other reviewer data is collected. |
 | `searchQueries` | array |  |  |  | Search terms: One search per line, e.g. "habit tracker". Up to 200 apps per term and country. |
 | `chartCollections` | array |  | ["topfree"] |  | Charts: Which top charts to fetch (up to 100 apps each, Apple's limit). |
-| `chartDevice` | string |  | "iphone" | `iphone` (iPhone), `ipad` (iPad), `mac` (Mac) | Chart device: iPhone, iPad or Mac App Store charts. |
-| `chartGenres` | array |  | ["all"] |  | Chart categories: One chart per category (and per chart and country). iPhone and iPad only; Mac charts are overall. |
+| `chartDevice` | string |  | "iphone" | `iphone` (iPhone), `ipad` (iPad), `mac` (Mac) | Chart device: iPhone, iPad or Mac App Store charts. Mac has top free and top paid (Apple no longer publishes top grossing for Mac). |
+| `chartGenres` | array |  | ["all"] |  | Chart categories: One chart per category (and per chart and country), for iPhone, iPad and Mac. |
 | `developers` | array |  |  |  | Developers: Developer page URLs (https://apps.apple.com/us/developer/supercell/id488106216), numeric developer ids, or exact developer names as shown on the App Store. |
 | `maxResults` | integer |  | 0 | 0– | Max apps per search / chart / developer / similar: 0 = everything the App Store lists (search up to 200, charts up to 100). |
 | `includeFullDetails` | boolean |  | false |  | Full details for every listed app: Search, charts, developer and similar modes return an app card by default. Turn this on to get the full App details row (ratings histogram, version history, privacy labels, ...) for each app, charged as an app detail. |
@@ -613,9 +614,9 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# Google Play Reviews Scraper: All Reviews, No Cap
+# Google Play Reviews Scraper: $0.10/1K, All Languages, No Cap
 
-`wulfcare/google-play-reviews-scraper`: Scrape every Google Play review of any app, with no 150/1,000 cap: newest or most relevant, star and date filters, helpful votes, app versions and developer replies, any country and language. $0.10 per 1,000 reviews, no start fee, errors free.
+`wulfcare/google-play-reviews-scraper`: Scrape every Google Play review of any app, with no 150/1,000 cap: all 74 languages in one run, from phones, tablets and Chromebooks. Star and date filters, helpful votes, app versions, developer replies. $0.10 per 1,000 reviews, no start fee, errors free.
 
 **Use it for:**
 - all Google Play reviews of an app, any country and language
@@ -648,14 +649,15 @@ items = list(client.dataset(dataset_id).iterate_items())
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
 | `appIds` | array | yes |  |  | Apps: Package names (com.spotify.music) or Google Play URLs (https://play.google.com/store/apps/details?id=com.spotify.music). Every review of each app is fetched, up to the limit below. |
-| `country` | string |  | "us" |  | Country: Two-letter country code (us, gb, de, in, ng, br, ...). Prices, availability, charts and search results follow this country. |
-| `language` | string |  | "en" |  | Language: Language code (en, de, es, pt-BR, ...). Google Play returns reviews written in this language, and app texts in it when the developer provides a translation. |
-| `maxReviewsPerApp` | integer |  | 100 | 0– | Max reviews per app: 0 = every review Google Play has (it pages through them all). With a star filter the limit applies to each star rating separately. |
+| `language` | string |  | "en" |  | Language: Language code (en, de, es, pt, ...), or several: en, de, es. Google Play keeps separate reviews for each language, so this decides which reviews you get. |
+| `allLanguages` | boolean |  | false |  | All languages: Get the reviews in all 74 languages Google Play keeps, in one run. Each row says which language it came from. The Language field above is then ignored. |
+| `maxReviewsPerApp` | integer |  | 100 | 0– | Max reviews per app: 0 = every review Google Play has (it pages through them all). With several languages this is the total for the app: the newest reviews across all of them. With a star filter the limit applies to each star rating separately. |
 | `reviewsSort` | string |  | "newest" | `newest` (Newest first), `relevant` (Most relevant (Play default)) | Sort reviews by: Newest first is best for monitoring and date cutoffs. |
 | `reviewStars` | array |  |  |  | Only these star ratings: Leave empty for all ratings. Filtering happens on Google Play's side, so asking for 1-star reviews doesn't cost you the others. |
 | `reviewsSince` | string |  |  |  | Only reviews since: Stop at reviews older than this date, e.g. 2026-09-01 or "30 days". Fastest with "Newest first". Google Play shows new reviews about 24 hours late, so use at least "3 days" for daily monitoring. |
 | `includeReviewerNames` | boolean |  | false |  | Include reviewer display names: Off by default. Reviewer ids and profile pictures are never collected. |
-| `maxConcurrency` | integer |  | 5 | 1–20 | Parallel requests: How many apps or searches are fetched at the same time. |
+| `country` | string |  | "us" |  | Country: Two-letter code (us, gb, de, in, ng, br, ...). Google Play shows the same reviews in every country: this only changes the order of "Most relevant". Change it when an app isn't sold in the US. To get other reviews, change the language. |
+| `maxConcurrency` | integer |  | 5 | 1–20 | Parallel requests: How many apps (or languages of one app) are fetched at the same time. |
 
 ## Output: one dataset item (real run, long values trimmed)
 
@@ -1094,7 +1096,7 @@ Results are what the source showed at run time and can contain errors; check any
 
 # YouTube Shorts Outlier Finder: Hooks & Transcripts, $1/1k
 
-`wulfcare/youtube-shorts-viral-outlier`: Find YouTube Shorts that beat their own channel's normal views, by keyword or channel. Each winner has its outlier score, views per day, 5-second hook, full transcript & SRT. Searches every topic 5 ways, last month by default. $1 per 1,000 winners; Shorts that don't qualify are free.
+`wulfcare/youtube-shorts-viral-outlier`: Find YouTube Shorts that beat their own channel's normal views, by keyword or channel. Each winner has its outlier score, views per day, 5-second hook, full transcript & SRT. Searches every topic 5 ways; filter by spoken language & date. $1 per 1,000 winners; Shorts that don't qualify are free.
 
 **Use it for:**
 - find YouTube Shorts that beat their own channel's normal views, by keyword or channel, with 5-second opening hooks and full transcripts for outlier scores of 2 or more
@@ -1128,6 +1130,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 |---|---|---|---|---|---|
 | `searchQueries` | array |  |  |  | Niche keywords: Keywords or topics to scan on YouTube Shorts for breakout viral outliers (e.g. cooking hacks, ai tools, fitness tips). |
 | `channels` | array |  | [] |  | Channels (optional): Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for Shorts that beat the channel's own median views. |
+| `spokenLanguage` | string |  |  |  | Spoken language (optional): Only Shorts spoken in this language: en, es, pt, hi, fr... Others, and Shorts without speech, are left out and not charged. Leave empty for every language. |
 | `minViews` | integer |  | 25000 | 0– | Minimum views: Only return Shorts with at least this many views. |
 | `minOutlierMultiplier` | number |  | 2 | 0– | Minimum outlier multiplier (x): Minimum outlier score: the Short's views divided by the median views of the channel's recent Shorts. Example: 2.0 means the Short got at least 2x the channel's normal views. |
 | `maxChannelSubscribers` | integer |  | 0 | 0– | Max channel subscribers (0 = no limit): Optional ceiling to find smaller/mid-size creators going viral (e.g. 500000 to exclude mega-channels). Set 0 for no cap. |
@@ -1136,6 +1139,7 @@ items = list(client.dataset(dataset_id).iterate_items())
 | `dateFilter` | string |  | "month" | `today` (Today), `week` (Last 7 days), `month` (Last month), `year` (Last year), `any` (Any time) | Published in (searches): Only Shorts published in this period, for keyword searches. Channels are scanned newest first. |
 | `oldestPostDate` | string |  |  |  | Only Shorts published on or after: Optional cutoff date (2026-01-31) or relative age ("7 days", "30 days", "3 months"), for keywords and channels. Used instead of the period above. |
 | `includeTranscript` | boolean |  | true |  | Extract 5-second opening hook & full transcript: Extract each viral Short's first-5-second spoken hook (`openingHook`), full spoken `transcript`, and SRT `subtitles`. Included in the price, for Shorts with an outlier score of 2 or more. Shorts without speech or captions have none. |
+| `onlyWithTranscript` | boolean |  | false |  | Only Shorts with a transcript: Leave out Shorts without speech or captions (about a third are music only) and Shorts with an outlier score under 2. You don't pay for them, and the next best Shorts take their place. |
 | `transcriptLanguage` | string |  |  |  | Preferred transcript language (optional): Language code (e.g. en, es, fr). Leave empty for the language spoken in the Short. If YouTube has no captions in your language and won't translate them, you get the original language; `subtitles` says which. |
 | `maxConcurrency` | integer |  | 8 | 1–20 | Concurrency: Parallel video fetches. |
 
@@ -1195,12 +1199,13 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# App Store & Google Play ASO Keyword Rank Tracker
+# App Store ASO Keyword Rank Tracker from $0.24/1k + Popularity
 
-`wulfcare/aso-keyword-tracker`: Track Apple App Store (top 200) & Google Play keyword rankings across 100+ countries, mine autocomplete search suggestions (with A-Z expansion), score keyword difficulty (0–100), diff rank changes on scheduled runs, audit ASO, and compare In-App Purchase (IAP) pricing tables. No login or API key.
+`wulfcare/aso-keyword-tracker`: Real App Store keyword rankings (top 250, 175 countries) and Google Play ranks from $0.24 per 1,000 rows. See which keywords any app ranks for, get a popularity estimate and difficulty score, autocomplete keyword ideas, rank changes on a schedule, and In-App Purchase prices.
 
 **Use it for:**
-- Apple App Store & Google Play ASO keyword rank tracking across 100+ countries, keyword difficulty scores, scheduled rank-change diffs
+- App Store keyword ranks in the real App Store order (175 countries) and Google Play ranks, difficulty scores, scheduled rank changes
+- the keywords any App Store app ranks for, and a popularity estimate per App Store keyword (our own estimate, not Apple's score)
 - live App Store & Google Play autocomplete keyword suggestions (with optional A-Z expansion)
 - cross-country In-App Purchase (IAP) & subscription pricing tables for iOS and Android apps
 
@@ -1209,9 +1214,10 @@ Results are what the source showed at run time and can contain errors; check any
 - MCP: `https://mcp.apify.com?tools=wulfcare/aso-keyword-tracker`
 
 **Price:**
-- $0.0012 per keyword ranking row (ranking-row): One keyword ranking row (tracked app rank or top-N competing app) with ASO difficulty score and scheduled rank-change diff. Errors never charged.
-- $0.0006 per autocomplete suggestion (suggestion-row): One live autocomplete search hint from Apple App Store or Google Play.
+- $0.00029 per keyword ranking row (ranking-row): One keyword ranking row (tracked app rank or top-N competing app) with ASO difficulty score and scheduled rank-change diff. Errors never charged.
+- $0.00019 per autocomplete suggestion (suggestion-row): One live autocomplete search hint from Apple App Store or Google Play.
 - $0.002 per in-app purchase tier (iap-row): One In-App Purchase or subscription tier (name, localized price, numeric price, currency) for an app in a country.
+- $0.00099 per keyword popularity estimate + difficulty (popularity-row): One App Store keyword in one country: our 5-100 popularity estimate (not Apple's own score), difficulty score and autocomplete position. Errors never charged.
 
 ## Call it
 
@@ -1233,13 +1239,15 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
-| `mode` | string |  | "rankings" | `rankings` (Keyword rankings & difficulty), `suggestions` (Autocomplete keyword suggestions), `iap` (In-App Purchase (IAP) pricing by country), `audit` (Full ASO audit (rankings + suggestions)) | Mode: Choose what to collect: keyword search rankings with difficulty scores and rank-change diffing, autocomplete search hints, country-by-country In-App Purchase pricing, or a combined audit. |
+| `mode` | string |  | "rankings" | `rankings` (Keyword rankings & difficulty), `popularity` (Keyword popularity (estimate) & difficulty - App Store), `appKeywords` (Find the keywords an app ranks for - App Store), `suggestions` (Autocomplete keyword suggestions), `audit` (Full ASO audit (rankings + suggestions)), `iap` (In-App Purchase (IAP) pricing by country) | Mode: Choose what to collect: who ranks for your keywords, one popularity estimate + difficulty row per keyword, the keywords any app (yours or a rival's) already ranks for, keyword ideas from the store's own search box, or In-App Purchase prices by country. |
 | `stores` | array |  | ["ios", "android"] |  | App stores: Which app store(s) to query. Pick iOS, Android, or both. |
-| `keywords` | array |  |  |  | Keywords: Keywords to check rankings or autocomplete suggestions for (used in rankings, suggestions and audit modes). |
-| `countries` | array |  | ["us"] |  | Countries: Two-letter country codes (us, gb, de, fr, jp, au, br, ca...). Each country is queried in its own storefront. |
+| `keywords` | array |  |  |  | Keywords: Keywords to check. Not used for In-App Purchase pricing or for finding the keywords an app ranks for. |
+| `countries` | array |  | ["us"] |  | Countries: Two-letter country codes (us, gb, de, fr, jp, au, br, ca...). All 175 App Store countries work, each with its own results. |
 | `language` | string |  | "en" |  | Language (Google Play): Two-letter language code for Google Play queries (e.g. en, de, es, ja). Defaults to en. |
-| `trackApps` | array |  |  |  | Tracked apps (optional): App IDs, bundle/package IDs, or store URLs to track exact ranks for (e.g. 6443918070, com.duolingo, https://apps.apple.com/us/app/id570060128). Marked tracked=true; reported even if ranked outside topN or unranked. |
-| `topN` | integer |  | 10 | 0–200 | Top N apps per keyword: How many top-ranking apps to return per (store, country, keyword). Set to 0 when trackApps is set to return only your tracked apps' exact ranks. Apple returns up to 200; Google Play web search returns about 30. |
+| `trackApps` | array |  |  |  | Tracked apps (optional): App IDs, bundle/package IDs, or store URLs (e.g. 6443918070, com.duolingo, https://apps.apple.com/us/app/id570060128). In rankings mode you get each app's exact rank even outside the top N. In popularity mode the rank is added to the keyword's row. In the app keywords mode these are the apps to look up. |
+| `maxKeywordsPerApp` | integer |  | 100 | 1–500 | Keywords to check per app: Only for finding the keywords an app ranks for: how many likely keywords to check per app and country. You pay only for the ones the app ranks for. |
+| `topN` | integer |  | 10 | 0–250 | Top N apps per keyword: How many top-ranking apps to return per keyword, country and store. Set to 0 with tracked apps filled in to get only your apps' ranks. Apple lists up to about 250 apps per keyword; Google Play returns about 30. |
+| `includePopularity` | boolean |  | false |  | Add keyword popularity (App Store): Adds our 5-100 popularity estimate and the difficulty score, charged as one popularity row per App Store keyword. Rankings and audit: one extra row per keyword. Suggestions and app keywords: each keyword comes back as a popularity row instead of a plain one. This is our own estimate, not Apple's Search Popularity. |
 | `stateStoreName` | string |  |  |  | Rank history store name (optional): Name of an Apify Key-Value Store (e.g. my-aso-ranks) to persist ranks between scheduled runs. When set, every ranking row includes previousRank and rankChange (positive = moved up). |
 | `expandAlphabet` | boolean |  | false |  | Expand suggestions A-Z: In suggestions mode, also query ` a` through ` z` to discover 10x more long-tail keywords. |
 | `appIds` | array |  |  |  | Apps for IAP pricing: App Store numeric IDs / URLs / bundle IDs and/or Google Play package IDs / URLs to extract In-App Purchase tiers & pricing for across all selected countries. |
@@ -1422,9 +1430,9 @@ Results are what the source showed at run time and can contain errors; check any
 
 ---
 
-# Airbnb Reviews Scraper: $0.40/1k, All Reviews + Host Mode
+# Airbnb Scraper: Prices $0.50/1k, Calendar & Reviews
 
-`wulfcare/airbnb-reviews-scraper`: $0.40 per 1k Airbnb reviews, no start fee. Airbnb reviews scraper & API with no review cap. Takes listing URLs, host profiles or city searches, up to ~270 listings each. Review text, stars, dates, host replies, photos, 6 sub-ratings and topic tags. Errors and repeat reviews are free.
+`wulfcare/airbnb-reviews-scraper`: Airbnb prices for your dates by city or home ($0.50/1k), a full-year calendar with nightly prices for 1 cent per home, and all reviews ($0.40/1k). No start fee. Homes that cannot be booked for your dates and errors are free.
 
 **Use it for:**
 - every guest review of an Airbnb listing, or of up to about 270 listings from a host profile or city search, plus 6 category sub-ratings, topic tags, stay length and host replies
@@ -1434,6 +1442,9 @@ Results are what the source showed at run time and can contain errors; check any
 - MCP: `https://mcp.apify.com?tools=wulfcare/airbnb-reviews-scraper`
 
 **Price:**
+- $0.0005 per price of a home (price): One home with its price for your dates: total, per night, discounts and fees. Homes that cannot be booked for your dates and errors are free.
+- $0.001 per calendar (calendar): One home with every day of up to 24 months: free or not, minimum stay, and totals per month. One price per home, however many months.
+- $0.01 per calendar with nightly prices (calendar-with-prices): The calendar plus a price for the free nights, up to 24 months. One price per home. Charged instead of the plain calendar, not on top of it.
 - $0.0004 per review (review): One Airbnb guest review with stars, text, date, stay length, host reply, 6 listing sub-ratings and topic tags. Not-found listings and errors are never charged.
 
 ## Call it
@@ -1456,17 +1467,28 @@ items = list(client.dataset(dataset_id).iterate_items())
 
 | Field | Type | Required | Default | Allowed values | Description |
 |---|---|---|---|---|---|
-| `startUrls` | array |  |  |  | Airbnb URLs or listing IDs: Airbnb listing URLs (https://www.airbnb.com/rooms/39389030), numeric listing IDs (39389030), host profile URLs (https://www.airbnb.com/users/show/5158343 — pulls reviews across all of that host's listings), or city search URLs (https://www.airbnb.com/s/Austin--TX/homes). |
+| `places` | array |  |  |  | Places: Cities, areas or countries, like "Lisbon, Portugal" or "Austin, TX". Add the country to avoid a mix-up. |
+| `startUrls` | array |  |  |  | Airbnb links or listing IDs: Home links (https://www.airbnb.com/rooms/39389030) or their numbers (39389030), host profiles (https://www.airbnb.com/users/show/5158343: all homes of that host), or a search link with your own filters (https://www.airbnb.com/s/Austin--TX/homes?...). |
+| `scrape` | array |  |  |  | What to get: Pick one or more. Left out = prices when you give a place or dates, otherwise reviews. |
+| `maxListingsPerSource` | integer |  | 10 | 1–300 | Max listings per host or search: How many homes to take from each place, search link or host. Airbnb shows about 270 per search at most. |
+| `checkIn` | string |  |  |  | Check-in: A date (2027-03-12), or a time from today like "30 days", which suits scheduled runs. Left out = 30 days from today. |
+| `checkOut` | string |  |  |  | Check-out: Left out = check-in plus the number of nights below. |
+| `nights` | integer |  |  | 1–365 | Nights: Length of the stay when no check-out date is given. Left out = 3. |
+| `adults` | integer |  |  | 1–16 | Adults: Left out = 2. Some homes cost more with more guests. |
+| `children` | integer |  |  | 0–15 | Children: Ages 2 to 12. Left out = 0. |
+| `infants` | integer |  |  | 0–5 | Infants: Under 2. Left out = 0. |
+| `pets` | integer |  |  | 0–5 | Pets: Left out = 0. Some homes charge a pet fee. |
+| `currency` | string |  |  | `USD`, `EUR`, `GBP`, `AUD`, `CAD`, `NZD`, `JPY`, `CHF`, `SEK`, `NOK`, `DKK`, `PLN`, `CZK`, `HUF`, `RON`, `BGN`, `TRY`, `ILS`, `AED`, `SAR`, `QAR`, `ZAR`, `MAD`, `EGP`, `KES`, `INR`, `IDR`, `MYR`, `PHP`, `SGD`, `THB`, `VND`, `KRW`, `TWD`, `HKD`, `CNY`, `BRL`, `MXN`, `COP`, `CLP`, `PEN`, `ARS`, `UYU`, `CRC` | Currency: Left out = USD. |
+| `calendarMonths` | integer |  | 12 | 1–24 | Months of calendar: How far ahead to look, counted from today. Most hosts open 12 months or less. |
 | `maxReviewsPerListing` | integer |  |  | 0– | Max reviews per listing: 0 = every review the listing has (no cap). Left out = 100. When star or date filters are set, this counts matching reviews saved. |
 | `sort` | string |  | "MOST_RECENT" | `MOST_RECENT` (Most recent (newest first)), `BEST_QUALITY` (Most relevant (Airbnb default)), `RATING_DESC` (Highest rated first), `RATING_ASC` (Lowest rated first) | Sort order: Newest first is best for date cutoffs (reviewsSince) and recurring monitoring. Lowest rated first pulls 1–3 star reviews immediately. |
 | `reviewsSince` | string |  |  |  | Only reviews on or after: Optional date (e.g. 2025-01-01) or relative window (e.g. "30 days", "6 months", "1 year"). With Most recent sort, pagination stops as soon as older reviews are reached. |
 | `minStars` | integer |  |  | 1–5 | Minimum star rating: Optional: keep only reviews with at least this many stars (1–5). |
 | `maxStars` | integer |  |  | 1–5 | Maximum star rating: Optional: keep only reviews with at most this many stars (1–5). Set to 3 to pull only negative/mixed reviews. |
 | `language` | string |  | "en" |  | Locale / translation language: Two-letter locale code for Airbnb's API (e.g. en, es, fr, de, ja). Non-matching reviews include both original text and localized text when Airbnb provides it. |
-| `maxListingsPerSource` | integer |  | 10 | 1–300 | Max listings per host or search URL: When you pass a host profile URL or city search URL, how many of its listings to get reviews from. The run log shows how many listings a host has. Airbnb shows about 270 listings per search or host at most. |
-| `includeListingDetails` | boolean |  | true |  | Include listing title, 6 category sub-ratings & topic tags: Adds listing title, overall rating, cleanliness/accuracy/check-in/communication/location/value sub-ratings, and Airbnb's review topic tag counts (zero extra charge). |
+| `includeListingDetails` | boolean |  | true |  | Include home details: Name, type, rating and map position of each home, and for reviews also the 6 sub-ratings and topic tags. No extra charge. |
 | `includeReviewerInfo` | boolean |  | true |  | Include guest first name & location: Turn off to omit reviewer first name, ID and location for privacy-minimized datasets. |
-| `maxConcurrency` | integer |  | 5 | 1–15 | Listings at a time: How many listings to scrape in parallel. |
+| `maxConcurrency` | integer |  |  | 1–15 | Listings at a time: How many homes to read at the same time. Left out = 15, or 5 for reviews and nightly prices. |
 
 ## Output: one dataset item (real run, long values trimmed)
 

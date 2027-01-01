@@ -957,7 +957,15 @@
      "type": "string",
      "required": false,
      "title": "Only reviews since",
-     "description": "Skip reviews older than this, e.g. 2026-09-01 or \"30 days\". With Newest first the run stops as soon as it reaches older reviews. Apple shows new reviews 1-2 days late, so use at least \"4 days\" for daily monitoring."
+     "description": "Skip reviews older than this, e.g. 2026-09-01 or \"30 days\". With Newest first the run stops as soon as it reaches older reviews. Apple shows new reviews 1-2 days late, so use at least \"4 days\" for daily monitoring. With the option below on, this only sets how far back the first run goes."
+    },
+    {
+     "name": "onlyNewReviews",
+     "type": "boolean",
+     "required": false,
+     "title": "Only new reviews since my last run",
+     "description": "For daily or weekly runs: skips reviews you already got, so you never pay for the same one twice. The first run gets the reviews you ask for above, later runs only get what's new. Remembered per task, app, country and star filter. Always goes newest first.",
+     "default": false
     },
     {
      "name": "includeReviewerNames",
@@ -989,7 +997,7 @@
      "type": "string",
      "required": false,
      "title": "Chart device",
-     "description": "iPhone, iPad or Mac App Store charts.",
+     "description": "iPhone, iPad or Mac App Store charts. Mac has top free and top paid (Apple no longer publishes top grossing for Mac).",
      "default": "iphone",
      "enum": [
       "iphone",
@@ -1007,7 +1015,7 @@
      "type": "array",
      "required": false,
      "title": "Chart categories",
-     "description": "One chart per category (and per chart and country). iPhone and iPad only; Mac charts are overall.",
+     "description": "One chart per category (and per chart and country), for iPhone, iPad and Mac.",
      "default": [
       "all"
      ]
@@ -1455,8 +1463,8 @@
   },
   {
    "actor": "wulfcare/google-play-reviews-scraper",
-   "title": "Google Play Reviews Scraper: All Reviews, No Cap",
-   "description": "Scrape every Google Play review of any app, with no 150/1,000 cap: newest or most relevant, star and date filters, helpful votes, app versions and developer replies, any country and language. $0.10 per 1,000 reviews, no start fee, errors free.",
+   "title": "Google Play Reviews Scraper: $0.10/1K, All Languages, No Cap",
+   "description": "Scrape every Google Play review of any app, with no 150/1,000 cap: all 74 languages in one run, from phones, tablets and Chromebooks. Star and date filters, helpful votes, app versions, developer replies. $0.10 per 1,000 reviews, no start fee, errors free.",
    "useFor": [
     "all Google Play reviews of an app, any country and language"
    ],
@@ -1487,27 +1495,27 @@
      ]
     },
     {
-     "name": "country",
-     "type": "string",
-     "required": false,
-     "title": "Country",
-     "description": "Two-letter country code (us, gb, de, in, ng, br, ...). Prices, availability, charts and search results follow this country.",
-     "default": "us"
-    },
-    {
      "name": "language",
      "type": "string",
      "required": false,
      "title": "Language",
-     "description": "Language code (en, de, es, pt-BR, ...). Google Play returns reviews written in this language, and app texts in it when the developer provides a translation.",
+     "description": "Language code (en, de, es, pt, ...), or several: en, de, es. Google Play keeps separate reviews for each language, so this decides which reviews you get.",
      "default": "en"
+    },
+    {
+     "name": "allLanguages",
+     "type": "boolean",
+     "required": false,
+     "title": "All languages",
+     "description": "Get the reviews in all 74 languages Google Play keeps, in one run. Each row says which language it came from. The Language field above is then ignored.",
+     "default": false
     },
     {
      "name": "maxReviewsPerApp",
      "type": "integer",
      "required": false,
      "title": "Max reviews per app",
-     "description": "0 = every review Google Play has (it pages through them all). With a star filter the limit applies to each star rating separately.",
+     "description": "0 = every review Google Play has (it pages through them all). With several languages this is the total for the app: the newest reviews across all of them. With a star filter the limit applies to each star rating separately.",
      "default": 100,
      "minimum": 0,
      "example": 100
@@ -1551,11 +1559,19 @@
      "default": false
     },
     {
+     "name": "country",
+     "type": "string",
+     "required": false,
+     "title": "Country",
+     "description": "Two-letter code (us, gb, de, in, ng, br, ...). Google Play shows the same reviews in every country: this only changes the order of \"Most relevant\". Change it when an app isn't sold in the US. To get other reviews, change the language.",
+     "default": "us"
+    },
+    {
      "name": "maxConcurrency",
      "type": "integer",
      "required": false,
      "title": "Parallel requests",
-     "description": "How many apps or searches are fetched at the same time.",
+     "description": "How many apps (or languages of one app) are fetched at the same time.",
      "default": 5,
      "minimum": 1,
      "maximum": 20
@@ -2176,7 +2192,7 @@
   {
    "actor": "wulfcare/youtube-shorts-viral-outlier",
    "title": "YouTube Shorts Outlier Finder: Hooks & Transcripts, $1/1k",
-   "description": "Find YouTube Shorts that beat their own channel's normal views, by keyword or channel. Each winner has its outlier score, views per day, 5-second hook, full transcript & SRT. Searches every topic 5 ways, last month by default. $1 per 1,000 winners; Shorts that don't qualify are free.",
+   "description": "Find YouTube Shorts that beat their own channel's normal views, by keyword or channel. Each winner has its outlier score, views per day, 5-second hook, full transcript & SRT. Searches every topic 5 ways; filter by spoken language & date. $1 per 1,000 winners; Shorts that don't qualify are free.",
    "useFor": [
     "find YouTube Shorts that beat their own channel's normal views, by keyword or channel, with 5-second opening hooks and full transcripts for outlier scores of 2 or more"
    ],
@@ -2214,6 +2230,13 @@
      "title": "Channels (optional)",
      "description": "Competitor channels (@handle, /channel/UC..., or channel Shorts URL) to scan for Shorts that beat the channel's own median views.",
      "default": []
+    },
+    {
+     "name": "spokenLanguage",
+     "type": "string",
+     "required": false,
+     "title": "Spoken language (optional)",
+     "description": "Only Shorts spoken in this language: en, es, pt, hi, fr... Others, and Shorts without speech, are left out and not charged. Leave empty for every language."
     },
     {
      "name": "minViews",
@@ -2299,6 +2322,14 @@
      "default": true
     },
     {
+     "name": "onlyWithTranscript",
+     "type": "boolean",
+     "required": false,
+     "title": "Only Shorts with a transcript",
+     "description": "Leave out Shorts without speech or captions (about a third are music only) and Shorts with an outlier score under 2. You don't pay for them, and the next best Shorts take their place.",
+     "default": false
+    },
+    {
      "name": "transcriptLanguage",
      "type": "string",
      "required": false,
@@ -2366,10 +2397,11 @@
   },
   {
    "actor": "wulfcare/aso-keyword-tracker",
-   "title": "App Store & Google Play ASO Keyword Rank Tracker",
-   "description": "Track Apple App Store (top 200) & Google Play keyword rankings across 100+ countries, mine autocomplete search suggestions (with A-Z expansion), score keyword difficulty (0–100), diff rank changes on scheduled runs, audit ASO, and compare In-App Purchase (IAP) pricing tables. No login or API key.",
+   "title": "App Store ASO Keyword Rank Tracker from $0.24/1k + Popularity",
+   "description": "Real App Store keyword rankings (top 250, 175 countries) and Google Play ranks from $0.24 per 1,000 rows. See which keywords any app ranks for, get a popularity estimate and difficulty score, autocomplete keyword ideas, rank changes on a schedule, and In-App Purchase prices.",
    "useFor": [
-    "Apple App Store & Google Play ASO keyword rank tracking across 100+ countries, keyword difficulty scores, scheduled rank-change diffs",
+    "App Store keyword ranks in the real App Store order (175 countries) and Google Play ranks, difficulty scores, scheduled rank changes",
+    "the keywords any App Store app ranks for, and a popularity estimate per App Store keyword (our own estimate, not Apple's score)",
     "live App Store & Google Play autocomplete keyword suggestions (with optional A-Z expansion)",
     "cross-country In-App Purchase (IAP) & subscription pricing tables for iOS and Android apps"
    ],
@@ -2379,9 +2411,10 @@
    "mcpUrl": "https://mcp.apify.com?tools=wulfcare/aso-keyword-tracker",
    "docsFolder": "app-store",
    "pricing": [
-    "$0.0012 per keyword ranking row (ranking-row): One keyword ranking row (tracked app rank or top-N competing app) with ASO difficulty score and scheduled rank-change diff. Errors never charged.",
-    "$0.0006 per autocomplete suggestion (suggestion-row): One live autocomplete search hint from Apple App Store or Google Play.",
-    "$0.002 per in-app purchase tier (iap-row): One In-App Purchase or subscription tier (name, localized price, numeric price, currency) for an app in a country."
+    "$0.00029 per keyword ranking row (ranking-row): One keyword ranking row (tracked app rank or top-N competing app) with ASO difficulty score and scheduled rank-change diff. Errors never charged.",
+    "$0.00019 per autocomplete suggestion (suggestion-row): One live autocomplete search hint from Apple App Store or Google Play.",
+    "$0.002 per in-app purchase tier (iap-row): One In-App Purchase or subscription tier (name, localized price, numeric price, currency) for an app in a country.",
+    "$0.00099 per keyword popularity estimate + difficulty (popularity-row): One App Store keyword in one country: our 5-100 popularity estimate (not Apple's own score), difficulty score and autocomplete position. Errors never charged."
    ],
    "exampleInput": {
     "mode": "rankings",
@@ -2403,19 +2436,23 @@
      "type": "string",
      "required": false,
      "title": "Mode",
-     "description": "Choose what to collect: keyword search rankings with difficulty scores and rank-change diffing, autocomplete search hints, country-by-country In-App Purchase pricing, or a combined audit.",
+     "description": "Choose what to collect: who ranks for your keywords, one popularity estimate + difficulty row per keyword, the keywords any app (yours or a rival's) already ranks for, keyword ideas from the store's own search box, or In-App Purchase prices by country.",
      "default": "rankings",
      "enum": [
       "rankings",
+      "popularity",
+      "appKeywords",
       "suggestions",
-      "iap",
-      "audit"
+      "audit",
+      "iap"
      ],
      "enumTitles": [
       "Keyword rankings & difficulty",
+      "Keyword popularity (estimate) & difficulty - App Store",
+      "Find the keywords an app ranks for - App Store",
       "Autocomplete keyword suggestions",
-      "In-App Purchase (IAP) pricing by country",
-      "Full ASO audit (rankings + suggestions)"
+      "Full ASO audit (rankings + suggestions)",
+      "In-App Purchase (IAP) pricing by country"
      ],
      "example": "rankings"
     },
@@ -2439,7 +2476,7 @@
      "type": "array",
      "required": false,
      "title": "Keywords",
-     "description": "Keywords to check rankings or autocomplete suggestions for (used in rankings, suggestions and audit modes).",
+     "description": "Keywords to check. Not used for In-App Purchase pricing or for finding the keywords an app ranks for.",
      "example": [
       "habit tracker"
      ]
@@ -2449,7 +2486,7 @@
      "type": "array",
      "required": false,
      "title": "Countries",
-     "description": "Two-letter country codes (us, gb, de, fr, jp, au, br, ca...). Each country is queried in its own storefront.",
+     "description": "Two-letter country codes (us, gb, de, fr, jp, au, br, ca...). All 175 App Store countries work, each with its own results.",
      "default": [
       "us"
      ],
@@ -2470,17 +2507,35 @@
      "type": "array",
      "required": false,
      "title": "Tracked apps (optional)",
-     "description": "App IDs, bundle/package IDs, or store URLs to track exact ranks for (e.g. 6443918070, com.duolingo, https://apps.apple.com/us/app/id570060128). Marked tracked=true; reported even if ranked outside topN or unranked."
+     "description": "App IDs, bundle/package IDs, or store URLs (e.g. 6443918070, com.duolingo, https://apps.apple.com/us/app/id570060128). In rankings mode you get each app's exact rank even outside the top N. In popularity mode the rank is added to the keyword's row. In the app keywords mode these are the apps to look up."
+    },
+    {
+     "name": "maxKeywordsPerApp",
+     "type": "integer",
+     "required": false,
+     "title": "Keywords to check per app",
+     "description": "Only for finding the keywords an app ranks for: how many likely keywords to check per app and country. You pay only for the ones the app ranks for.",
+     "default": 100,
+     "minimum": 1,
+     "maximum": 500
     },
     {
      "name": "topN",
      "type": "integer",
      "required": false,
      "title": "Top N apps per keyword",
-     "description": "How many top-ranking apps to return per (store, country, keyword). Set to 0 when trackApps is set to return only your tracked apps' exact ranks. Apple returns up to 200; Google Play web search returns about 30.",
+     "description": "How many top-ranking apps to return per keyword, country and store. Set to 0 with tracked apps filled in to get only your apps' ranks. Apple lists up to about 250 apps per keyword; Google Play returns about 30.",
      "default": 10,
      "minimum": 0,
-     "maximum": 200
+     "maximum": 250
+    },
+    {
+     "name": "includePopularity",
+     "type": "boolean",
+     "required": false,
+     "title": "Add keyword popularity (App Store)",
+     "description": "Adds our 5-100 popularity estimate and the difficulty score, charged as one popularity row per App Store keyword. Rankings and audit: one extra row per keyword. Suggestions and app keywords: each keyword comes back as a popularity row instead of a plain one. This is our own estimate, not Apple's Search Popularity.",
+     "default": false
     },
     {
      "name": "stateStoreName",
@@ -2790,8 +2845,8 @@
   },
   {
    "actor": "wulfcare/airbnb-reviews-scraper",
-   "title": "Airbnb Reviews Scraper: $0.40/1k, All Reviews + Host Mode",
-   "description": "$0.40 per 1k Airbnb reviews, no start fee. Airbnb reviews scraper & API with no review cap. Takes listing URLs, host profiles or city searches, up to ~270 listings each. Review text, stars, dates, host replies, photos, 6 sub-ratings and topic tags. Errors and repeat reviews are free.",
+   "title": "Airbnb Scraper: Prices $0.50/1k, Calendar & Reviews",
+   "description": "Airbnb prices for your dates by city or home ($0.50/1k), a full-year calendar with nightly prices for 1 cent per home, and all reviews ($0.40/1k). No start fee. Homes that cannot be booked for your dates and errors are free.",
    "useFor": [
     "every guest review of an Airbnb listing, or of up to about 270 listings from a host profile or city search, plus 6 category sub-ratings, topic tags, stay length and host replies"
    ],
@@ -2801,6 +2856,9 @@
    "mcpUrl": "https://mcp.apify.com?tools=wulfcare/airbnb-reviews-scraper",
    "docsFolder": null,
    "pricing": [
+    "$0.0005 per price of a home (price): One home with its price for your dates: total, per night, discounts and fees. Homes that cannot be booked for your dates and errors are free.",
+    "$0.001 per calendar (calendar): One home with every day of up to 24 months: free or not, minimum stay, and totals per month. One price per home, however many months.",
+    "$0.01 per calendar with nightly prices (calendar-with-prices): The calendar plus a price for the free nights, up to 24 months. One price per home. Charged instead of the plain calendar, not on top of it.",
     "$0.0004 per review (review): One Airbnb guest review with stars, text, date, stay length, host reply, 6 listing sub-ratings and topic tags. Not-found listings and errors are never charged."
    ],
    "exampleInput": {
@@ -2811,14 +2869,166 @@
    },
    "inputs": [
     {
+     "name": "places",
+     "type": "array",
+     "required": false,
+     "title": "Places",
+     "description": "Cities, areas or countries, like \"Lisbon, Portugal\" or \"Austin, TX\". Add the country to avoid a mix-up.",
+     "example": [
+      "Lisbon, Portugal"
+     ]
+    },
+    {
      "name": "startUrls",
      "type": "array",
      "required": false,
-     "title": "Airbnb URLs or listing IDs",
-     "description": "Airbnb listing URLs (https://www.airbnb.com/rooms/39389030), numeric listing IDs (39389030), host profile URLs (https://www.airbnb.com/users/show/5158343 — pulls reviews across all of that host's listings), or city search URLs (https://www.airbnb.com/s/Austin--TX/homes).",
+     "title": "Airbnb links or listing IDs",
+     "description": "Home links (https://www.airbnb.com/rooms/39389030) or their numbers (39389030), host profiles (https://www.airbnb.com/users/show/5158343: all homes of that host), or a search link with your own filters (https://www.airbnb.com/s/Austin--TX/homes?...).",
+     "example": []
+    },
+    {
+     "name": "scrape",
+     "type": "array",
+     "required": false,
+     "title": "What to get",
+     "description": "Pick one or more. Left out = prices when you give a place or dates, otherwise reviews.",
      "example": [
-      "https://www.airbnb.com/rooms/39389030"
+      "prices"
      ]
+    },
+    {
+     "name": "maxListingsPerSource",
+     "type": "integer",
+     "required": false,
+     "title": "Max listings per host or search",
+     "description": "How many homes to take from each place, search link or host. Airbnb shows about 270 per search at most.",
+     "default": 10,
+     "minimum": 1,
+     "maximum": 300
+    },
+    {
+     "name": "checkIn",
+     "type": "string",
+     "required": false,
+     "title": "Check-in",
+     "description": "A date (2027-03-12), or a time from today like \"30 days\", which suits scheduled runs. Left out = 30 days from today."
+    },
+    {
+     "name": "checkOut",
+     "type": "string",
+     "required": false,
+     "title": "Check-out",
+     "description": "Left out = check-in plus the number of nights below."
+    },
+    {
+     "name": "nights",
+     "type": "integer",
+     "required": false,
+     "title": "Nights",
+     "description": "Length of the stay when no check-out date is given. Left out = 3.",
+     "minimum": 1,
+     "maximum": 365,
+     "example": 3
+    },
+    {
+     "name": "adults",
+     "type": "integer",
+     "required": false,
+     "title": "Adults",
+     "description": "Left out = 2. Some homes cost more with more guests.",
+     "minimum": 1,
+     "maximum": 16
+    },
+    {
+     "name": "children",
+     "type": "integer",
+     "required": false,
+     "title": "Children",
+     "description": "Ages 2 to 12. Left out = 0.",
+     "minimum": 0,
+     "maximum": 15
+    },
+    {
+     "name": "infants",
+     "type": "integer",
+     "required": false,
+     "title": "Infants",
+     "description": "Under 2. Left out = 0.",
+     "minimum": 0,
+     "maximum": 5
+    },
+    {
+     "name": "pets",
+     "type": "integer",
+     "required": false,
+     "title": "Pets",
+     "description": "Left out = 0. Some homes charge a pet fee.",
+     "minimum": 0,
+     "maximum": 5
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "title": "Currency",
+     "description": "Left out = USD.",
+     "enum": [
+      "USD",
+      "EUR",
+      "GBP",
+      "AUD",
+      "CAD",
+      "NZD",
+      "JPY",
+      "CHF",
+      "SEK",
+      "NOK",
+      "DKK",
+      "PLN",
+      "CZK",
+      "HUF",
+      "RON",
+      "BGN",
+      "TRY",
+      "ILS",
+      "AED",
+      "SAR",
+      "QAR",
+      "ZAR",
+      "MAD",
+      "EGP",
+      "KES",
+      "INR",
+      "IDR",
+      "MYR",
+      "PHP",
+      "SGD",
+      "THB",
+      "VND",
+      "KRW",
+      "TWD",
+      "HKD",
+      "CNY",
+      "BRL",
+      "MXN",
+      "COP",
+      "CLP",
+      "PEN",
+      "ARS",
+      "UYU",
+      "CRC"
+     ],
+     "example": "USD"
+    },
+    {
+     "name": "calendarMonths",
+     "type": "integer",
+     "required": false,
+     "title": "Months of calendar",
+     "description": "How far ahead to look, counted from today. Most hosts open 12 months or less.",
+     "default": 12,
+     "minimum": 1,
+     "maximum": 24
     },
     {
      "name": "maxReviewsPerListing",
@@ -2883,21 +3093,11 @@
      "default": "en"
     },
     {
-     "name": "maxListingsPerSource",
-     "type": "integer",
-     "required": false,
-     "title": "Max listings per host or search URL",
-     "description": "When you pass a host profile URL or city search URL, how many of its listings to get reviews from. The run log shows how many listings a host has. Airbnb shows about 270 listings per search or host at most.",
-     "default": 10,
-     "minimum": 1,
-     "maximum": 300
-    },
-    {
      "name": "includeListingDetails",
      "type": "boolean",
      "required": false,
-     "title": "Include listing title, 6 category sub-ratings & topic tags",
-     "description": "Adds listing title, overall rating, cleanliness/accuracy/check-in/communication/location/value sub-ratings, and Airbnb's review topic tag counts (zero extra charge).",
+     "title": "Include home details",
+     "description": "Name, type, rating and map position of each home, and for reviews also the 6 sub-ratings and topic tags. No extra charge.",
      "default": true
     },
     {
@@ -2913,8 +3113,7 @@
      "type": "integer",
      "required": false,
      "title": "Listings at a time",
-     "description": "How many listings to scrape in parallel.",
-     "default": 5,
+     "description": "How many homes to read at the same time. Left out = 15, or 5 for reviews and nightly prices.",
      "minimum": 1,
      "maximum": 15
     }
